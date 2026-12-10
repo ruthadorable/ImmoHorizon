@@ -2,9 +2,14 @@ package com.immohorizon.propertymanagement.model;
 
 
 import com.immohorizon.propertymanagement.Enum.Role;
+import com.immohorizon.propertymanagement.Enum.StatutUser;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import lombok.*;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedDate;
+
+import java.time.LocalDateTime;
 
 
 @Entity
@@ -21,7 +26,6 @@ public class User {
     @Column
     @Enumerated(EnumType.STRING)
     private Role role;
-
     @Column
     private String nom;
     @Column
@@ -36,6 +40,16 @@ public class User {
     private String noGsm;
     @Transient
     private String token;
+    @Column
+    @Enumerated(EnumType.STRING)
+    private StatutUser statut;
+    @CreatedDate
+    @Column(name = "created_at", nullable = false, updatable = false)
+    private LocalDateTime createdAt;
+    @LastModifiedDate
+    @Column(name = "updated_at")
+    private LocalDateTime updatedAt;
+
 
     public String getNoGsm() {
         return noGsm;
