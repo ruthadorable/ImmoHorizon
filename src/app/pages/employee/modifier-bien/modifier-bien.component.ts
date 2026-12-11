@@ -218,11 +218,11 @@ export class ModifierBienComponent implements OnInit, OnDestroy {
       .map(image => image.file)
       .filter((file): file is File => file instanceof File);
 
-    const updatedBien: Bien = {
-  ...this.property,
-  ...this.propertyForm.getRawValue(),
-  images: [...(this.property.images ?? [])]
-};
+          const updatedBien: Bien = {
+        ...this.property,
+        ...this.propertyForm.getRawValue(),
+        images: [...(this.property.images ?? [])]
+      };
 
     console.log('Updating property:', updatedBien);
     console.log('Uploading files:', files);
@@ -277,6 +277,7 @@ export class ModifierBienComponent implements OnInit, OnDestroy {
       }
 
     });
+    this.navBack();
 
   }
 
