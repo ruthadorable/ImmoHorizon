@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -43,209 +43,401 @@ import {MatChipsModule} from '@angular/material/chips';
   templateUrl: './modifier-bien.component.html',
   styleUrl: './modifier-bien.component.css'
 })
-export class ModifierBienComponent {
+export class ModifierBienComponent implements OnInit, OnDestroy {
+
+  property: Bien | null = null;
+
   newImages: Image[] = [];
-  private fb = inject(FormBuilder);
-  private router=inject(Router);
-  private route=inject(ActivatedRoute)
   deletedImages: number[] = [];
-  public etats = ["DISPONIBLE",
-    "VENDU",
-    "LOUE",
-    "SOUS_OPTION",
-    "EN_MAINTENANCE",
-    "EN_FIN_DE_LOCATION",
-    "ARCHIVE"];
-  public pebs=['A','B','C','D','E','F','G','X'];
   selectedFiles: File[] = [];
-  public property!: Bien;
+
   public selectedImage?: Image;
-  public adresse!: string;
-  private bienService =inject(BienService);
+  public adresse = '';
+
+  public isLoading = false;
+  public isSaving = false;
+
+  public etats = [
+    'DISPONIBLE',
+    'VENDU',
+    'LOUE',
+    'SOUS_OPTION',
+    'EN_MAINTENANCE',
+    'EN_FIN_DE_LOCATION',
+    'ARCHIVE'
+  ];
+
+  public pebs = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'X'];
+
+  private fb = inject(FormBuilder);
+  private router = inject(Router);
+  private route = inject(ActivatedRoute);
+  private bienService = inject(BienService);
+
   private propertyId!: number;
-propertyForm = this.fb.group({
-  title: this.fb.control<string | null>(null),
-  description: this.fb.control<string | null>(null),
-  type: this.fb.control<string | null>(null),
-  typeDeBien: this.fb.control<string | null>(null),
-  prix: this.fb.control<number | null>(null),
-  superficie: this.fb.control<number | null>(null),
-  chambres: this.fb.control<number | null>(null),
-  salleDeBain: this.fb.control<number | null>(null),
-  peb: this.fb.control<string | null>(null),
 
-  energieTotale: this.fb.control<number | null>(null),
-  energieSpecifique: this.fb.control<number | null>(null),
-  emissionCO2: this.fb.control<number | null>(null),
+  propertyForm = this.fb.group({
+    title: this.fb.control<string | null>(null),
+    description: this.fb.control<string | null>(null),
+    type: this.fb.control<string | null>(null),
+    typeDeBien: this.fb.control<string | null>(null),
 
-  rue: this.fb.control<string | null>(null),
-  numero: this.fb.control<number | null>(null),
-  code_postal: this.fb.control<number | null>(null),
-  commune: this.fb.control<string | null>(null),
+    prix: this.fb.control<number | null>(null),
+    superficie: this.fb.control<number | null>(null),
+    chambres: this.fb.control<number | null>(null),
+    salleDeBain: this.fb.control<number | null>(null),
 
-  facades: this.fb.control<number | null>(null),
-  annee_construction: this.fb.control<number | null>(null),
+    peb: this.fb.control<string | null>(null),
+    energieTotale: this.fb.control<number | null>(null),
+    energieSpecifique: this.fb.control<number | null>(null),
+    emissionCO2: this.fb.control<number | null>(null),
 
-  disponibilite: this.fb.control<Date | null>(null),
+    rue: this.fb.control<string | null>(null),
+    numero: this.fb.control<number | null>(null),
+    code_postal: this.fb.control<number | null>(null),
+    commune: this.fb.control<string | null>(null),
 
-  etat: this.fb.control<string | null>(null),
-  etages: this.fb.control<number | null>(null),
+    facades: this.fb.control<number | null>(null),
+    annee_construction: this.fb.control<number | null>(null),
 
-  parking: this.fb.control<boolean | null>(null),
-  garage: this.fb.control<boolean | null>(null),
-  jardin: this.fb.control<boolean | null>(null),
-  terrasse: this.fb.control<boolean | null>(null),
-  cave: this.fb.control<boolean | null>(null),
+    disponibilite: this.fb.control<Date | null>(null),
+    etat: this.fb.control<string | null>(null),
+    etages: this.fb.control<number | null>(null),
 
-  surfaceHabitable: this.fb.control<number | null>(null),
-  surfaceJardinTerrasse: this.fb.control<number | null>(null),
+    parking: this.fb.control<boolean | null>(null),
+    garage: this.fb.control<boolean | null>(null),
+    jardin: this.fb.control<boolean | null>(null),
+    terrasse: this.fb.control<boolean | null>(null),
+    cave: this.fb.control<boolean | null>(null),
 
-  disponible: this.fb.control<boolean | null>(null)
-});
+    surfaceHabitable: this.fb.control<number | null>(null),
+    surfaceJardinTerrasse: this.fb.control<number | null>(null),
+    disponible: this.fb.control<boolean | null>(null)
+  });
 
-  ngOnInit() {
-    this.propertyId = Number(
-      this.route.snapshot.paramMap.get('id')
-    );
+  // ==========================================
+  // INITIALIZATION
+  // ==========================================
 
-    this.bienService.getPropertyById(this.propertyId).subscribe((data) => {
-      this.property = data;
-      this.adresse = `${data.rue} ${data.numero}, 
-      ${data.code_postal} ${data.commune}`;
-      console.log(data);
-      this.property = data;
-      this.propertyForm.patchValue(data);
+  ngOnInit(): void {
 
-  this.selectedImage = data.images?.[0];
-  })
-}
-  navBack() {
-    window.history.back();
+    const id = Number(this.route.snapshot.paramMap.get('id'));
+
+    if (!Number.isInteger(id) || id <= 0) {
+      console.error('Invalid property ID');
+      this.router.navigate(['/']);
+      return;
+    }
+
+    this.propertyId = id;
+    this.loadProperty();
   }
 
+  loadProperty(): void {
+
+    this.isLoading = true;
+
+    this.bienService.getPropertyById(this.propertyId).subscribe({
+
+      next: (data: Bien) => {
+
+        if (!data) {
+          console.error('Property not found');
+          this.isLoading = false;
+          return;
+        }
+
+        // Always initialize images to an array.
+        this.property = {
+          ...data,
+          images: data.images ?? []
+        };
+
+        this.adresse = `${data.rue ?? ''} ${data.numero ?? ''},
+          ${data.code_postal ?? ''} ${data.commune ?? ''}`;
+
+        // Initialize form.
+        this.propertyForm.patchValue(data);
+
+        // Select primary image, or first available image.
+        this.selectedImage =
+          this.property?.images?.find(img => img.primary) ??
+          this.property?.images?.[0];
+
+        console.log('Loaded property:', this.property);
+        console.log('Loaded images:', this.property.images);
+
+        this.isLoading = false;
+      },
+
+      error: (error) => {
+
+        console.error('Error loading property:', error);
+        this.isLoading = false;
+
+      }
+
+    });
+  }
+
+  // ==========================================
+  // IMAGE URL
+  // ==========================================
+
   getImageUrl(imageKey?: string): string {
+
     if (!imageKey) {
       return './images/properties/penthouse1.jpg';
     }
+
     return `https://immohorizon-images.s3.us-east-1.amazonaws.com/${imageKey}`;
   }
 
+  // ==========================================
+  // UPDATE PROPERTY
+  // ==========================================
+
   onSubmit(): void {
+
+    if (this.isSaving) {
+      return;
+    }
+
     if (this.propertyForm.invalid) {
       this.propertyForm.markAllAsTouched();
       return;
     }
 
-    const updatedBien = this.propertyForm.getRawValue();
+    if (!this.property) {
+      console.error('Cannot update: property is not loaded');
+      return;
+    }
 
-    // Keep only newly added images that contain a File
+    // Extract new files.
     const files: File[] = this.newImages
-      .map(img => img.file)
-      .filter((file): file is File => file !== undefined);
+      .map(image => image.file)
+      .filter((file): file is File => file instanceof File);
 
-    console.log('Updated property:', updatedBien);
-    console.log('New images:', files);
-    console.log('Deleted images:', this.deletedImages);
+    const updatedBien: Bien = {
+  ...this.property,
+  ...this.propertyForm.getRawValue(),
+  images: [...(this.property.images ?? [])]
+};
+
+    console.log('Updating property:', updatedBien);
+    console.log('Uploading files:', files);
+    console.log('Deleting images:', this.deletedImages);
+
+    this.isSaving = true;
 
     this.bienService.updateBien(
       this.propertyId,
       updatedBien,
       files,
-      this.deletedImages
+      [...new Set(this.deletedImages)]
     ).subscribe({
-      next: response => {
-        console.log('Bien updated successfully', response);
-        },
-      error: err => {
-        console.error('Update failed', err);
+
+      next: (response) => {
+
+        console.log('Property updated successfully:', response);
+
+        // Refresh from backend to retrieve persisted image URLs.
+        this.newImages.forEach(image => {
+          if (image.url?.startsWith('blob:')) {
+            URL.revokeObjectURL(image.url);
+          }
+        });
+
+        this.newImages = [];
+        this.selectedFiles = [];
+        this.deletedImages = [];
+
+        this.loadProperty();
+
+        this.isSaving = false;
+      },
+
+      error: (error) => {
+
+        console.error('Property update failed:', error);
+
+        if (error.status === 403) {
+          console.error('Access denied: check JWT and backend authorization.');
+        }
+
+        if (error.status === 413) {
+          console.error('Uploaded images exceed the server upload limit.');
+        }
+
+        if (error.status === 500) {
+          console.error('Backend error while updating property/images.');
+        }
+
+        this.isSaving = false;
       }
+
     });
-}
-
-  //images
-
-onImagesSelected(event: Event): void {
-  const input = event.target as HTMLInputElement;
-
-  if (!input.files) {
-    return;
-  }
-
-  Array.from(input.files).forEach(file => {
-    const image = new Image(
-      false,
-      '',
-      URL.createObjectURL(file)
-    );
-
-    image.file = file;
-
-    this.newImages.push(image);
-  });
-
-  // Allow selecting the same file again
-  input.value = '';
-}
-
-removeNewImage(index: number) {
-
-  URL.revokeObjectURL(
-    this.newImages[index].url
-  );
-
-  this.newImages.splice(index, 1);
-
-}
-
-
-removeImage(image: Image) {
-
-  if (image.id) {
-
-    this.deletedImages.push(image.id);
 
   }
 
-  this.property.images =
-    this.property?.images?.filter(
-      img => img.id !== image.id
-    );
+  // ==========================================
+  // IMAGE UPLOAD
+  // ==========================================
 
-}
+  onImagesSelected(event: Event): void {
 
-setPrimaryImage(selected: Image) {
+    const input = event.target as HTMLInputElement;
 
-  this.property?.images?.forEach((img)=> {
-    img.primary = false;
-  })
+    if (!input.files || input.files.length === 0) {
+      return;
+    }
 
-  selected.primary = true;
+    const files = Array.from(input.files);
 
-}
+    files.forEach(file => {
 
+      if (!file.type.startsWith('image/')) {
+        console.warn('Invalid image file:', file.name);
+        return;
+      }
 
-saveImages(): FormData {
-  const formData = new FormData();
+      const previewUrl = URL.createObjectURL(file);
 
-  // Existing images metadata
-  formData.append(
-    'images',
-    JSON.stringify(this.property.images)
-  );
+      const image = new Image(
+        false,
+        '',
+        previewUrl
+      );
 
-  // New uploads: append only images containing a File
-  this.newImages.forEach(img => {
-    if (img.file) {
-      formData.append(
-        'files',
-        img.file,
-        img.url
+      image.file = file;
+
+      this.newImages.push(image);
+      this.selectedFiles.push(file);
+
+    });
+
+    // Reset input to allow selecting the same file again.
+    input.value = '';
+  }
+
+  // ==========================================
+  // REMOVE NEW IMAGE
+  // ==========================================
+
+  removeNewImage(index: number): void {
+
+    const image = this.newImages[index];
+
+    if (!image) {
+      return;
+    }
+
+    if (image.url?.startsWith('blob:')) {
+      URL.revokeObjectURL(image.url);
+    }
+
+    this.newImages.splice(index, 1);
+
+    if (image.file) {
+      this.selectedFiles = this.selectedFiles.filter(
+        file => file !== image.file
       );
     }
-  });
 
-  return formData;
-}
+  }
 
+  // ==========================================
+  // DELETE EXISTING IMAGE
+  // ==========================================
+
+  removeImage(image: Image): void {
+
+    if (!this.property) {
+      return;
+    }
+
+    // Only add persisted image IDs.
+    if (image.id && !this.deletedImages.includes(image.id)) {
+      this.deletedImages.push(image.id);
+    }
+
+    // Remove image from local display.
+    this.property.images = (this.property.images ?? []).filter(
+      img => img !== image
+    );
+
+    // Update selected image.
+    if (this.selectedImage === image) {
+
+      this.selectedImage =
+        this.property.images.find(img => img.primary) ??
+        this.property.images[0];
+
+    }
+
+    console.log('Images marked for deletion:', this.deletedImages);
+  }
+
+  // ==========================================
+  // SET PRIMARY IMAGE
+  // ==========================================
+
+  setPrimaryImage(selected: Image): void {
+
+    if (!this.property) {
+      return;
+    }
+
+    this.property.images = (this.property.images ?? []).map(image => ({
+      ...image,
+      primary: image.id === selected.id
+    }));
+
+    this.selectedImage = this.property.images.find(
+      image => image.id === selected.id
+    );
+
+    console.log('Primary image selected:', this.selectedImage);
+  }
+
+  // ==========================================
+  // SAVE IMAGES
+  // ==========================================
+
+  saveImages(): void {
+
+    if (!this.property) {
+      console.error('Property not loaded');
+      return;
+    }
+
+    // Use the same backend update endpoint as the property form.
+    // This sends new files, deleted image IDs and image metadata.
+    this.onSubmit();
+  }
+
+  // ==========================================
+  // NAVIGATION
+  // ==========================================
+
+  navBack(): void {
+    window.history.back();
+  }
+
+  // ==========================================
+  // CLEANUP
+  // ==========================================
+
+  ngOnDestroy(): void {
+
+    this.newImages.forEach(image => {
+
+      if (image.url?.startsWith('blob:')) {
+        URL.revokeObjectURL(image.url);
+      }
+
+    });
+
+  }
 
 }
