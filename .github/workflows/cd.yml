@@ -9,147 +9,132 @@ on:
     types:
       - completed
 
-# Required for AWS OIDC and read access
 permissions:
   id-token: write
   contents: read
 
 jobs:
 
-  # ==========================================
-# FRONTEND: Docker Hub -> S3 -> CloudFront
-# ==========================================
-    deploy-frontend:
-      name: Deploy Angular to S3
+  deploy-frontend:
+    name: Deploy Angular to S3
 
-      if: >-
-        ${{
-          github.event.workflow_run.name == 'Docker CI' &&
-          github.event.workflow_run.conclusion == 'success'
-        }}
+    if: >-
+      ${{
+        github.event.workflow_run.name == 'Docker CI' &&
+        github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.head_branch == 'main'
+      }}
 
-      runs-on: ubuntu-latest
+    runs-on: ubuntu-latest
 
-      permissions:
-        id-token: write
-        contents: read
+    steps:
+      - name: Pull frontend Docker image
+        run: |
+          docker pull ruthann33/immohorizon-frontend:latest
 
-      steps:
+      - name: Extract Angular files from Docker image
+        run: |
+          mkdir -p angular-dist
 
-        # 1. Pull latest Angular image
-        - name: Pull frontend Docker image
-          run: |
-            docker pull ruthann33/immohorizon-frontend:latest
+          docker create \
+            --name angular-extract \
+            ruthann33/immohorizon-frontend:latest
 
-        # 2. Configure AWS credentials using OIDC
-        - name: Configure AWS credentials
-          uses: aws-actions/configure-aws-credentials@v4
-          with:
-            role-to-assume: arn:aws:iam::654452332313:role/GitHubActions-ImmoHorizon-S3
-            aws-region: us-east-1
+          docker cp \
+            angular-extract:/usr/share/nginx/html/. \
+            ./angular-dist/
 
-        # 3. Verify AWS identity
-        - name: Verify AWS identity
-          run: aws sts get-caller-identity
+          docker rm angular-extract
 
-        # 4. Expose Angular build files through Docker volume
-        - name: Prepare Angular deployment volume
-          run: |
-            docker volume create angular-dist
+          echo "===== EXTRACTED ANGULAR FILES ====="
+          ls -lah angular-dist
 
-            docker run --rm \
-              --entrypoint /bin/sh \
-              -v angular-dist:/usr/share/nginx/html \
-              ruthann33/immohorizon-frontend:latest \
-              -c "true"
+          test -f angular-dist/index.html
 
-        # 5. Deploy directly from Docker volume to S3
-        - name: Deploy Angular to S3
-          run: |
-            docker run --rm \
-              -v angular-dist:/dist:ro \
-              -e AWS_ACCESS_KEY_ID \
-              -e AWS_SECRET_ACCESS_KEY \
-              -e AWS_SESSION_TOKEN \
-              -e AWS_DEFAULT_REGION=us-east-1 \
-              amazon/aws-cli:2 \
-              s3 sync /dist s3://immohorizon-demo/ --delete
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::654452332313:role/GitHubActions-ImmoHorizon-S3
+          aws-region: us-east-1
 
-        # 6. Invalidate CloudFront cache
-        - name: Invalidate CloudFront cache
-          run: |
-            aws cloudfront create-invalidation \
-              --distribution-id "${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }}" \
-              --paths "/*"
+      - name: Verify AWS identity
+        run: aws sts get-caller-identity
 
-        # 7. Cleanup
-        - name: Cleanup Docker volume
-          if: always()
-          run: docker volume rm angular-dist || true
-      # ==========================================
-      # BACKEND EC2 #1
-      # Runs after Push docker image succeeds
-      # ==========================================
-      deploy-backend-ec2-1:
-        name: Deploy Backend to EC2 #1
-        if: >-
-          ${{
-            github.event.workflow_run.name == 'Push docker image' &&
-            github.event.workflow_run.conclusion == 'success'
-          }}
-        runs-on: ubuntu-latest
+      - name: Deploy Angular to S3
+        run: |
+          aws s3 sync ./angular-dist/ \
+            s3://immohorizon-demo/ \
+            --delete
 
-        steps:
-          - name: Deploy backend to EC2 #1
-            uses: appleboy/ssh-action@v1.2.2
-            with:
-              host: ${{ secrets.EC2_1_HOST }}
-              username: ${{ secrets.EC2_USERNAME }}
-              key: ${{ secrets.EC2_SSH_KEY }}
-              port: 22
-              timeout: 30s
-              command_timeout: 10m
-              script: |
-                set -e
-                cd ~/immohorizon
+      - name: Verify S3 deployment
+        run: |
+          aws s3 ls s3://immohorizon-demo/ --recursive | head -30
 
-                echo "Pulling latest backend image..."
-                docker pull ruthann33/immohorizon-backend:latest
+      - name: Invalidate CloudFront cache
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id "${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }}" \
+            --paths "/*"
 
-                echo "Stopping existing container..."
-                docker stop immohorizon-backend || true
-                docker rm immohorizon-backend || true
+      - name: Cleanup
+        if: always()
+        run: |
+          docker rm -f angular-extract 2>/dev/null || true
+          rm -rf angular-dist
 
-                echo "Starting new container..."
-                docker run -d \
-                  --name immohorizon-backend \
-                  --restart unless-stopped \
-                  -p 3030:3030 \
-                  --env-file ~/immohorizon/.env \
-                  ruthann33/immohorizon-backend:latest
+  deploy-backend-ec2-1:
+    name: Deploy Backend to EC2 #1
 
-                sleep 15
-
-                echo "Container status:"
-                docker ps --filter name=immohorizon-backend
-
-                echo "Recent application logs:"
-                docker logs --tail 50 immohorizon-backend
-
-                echo "EC2 #1 deployment completed."
-
-  # ==========================================
-  # BACKEND EC2 #2
-  # Runs only if EC2 #1 deployment succeeds
-  # ==========================================
-  deploy-backend-ec2-2:
-    name: Deploy Backend to EC2 #2
-    needs: deploy-backend-ec2-1
     if: >-
       ${{
         github.event.workflow_run.name == 'Push docker image' &&
         github.event.workflow_run.conclusion == 'success'
       }}
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy backend to EC2 #1
+        uses: appleboy/ssh-action@v1.2.2
+        with:
+          host: ${{ secrets.EC2_1_HOST }}
+          username: ${{ secrets.EC2_USERNAME }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          port: 22
+          timeout: 30s
+          command_timeout: 10m
+          script: |
+            set -e
+            cd ~/immohorizon
+
+            docker pull ruthann33/immohorizon-backend:latest
+
+            docker stop immohorizon-backend || true
+            docker rm immohorizon-backend || true
+
+            docker run -d \
+              --name immohorizon-backend \
+              --restart unless-stopped \
+              -p 3030:3030 \
+              --env-file ~/immohorizon/.env \
+              ruthann33/immohorizon-backend:latest
+
+            sleep 15
+
+            docker ps --filter name=immohorizon-backend
+            docker logs --tail 50 immohorizon-backend
+
+  deploy-backend-ec2-2:
+    name: Deploy Backend to EC2 #2
+
+    needs: deploy-backend-ec2-1
+
+    if: >-
+      ${{
+        github.event.workflow_run.name == 'Push docker image' &&
+        github.event.workflow_run.conclusion == 'success'
+      }}
+
     runs-on: ubuntu-latest
 
     steps:
@@ -166,14 +151,11 @@ jobs:
             set -e
             cd ~/immohorizon
 
-            echo "Pulling latest backend image..."
             docker pull ruthann33/immohorizon-backend:latest
 
-            echo "Stopping existing container..."
             docker stop immohorizon-backend || true
             docker rm immohorizon-backend || true
 
-            echo "Starting new container..."
             docker run -d \
               --name immohorizon-backend \
               --restart unless-stopped \
@@ -183,10 +165,5 @@ jobs:
 
             sleep 15
 
-            echo "Container status:"
             docker ps --filter name=immohorizon-backend
-
-            echo "Recent application logs:"
             docker logs --tail 50 immohorizon-backend
-
-            echo "EC2 #2 deployment completed."
