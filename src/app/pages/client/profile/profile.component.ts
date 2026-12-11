@@ -73,7 +73,7 @@ export class ProfileComponent {
         console.log('User ID:', userId);
 
         if (userId != null) {
-              this.userService.getUserById(userId).subscribe( (data)=>{
+              this.userService.getUserById(userId, user).subscribe( (data)=>{
               this.user=data;
               console.log(data);
               this.user.location='Brussels, Belgium',
