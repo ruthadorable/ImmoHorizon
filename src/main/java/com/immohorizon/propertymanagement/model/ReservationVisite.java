@@ -8,6 +8,11 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.time.LocalDateTime;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.PreUpdate;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
 @Entity
 @Table(name = "reservation_visites")
@@ -38,9 +43,6 @@ public class ReservationVisite {
 
     @Column(nullable = false)
     private LocalTime heureFin;
-
-    @Column
-    private LocalDateTime createdAt;
 
 
     // Coordonnées du candidat
@@ -85,18 +87,26 @@ public class ReservationVisite {
     @Column(nullable = false)
     private StatutReservation statut;
 
-    // Date de création
-    private LocalDateTime dateCreation;
+    @CreationTimestamp
+    @Column(name = "created_at", nullable = false, updatable = false)
+    private LocalDateTime createdAt;
+
+    @UpdateTimestamp
+    @Column(name = "updated_at")
+    private LocalDateTime updatedAt;
 
     @PrePersist
-    public void prePersist() {
-        dateCreation = LocalDateTime.now();
+    protected void onCreate() {
+        LocalDateTime now = LocalDateTime.now();
 
-        if (statut == null) {
-            statut = StatutReservation.EN_ATTENTE;
+        if (createdAt == null) {
+            createdAt = now;
+        }
+
+        if (updatedAt == null) {
+            updatedAt = now;
         }
     }
-
     public void ajouterDocument(Document document) {
         documents.add(document);
         document.setReservation(this);
