@@ -6,43 +6,72 @@ on:
       - main
 
 jobs:
-  deploy:
+
+  deploy-frontend:
+    name: Deploy Angular to S3
+
+    if: >-
+      ${{
+        github.event.workflow_run.name == 'Docker CI' &&
+        github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.head_branch == 'main'
+      }}
+
     runs-on: ubuntu-latest
 
-    permissions:
-      id-token: write
-      contents: read
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
+      - name: Pull frontend Docker image
+        run: |
+          docker pull ruthann33/immohorizon-frontend:latest
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: npm
+      - name: Extract Angular files from Docker image
+        run: |
+          mkdir -p angular-dist
 
-      - name: Install dependencies
-        run: npm ci
+          docker create \
+            --name angular-extract \
+            ruthann33/immohorizon-frontend:latest
 
-      - name: Build Angular application
-        run: npm run build
+          docker cp \
+            angular-extract:/usr/share/nginx/html/. \
+            ./angular-dist/
+
+          docker rm angular-extract
+
+          echo "===== EXTRACTED ANGULAR FILES ====="
+          ls -lah angular-dist
+
+          test -f angular-dist/index.html
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
+          role-to-assume: arn:aws:iam::654452332313:role/GitHubActions-ImmoHorizon-S3
           aws-region: us-east-1
-          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
 
-      - name: Verify AWS credentials
+      - name: Verify AWS identity
         run: aws sts get-caller-identity
 
-      - name: Deploy to S3
+      - name: Deploy Angular to S3
         run: |
-          aws s3 sync \
-            dist/immo-horizon-frontend/browser \
-            s3://immohorizon-demo \
+          aws s3 sync ./angular-dist/ \
+            s3://immohorizon-demo/ \
             --delete
+
+      - name: Verify S3 deployment
+        run: |
+          aws s3 ls s3://immohorizon-demo/ --recursive | head -30
+
+      - name: Invalidate CloudFront cache
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id "${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }}" \
+            --paths "/*"
+
+      - name: Cleanup
+        if: always()
+        run: |
+          docker rm -f angular-extract 2>/dev/null || true
+          rm -rf angular-dist
 
       
