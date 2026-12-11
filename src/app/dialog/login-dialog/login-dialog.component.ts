@@ -141,29 +141,96 @@ export class LoginDialogComponent {
 navTo(path: string) {
     this.router.navigate([`/${path}`]);
   }
-  submitRegister() {
 
-    const registerRequest = {
-      email: this.form2.get('email')?.value || undefined ,
-      password: this.form2.get('password')?.value || undefined,
-      nom: this.form2.get('nom')?.value || undefined,
-      prenom: this.form2.get('prenom')?.value || undefined,
-      noGsm: this.form2.get('noGsm')?.value || undefined,
-      role: 'CLIENT',
-      id_role: 2
-    };
+submitRegister() {
 
-    this.registerService.register(registerRequest).subscribe({
-      next: (res) => {
-        console.log('REGISTER SUCCESS', res);
-      },
-      error: (err) => {
-        console.error('REGISTER ERROR', err);
-      }
-    });
-    console.log(this.mode, this.form2.value);
-    this.dialogRef.close(this.form2.value);
+  // 1. Validate registration form
+  if (this.form2.invalid) {
+    this.form2.markAllAsTouched();
+    return;
   }
+
+  const registerRequest = {
+    email: this.form2.get('email')?.value || undefined,
+    password: this.form2.get('password')?.value || undefined,
+    nom: this.form2.get('nom')?.value || undefined,
+    prenom: this.form2.get('prenom')?.value || undefined,
+    noGsm: this.form2.get('noGsm')?.value || undefined,
+    role: 'CLIENT',
+    id_role: 2
+  };
+
+  // 2. Register user
+  this.registerService.register(registerRequest).subscribe({
+
+    next: (res: any) => {
+
+      console.log('REGISTER SUCCESS:', res);
+
+      // 3. Automatically login after registration
+      const loginRequest = {
+        email: registerRequest.email!,
+        password: registerRequest.password!
+      };
+
+      this.loginService.onLogin(loginRequest).subscribe({
+
+        next: (response: any) => {
+
+          console.log('AUTO LOGIN SUCCESS:', response);
+
+          // 4. Extract JWT token
+          const token =
+            response?.token ||
+            response?.access_token ||
+            response?.accessToken ||
+            response?.jwtToken;
+
+          if (!token) {
+            console.error('No token returned from backend');
+            return;
+          }
+
+          // 5. Save authentication session
+          this.loginService.setSession(
+            token,
+            response.username,
+            response.roles
+          );
+
+          this.loginService.setRoles(response.user?.role);
+
+          localStorage.setItem('token', token);
+          localStorage.setItem(
+            'user',
+            JSON.stringify(response.user)
+          );
+
+          localStorage.setItem('username', response.user?.nom || '');
+          localStorage.setItem('prenom', response.user?.prenom || '');
+          localStorage.setItem('role', 'User');
+
+          // 6. Navigate to home page
+          this.router.navigate(['/home']);
+
+          // 7. Close dialog
+          this.dialogRef.close(response.user);
+        },
+
+        error: (err) => {
+          console.error('AUTO LOGIN ERROR:', err);
+        }
+
+      });
+
+    },
+
+    error: (err) => {
+      console.error('REGISTER ERROR:', err);
+    }
+
+  });
+}
 }
 
   

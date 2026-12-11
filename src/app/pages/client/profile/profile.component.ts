@@ -6,6 +6,15 @@ import { MatButtonModule } from '@angular/material/button';
 import { ActivatedRoute } from '@angular/router';
 import { UserService } from '../../../services/user/user.service';
 import { User } from '../../../models/user.model';
+import { Candidature } from '../../../models/candidature.model';
+import { CandidatureService } from '../../../services/candidature/candidature.service';
+import { ReservationVisite } from '../../../models/reservation-visite.model';
+import { ReservationService } from '../../../services/reservation/reservation.service';
+import { catchError, forkJoin, map, of, switchMap } from 'rxjs';
+import { BienService } from '../../../services/biens/bien.service';
+import { Bien } from '../../../models/bien.model';
+import { FavoriteService } from '../../../services/favorite/favorite.service';
+
 type ProfileTab = 'saved' | 'visits' | 'candidacies' | 'messages';
 @Component({
   selector: 'app-profile',
@@ -22,7 +31,22 @@ export class ProfileComponent {
   route= inject(ActivatedRoute)
   userService=inject(UserService)
   user:User | undefined;
-
+  candidacies: Candidature[] = [];
+  isLoadingCandidacies = false;
+  candidacyError: string | null = null;
+  visits: ReservationVisite[] = [];
+  isLoadingVisits = false;
+  visitsError: string | null = null;
+  biensMap: { [id: number]: any } = {};
+  savedProperties: Bien[] = [];
+  messageError: string | null = null;
+  isLoadingMessages = false
+  messgages: any[] = [];
+  private reservationService =
+    inject(ReservationService);
+  private candidatureService = inject(CandidatureService);
+  private biensService = inject(BienService);
+  private favoriteService = inject(FavoriteService);
   // user = {
   //   name: 'Sarah Martin',
   //   email: 'sarah.martin@email.com',
@@ -38,6 +62,8 @@ export class ProfileComponent {
   ngOnInit(){
   
     const storedUser = localStorage.getItem('user');
+    this.loadVisits();
+    this.loadCandidacies();
 
     if (storedUser) {
       try {
@@ -49,6 +75,7 @@ export class ProfileComponent {
         if (userId != null) {
               this.userService.getUserById(userId).subscribe( (data)=>{
               this.user=data;
+              console.log(data);
               this.user.location='Brussels, Belgium',
               this.user.memberSince= 'Jan 2024',
               this.user.description=
@@ -61,8 +88,6 @@ export class ProfileComponent {
         console.error('Could not parse stored user:', error);
       }
     }
-
-
  
   }
   
@@ -121,47 +146,47 @@ export class ProfileComponent {
     }
   ];
 
-  visits = [
-    {
-      id: 1, title: 'Oakview Residence',
-      date: '12 Apr 2025 · 10:30 AM',
-      address: '4567 Lavender Way, Sydney',
-      status: 'Confirmed', image: this.properties[1].image
-    },
-    {
-      id: 2, title: 'Golden Leaf Residence',
-      date: '15 Apr 2025 · 02:00 PM',
-      address: '1012 Oak Avenue, Manchester',
-      status: 'Pending', image: this.properties[2].image
-    },
-    {
-      id: 3, title: 'Skygarden Living',
-      date: '20 Apr 2025 · 11:00 AM',
-      address: '2345 Birch Road, Berlin',
-      status: 'Confirmed', image: this.properties[3].image
-    }
-  ];
+  // visits = [
+  //   {
+  //     id: 1, title: 'Oakview Residence',
+  //     date: '12 Apr 2025 · 10:30 AM',
+  //     address: '4567 Lavender Way, Sydney',
+  //     status: 'Confirmed', image: this.properties[1].image
+  //   },
+  //   {
+  //     id: 2, title: 'Golden Leaf Residence',
+  //     date: '15 Apr 2025 · 02:00 PM',
+  //     address: '1012 Oak Avenue, Manchester',
+  //     status: 'Pending', image: this.properties[2].image
+  //   },
+  //   {
+  //     id: 3, title: 'Skygarden Living',
+  //     date: '20 Apr 2025 · 11:00 AM',
+  //     address: '2345 Birch Road, Berlin',
+  //     status: 'Confirmed', image: this.properties[3].image
+  //   }
+  // ];
 
-  candidacies = [
-    {
-      id: 1, title: 'Villa De Luna',
-      address: 'Chicago, IL, 60601, USA',
-      date: 'Submitted on 08 Apr 2025',
-      status: 'Under review', image: this.properties[0].image
-    },
-    {
-      id: 2, title: 'Solaris Towers',
-      address: 'New Orleans, LA, 70112, USA',
-      date: 'Submitted on 02 Apr 2025',
-      status: 'Accepted', image: this.properties[1].image
-    },
-    {
-      id: 3, title: 'Skygarden Living',
-      address: 'Berlin, 10115, Germany',
-      date: 'Submitted on 28 Mar 2025',
-      status: 'Rejected', image: this.properties[3].image
-    }
-  ];
+  // candidacies = [
+  //   {
+  //     id: 1, title: 'Villa De Luna',
+  //     address: 'Chicago, IL, 60601, USA',
+  //     date: 'Submitted on 08 Apr 2025',
+  //     status: 'Under review', image: this.properties[0].image
+  //   },
+  //   {
+  //     id: 2, title: 'Solaris Towers',
+  //     address: 'New Orleans, LA, 70112, USA',
+  //     date: 'Submitted on 02 Apr 2025',
+  //     status: 'Accepted', image: this.properties[1].image
+  //   },
+  //   {
+  //     id: 3, title: 'Skygarden Living',
+  //     address: 'Berlin, 10115, Germany',
+  //     date: 'Submitted on 28 Mar 2025',
+  //     status: 'Rejected', image: this.properties[3].image
+  //   }
+  // ];
 
   messages = [
     {
@@ -206,6 +231,116 @@ export class ProfileComponent {
           .toLowerCase().includes(query))
     );
   }
+loadVisits(): void {
+  this.reservationService.getMesVisites().subscribe({
+  next: (visites) => {
+    this.visits = visites;
+  },
+  error: (error) => {
+    console.error('Erreur lors du chargement des visites', error);
+  }
+});
+
+
+  // this.reservationService.getMesVisites().pipe(
+  //   switchMap((visites: any[]) => {
+  //     if (!visites || visites.length === 0) {
+  //       return of([]);
+  //     }
+
+  //     // Retrieve each property using its bienId
+  //     return forkJoin(
+  //       visites.map(visit =>
+  //         this.biensService.getPropertyById(visit.bienId).pipe(
+  //           map(bien => ({
+  //             ...visit,
+  //             bien
+  //           })),
+  //           catchError(error => {
+  //             console.error(
+  //               `Error loading property ${visit.bienId}:`,
+  //               error
+  //             );
+  //             return of(visit);
+  //           })
+  //         )
+  //       )
+  //     );
+  //   })
+  // ).subscribe({
+  //   next: (visites: any[]) => {
+  //     this.visits = visites;
+
+  //     // Build a map for easy access in the template
+  //     this.biensMap = {};
+
+  //     visites.forEach(visit => {
+  //       if (visit.bien && visit.bienId) {
+  //         this.biensMap[visit.bienId] = visit.bien;
+  //       }
+  //     });
+  //   },
+  //   error: error => {
+  //     console.error('Error loading visits:', error);
+  //   }
+  // });
+}
+
+loadCandidacies(): void {
+
+  this.isLoadingCandidacies = true;
+  this.candidacyError = null;
+
+  this.candidatureService.getMyCandidatures().subscribe({
+
+    next: (data) => {
+      this.candidacies = data;
+      this.isLoadingCandidacies = false;
+    },
+
+    error: (error) => {
+      console.error('Error loading candidacies:', error);
+
+      this.candidacyError =
+        'Unable to load your applications. Please try again later.';
+
+      this.isLoadingCandidacies = false;
+    }
+
+  });
+}
+getBienImage(bienId: number): string {
+  const bien = this.biensMap[bienId];
+
+  if (!bien || !bien.images || bien.images.length === 0) {
+    return 'assets/images/property-placeholder.jpg';
+  }
+
+  const image = bien.images[0];
+
+  // If images contains objects with a URL property
+  if (typeof image === 'object') {
+    return image.url || 'assets/images/property-placeholder.jpg';
+  }
+
+  // If images contains URLs directly
+  return image;
+}
+
+getBienAdress(bienId: number): string {
+  const bien = this.biensMap[bienId];
+
+  if (!bien) {
+    return 'Adresse indisponible';
+  }
+
+  return [
+    bien.rue,
+    bien.numero,
+    bien.commune
+  ].filter(Boolean).join(', ');
+}
+
 
   selectTab(tab: ProfileTab): void {
     this.activeTab = tab;
@@ -223,4 +358,52 @@ export class ProfileComponent {
     // Connect to Angular Router or your detail/message dialog.
     console.log('Open:', section, id);
   }
+
+  loadSavedProperties(): void {
+  this.favoriteService.getFavorites().pipe(
+    switchMap(ids => {
+      if (!ids.length) {
+        return of([]);
+      }
+
+      return forkJoin(
+        ids.map(id =>
+          this.biensService.getPropertyById(id).pipe(
+            catchError(() => of(null))
+          )
+        )
+      );
+    }),
+    map(properties => properties.filter(
+      (property): property is Bien => property !== null
+    ))
+  ).subscribe({
+    next: properties => {
+      this.savedProperties = properties;
+    },
+    error: error => {
+      console.error('Error loading saved properties:', error);
+    }
+  });
+}
+
+removeFavorite(bien: Bien): void {
+
+  if (bien.idBien == null) {
+    return;
+  }
+
+  this.favoriteService.removeFavorite(bien.idBien)
+    .subscribe({
+      next: () => {
+        this.savedProperties = this.savedProperties.filter(
+          p => p.idBien !== bien.idBien
+        );
+      },
+      error: (error) => {
+        console.error('Error removing favorite:', error);
+      }
+    });
+}
+
 }

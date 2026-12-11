@@ -1,0 +1,213 @@
+
+<div class="profile-dialog">
+
+  <!-- HEADER -->
+  <div class="dialog-header">
+    <div>
+      <span class="eyebrow">MY ACCOUNT</span>
+      <h2>Edit Profile</h2>
+      <p>Manage your personal information</p>
+    </div>
+
+    <button mat-icon-button (click)="closeDialog()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <mat-dialog-content>
+
+    <!-- PROFILE PHOTO -->
+    <div class="photo-section">
+
+      <div class="avatar-container">
+
+        <img
+          *ngIf="previewImage; else defaultAvatar"
+          [src]="previewImage"
+          alt="Profile photo"
+        />
+
+        <ng-template #defaultAvatar>
+          <div class="default-avatar">
+            <mat-icon>person</mat-icon>
+          </div>
+        </ng-template>
+
+        <label class="camera-button">
+          <mat-icon>photo_camera</mat-icon>
+          <input
+            type="file"
+            accept="image/*"
+            hidden
+            (change)="onFileSelected($event)"
+          />
+        </label>
+
+      </div>
+
+      <div>
+        <h3>Profile Picture</h3>
+        <p>JPG, PNG or WEBP. Maximum 5 MB.</p>
+      </div>
+
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- PROFILE FORM -->
+    <form [formGroup]="profileForm" (ngSubmit)="saveProfile()">
+
+      <div class="section-title">
+        <mat-icon>person_outline</mat-icon>
+        <h3>Personal Information</h3>
+      </div>
+
+      <div class="form-grid">
+
+        <mat-form-field appearance="outline">
+          <mat-label>First Name</mat-label>
+          <input matInput formControlName="prenom" />
+          <mat-error>First name is required</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Last Name</mat-label>
+          <input matInput formControlName="nom" />
+          <mat-error>Last name is required</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email Address</mat-label>
+          <input matInput formControlName="email" />
+          <mat-icon matSuffix>lock_outline</mat-icon>
+          <mat-hint>Email address cannot be changed here.</mat-hint>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Phone Number</mat-label>
+          <input matInput formControlName="noGsm" />
+          <mat-icon matSuffix>phone</mat-icon>
+        </mat-form-field>
+
+      </div>
+
+      <!-- SAVE BUTTONS -->
+      <div class="form-actions">
+
+        <button
+          mat-button
+          type="button"
+          class="cancel-button"
+          (click)="closeDialog()">
+          Cancel
+        </button>
+
+        <button
+          mat-flat-button
+          type="submit"
+          class="save-button"
+          [disabled]="profileForm.invalid || isLoading">
+
+          <mat-icon>save</mat-icon>
+
+          {{ isLoading ? 'Saving...' : 'Save Changes' }}
+
+        </button>
+
+      </div>
+
+    </form>
+
+    <!-- DANGER ZONE -->
+    <div class="danger-zone">
+
+      <div class="section-title danger-title">
+        <mat-icon>warning_amber</mat-icon>
+        <h3>Danger Zone</h3>
+      </div>
+
+      <div *ngIf="!showDeactivateConfirmation">
+
+        <div class="danger-content">
+          <div>
+            <h4>Deactivate Account</h4>
+            <p>
+              Deactivating your account will prevent you from
+              signing in and accessing your properties,
+              visits and applications.
+            </p>
+            <p>
+              Your account data will be retained according
+              to the applicable data retention policy.
+            </p>
+          </div>
+
+          <button
+            mat-stroked-button
+            type="button"
+            class="deactivate-button"
+            (click)="openDeactivateConfirmation()">
+
+            <mat-icon>person_off</mat-icon>
+            Deactivate
+
+          </button>
+        </div>
+
+      </div>
+
+      <!-- CONFIRMATION -->
+      <div *ngIf="showDeactivateConfirmation"
+           class="confirmation-panel">
+
+        <h4>Are you absolutely sure?</h4>
+
+        <p>
+          This action will deactivate your account.
+          You will be signed out and will no longer be able
+          to access your ImmoHorizon account.
+        </p>
+
+        <label class="confirmation-label">
+          Type <strong>DESACTIVER</strong> to confirm.
+        </label>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Confirmation</mat-label>
+          <input
+            matInput
+            [(ngModel)]="confirmationText"
+            [ngModelOptions]="{standalone: true}"
+            placeholder="DESACTIVER"
+          />
+        </mat-form-field>
+
+        <div class="confirmation-actions">
+
+          <button
+            mat-button
+            type="button"
+            (click)="cancelDeactivation()">
+            Cancel
+          </button>
+
+          <button
+            mat-flat-button
+            type="button"
+            class="confirm-deactivate"
+            [disabled]="confirmationText !== 'DESACTIVER' || isLoading"
+            (click)="deactivateAccount()">
+
+            {{ isLoading ? 'Deactivating...' : 'Confirm Deactivation' }}
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </mat-dialog-content>
+
+</div>

@@ -9,7 +9,11 @@ import { MatButtonModule } from '@angular/material/button';
 import { CommonModule, CurrencyPipe, DatePipe } from '@angular/common';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { BreadcrumbComponent } from '../../../shared/breadcrumb/breadcrumb.component';
-
+import { finalize } from 'rxjs/operators';
+import { FavoriteService } from '../../../services/favorite/favorite.service';
+import { MatDialog } from '@angular/material/dialog';
+import { AuthRequiredDialogComponent } from
+  '../../../dialog/auth-required-dialog/auth-required-dialog.component';
 
 @Component({
   selector: 'app-property-details',
@@ -22,12 +26,18 @@ export class PropertyDetailsComponent {
   public property!:Bien;
   public selectedImage!: Image;
   public adresse!:string;
+  isSaved = false;
+  isSavingFavorite = false;
+  private favoriteIds = new Set<number>();
   private bienService=inject(BienService);
   private route=inject(ActivatedRoute);
   private router=inject(Router);
   private propertyId!:number;
   private translateService=inject(TranslateService);
+  private favoriteService=inject(FavoriteService);
+  private dialog=inject(MatDialog);
   
+
 
 
   ngOnInit(){
@@ -42,8 +52,9 @@ export class PropertyDetailsComponent {
       console.log(data);
       if (this.property?.images?.length) {
       const primary = this.property.images.find(i => i.primary);
-      this.selectedImage = primary ?? this.property.images[0];
+      this.selectedImage = primary ?? this.property.images[0];   
   }
+    this.loadFavoriteStatus();
   })
   }
   navBack(){
@@ -111,4 +122,70 @@ navToDemandeVisite(){
   this.router.navigate(['/visite', this.propertyId]);
  
 }
+loadFavoriteStatus(): void {
+
+  this.favoriteService.getFavorites().subscribe({
+    next: (ids: number[]) => {
+      this.favoriteIds = new Set(ids);
+
+      if (this.property?.idBien) {
+        this.isSaved = this.favoriteIds.has(
+          Number(this.property.idBien)
+        );
+      }
+    },
+    error: error => {
+      console.error('Unable to retrieve favorites:', error);
+    }
+  });
+}
+
+toggleSavedProperty(): void {
+
+  const bienId = Number(this.property?.idBien);
+
+  if (!bienId || this.isSavingFavorite) {
+    return;
+  }
+
+  this.isSavingFavorite = true;
+
+  const request$ = this.isSaved
+    ? this.favoriteService.removeFavorite(bienId)
+    : this.favoriteService.saveFavorite(bienId);
+
+  request$
+    .pipe(
+      finalize(() => {
+        this.isSavingFavorite = false;
+      })
+    )
+    .subscribe({
+      next: () => {
+        this.isSaved = !this.isSaved;
+
+        if (this.isSaved) {
+          this.favoriteIds.add(bienId);
+        } else {
+          this.favoriteIds.delete(bienId);
+        }
+      },
+      error: error => {
+        console.error('Unable to update favorite:', error);
+      }
+    });
+}
+removeFavorite(bienId: number): void {
+  this.favoriteService.removeFavorite(bienId).subscribe({
+    next: () => {
+      this.favoriteIds.delete(bienId);
+
+      console.log('Favorite removed successfully.');
+    },
+    error: error => {
+      console.error('Error removing favorite:', error);
+    }
+  });
+}
+
 }

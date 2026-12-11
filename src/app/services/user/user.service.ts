@@ -108,15 +108,15 @@ export class UserService{
     return this.httpclient.post<User>(`${this.addUserUrl}`, user);
   }
 
-  public updateUser(user: User): Observable<User>{
-    return this.httpclient.put<User>(`${this.updateUserUrl}${user.id_user}`,user);
+  public updateUser(id: number, user: User): Observable<User>{
+    return this.httpclient.put<User>(`${this.updateUserUrl}/${id}`,user);
   }
-  public getUserById(id:number): Observable<User>{
-    return this.httpclient.get<User>(`${this.baseUrl}/id`);
+  public getUserById(id:number, user: User): Observable<User>{
+    return this.httpclient.get<User>(`${this.baseUrl}/${id}`);
   }
   
   public deleteUser(id:number): Observable<User>{
-    return this.httpclient.delete<User>(`${this.deleteUserUrl}`+id);
+    return this.httpclient.delete<User>(`${this.deleteUserUrl}${id}`);
   }
     
 }

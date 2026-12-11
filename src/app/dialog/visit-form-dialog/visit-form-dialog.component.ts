@@ -27,6 +27,7 @@ import { MatDividerModule } from '@angular/material/divider';
 import { BienService } from '../../services/biens/bien.service';
 import { Bien } from '../../models/bien.model';
 import { ReservationService } from '../../services/reservation/reservation.service';
+import { UserService } from '../../services/user/user.service';
 
 export interface DemandeVisiteDialogData {
   idBien: number;
@@ -50,16 +51,25 @@ export interface DemandeVisiteDialogData {
   styleUrl: './visit-form-dialog.component.css'
 })
 export class VisitFormDialogComponent {
-  demandeForm: FormGroup;
-  etape=1;
+     demandeForm!: FormGroup;
+
+  etape = 1;
+
   fichiers: File[] = [];
+
   erreurFichier: string | null = null;
+
   bien: Bien | null = null;
-  agent= {
+
+  isSubmitting = false;
+
+  erreurReservation: string | null = null;
+
+  agent = {
     nom: 'Dupont',
     prenom: 'Emilie',
     email: 'emilie.dupont@immo-horizon.be'
-  }
+  };
 
   readonly tailleMaxFichier = 5 * 1024 * 1024;
 
@@ -72,204 +82,340 @@ export class VisitFormDialogComponent {
     'jpeg',
     'png'
   ];
- 
 
   constructor(
     private fb: FormBuilder,
-    private dialogRef: MatDialogRef<DemandeVisiteComponent>,
+
+    private dialogRef: MatDialogRef<VisitFormDialogComponent>,
+
     @Inject(MAT_DIALOG_DATA)
     public data: DemandeVisiteDialogData,
+
     private bienService: BienService,
-    private reservationService: ReservationService
+
+    private reservationService: ReservationService,
+
+    private userService: UserService
   ) {
 
+    // Initialize the form AFTER FormBuilder injection
     this.demandeForm = this.fb.group({
 
-  titre: ['', Validators.required],
+      titre: ['', Validators.required],
 
-  prenom: ['', [
-    Validators.required,
-    Validators.minLength(2)
-  ]],
+      prenom: ['', Validators.required],
 
-  nom: ['', [
-    Validators.required,
-    Validators.minLength(2)
-  ]],
+      nom: ['', Validators.required],
 
-  email: ['', [
-    Validators.required,
-    Validators.email
-  ]],
+      email: ['', [
+        Validators.required,
+        Validators.email
+      ]],
 
-  telephone: ['', [
-    Validators.required,
-    Validators.pattern(/^[+0-9\s().-]{8,20}$/)
-  ]],
+      telephone: ['', Validators.required],
 
-  dateEntree: [null, Validators.required],
+      dateEntree: [null, Validators.required],
 
-  occupants: [1, [
-    Validators.required,
-    Validators.min(1)
-  ]],
+      occupants: [1, [
+        Validators.required,
+        Validators.min(1)
+      ]],
 
-  enfants: [null, [
-    Validators.min(0)
-  ]],
+      enfants: [null],
 
-  animaux: [null],
+      animaux: [null],
 
-  revenuSuffisant: [null],
+      revenuSuffisant: [null],
 
-  garant: [null],
+      garant: [null],
 
-  commentaires: ['']
+      commentaires: ['']
 
-});
-
-    this.bienService.getPropertyById(this.data.idBien).subscribe((bien) => {
-      this.bien = bien;
     });
+
   }
 
+  ngOnInit(): void {
 
-onFileSelected(event: Event): void {
+    this.chargerBien();
 
-  const input = event.target as HTMLInputElement;
+    this.chargerUtilisateur();
 
-  if (!input.files || input.files.length === 0) {
-    return;
   }
 
-  const fichiersSelectionnes = Array.from(input.files);
+  // =====================================================
+  // LOAD PROPERTY
+  // =====================================================
 
-  const extensionsAutorisees = [
-    'pdf', 'doc', 'txt', 'jpg', 'jpeg', 'png'
-  ];
+  chargerBien(): void {
 
-  this.erreurFichier = '';
+    this.bienService
+      .getPropertyById(this.data.idBien)
+      .subscribe({
 
-  for (const fichier of fichiersSelectionnes) {
+        next: (bien) => {
+          this.bien = bien;
+        },
 
-    const extension = fichier.name
-      .split('.')
-      .pop()
-      ?.toLowerCase();
+        error: (error) => {
+          console.error(
+            'Erreur lors du chargement du bien',
+            error
+          );
+        }
 
-    if (!extension || !extensionsAutorisees.includes(extension)) {
-      this.erreurFichier = `Le fichier ${fichier.name} possède un format non autorisé.`;
-      continue;
-    }
+      });
 
-    if (fichier.size > 5 * 1024 * 1024) {
-      this.erreurFichier = `Le fichier ${fichier.name} dépasse la taille maximale de 5 Mo.`;
-      continue;
-    }
-
-    // Éviter les doublons
-    const existe = this.fichiers.some(
-      f => f.name === fichier.name && f.size === fichier.size
-    );
-
-    if (!existe) {
-      this.fichiers.push(fichier);
-    }
   }
 
-  // Permet de sélectionner à nouveau le même fichier
-  input.value = '';
-}
+  // =====================================================
+  // LOAD CURRENT USER
+  // =====================================================
 
-  /**
-   * Supprimer le document sélectionné.
-   */
+  chargerUtilisateur(): void {
+
+    this.userService.getUser().subscribe({
+
+      next: (users) => {
+
+        if (users && users.length > 0) {
+
+          const currentUser = users[0];
+
+          this.demandeForm.patchValue({
+
+            prenom: currentUser.prenom,
+
+            nom: currentUser.nom,
+
+            email: currentUser.email,
+
+            telephone: currentUser.noGSM
+
+          });
+
+        }
+
+      },
+
+      error: (error) => {
+
+        console.error(
+          'Erreur lors du chargement de l’utilisateur',
+          error
+        );
+
+      }
+
+    });
+
+  }
+
+  // =====================================================
+  // FILE UPLOAD
+  // =====================================================
+
+  onFileSelected(event: Event): void {
+
+    const input = event.target as HTMLInputElement;
+
+    if (!input.files || input.files.length === 0) {
+      return;
+    }
+
+    const fichiersSelectionnes = Array.from(input.files);
+
+    this.erreurFichier = null;
+
+    for (const fichier of fichiersSelectionnes) {
+
+      const extension = fichier.name
+        .split('.')
+        .pop()
+        ?.toLowerCase();
+
+      if (
+        !extension ||
+        !this.formatsAutorises.includes(extension)
+      ) {
+
+        this.erreurFichier =
+          `Le fichier ${fichier.name} possède un format non autorisé.`;
+
+        continue;
+
+      }
+
+      if (fichier.size > this.tailleMaxFichier) {
+
+        this.erreurFichier =
+          `Le fichier ${fichier.name} dépasse la taille maximale de 5 Mo.`;
+
+        continue;
+
+      }
+
+      // Avoid duplicate files
+      const existe = this.fichiers.some(
+        f =>
+          f.name === fichier.name &&
+          f.size === fichier.size
+      );
+
+      if (!existe) {
+        this.fichiers.push(fichier);
+      }
+
+    }
+
+    // Allow selecting the same file again
+    input.value = '';
+
+  }
+
   supprimerFichier(index: number): void {
+
     this.fichiers.splice(index, 1);
+
   }
 
-  /**
-   * Vérifier les informations avant de passer à l'étape suivante.
-   */
+  // =====================================================
+  // FORM NAVIGATION
+  // =====================================================
+
   suivant(): void {
 
     this.demandeForm.markAllAsTouched();
 
     if (this.demandeForm.invalid) {
-      console.log('Formulaire invalide, veuillez corriger les erreurs.');
+
+      console.log(
+        'Formulaire invalide, veuillez corriger les erreurs.'
+      );
+
       return;
+
     }
-    this.etape +=1;
 
-    
+    this.etape++;
+
   }
 
-  /**
-   * Fermer la fenêtre sans envoyer la demande.
-   */
+  retour(): void {
+
+    if (this.etape > 1) {
+      this.etape--;
+    }
+
+  }
+
   fermer(): void {
-    this.dialogRef.close();
+
+    if (!this.isSubmitting) {
+      this.dialogRef.close();
+    }
+
   }
 
-  /**
-   * Vérifier si un champ est invalide et a été touché.
-   */
   champInvalide(nomChamp: string): boolean {
 
     const champ = this.demandeForm.get(nomChamp);
 
-    return !!champ && champ.invalid &&
+    return !!champ &&
+      champ.invalid &&
       (champ.touched || champ.dirty);
+
   }
 
+  // =====================================================
+  // CONFIRM RESERVATION
+  // =====================================================
 
-retour(): void {
-  this.etape = 1;
-}
+  confirmerReservation(): void {
 
-confirmerReservation(): void {
-  this.etape+=1;
-  const [heureDebut, heureFin] = this.data.heureVisite
-  .split(' - ')
-  .map(time => time.trim());
-  const resultat = {
-    ...this.demandeForm.value,
-    idBien: this.data.idBien,
-    prenom: this.demandeForm.value.prenom,
-    nom: this.demandeForm.value.nom,
-    email: this.demandeForm.value.email,
-    telephone: this.demandeForm.value.telephone,  
-    dateVisite: this.data.dateVisite,
-    heureDebut: heureDebut,
-    heureFin: heureFin,
-    document: this.fichiers
-  };
-  console.log('Données de réservation à envoyer :', resultat);
-   this.reservationService
-    .creerReservation(resultat, this.fichiers)
-    .subscribe({
-      next: () => {
-        this.etape += 1;
-        console.log('Réservation créée avec succès');
-      },
-      error: (error) => {
-        console.error(
-          'Erreur lors de la réservation',
-          error
-        );
-      }
-    });
+    if (this.isSubmitting) {
+      return;
+    }
 
-  // Les données sont transmises au composant parent.
-    // Le parent pourra ensuite afficher l'étape suivante.
-    if(this.etape === 4) {
-    this.dialogRef.close({
-      ...this.demandeForm.value,
+    this.demandeForm.markAllAsTouched();
+
+    if (this.demandeForm.invalid) {
+      return;
+    }
+
+    this.isSubmitting = true;
+
+    this.erreurReservation = null;
+
+    // Extract start and end times
+    const [heureDebut, heureFin] = this.data.heureVisite
+      .split(' - ')
+      .map(time => time.trim());
+
+    // Prepare reservation data
+    const resultat = {
+
+      ...this.demandeForm.getRawValue(),
+
       idBien: this.data.idBien,
+
       dateVisite: this.data.dateVisite,
-      heureVisite: this.data.heureVisite,
-      documents: this.fichiers
-    });}
-}
+
+      heureDebut,
+
+      heureFin
+
+    };
+
+    console.log(
+      'Données de réservation :',
+      resultat
+    );
+
+    // Send reservation to backend
+    this.reservationService
+      .creerReservation(resultat, this.fichiers)
+      .subscribe({
+
+        next: (response) => {
+
+          console.log(
+            'Réservation créée avec succès',
+            response
+          );
+
+          this.isSubmitting = false;
+
+          // Close only AFTER successful backend response
+          this.dialogRef.close({
+
+            success: true,
+
+            ...resultat,
+
+            documents: this.fichiers
+
+          });
+
+        },
+
+        error: (error) => {
+
+          console.error(
+            'Erreur lors de la réservation',
+            error
+          );
+
+          this.isSubmitting = false;
+
+          this.erreurReservation =
+            error?.error?.message ||
+            'Une erreur est survenue lors de la création de votre réservation. Veuillez réessayer.';
+
+        }
+
+      });
+
+  }
 
 }

@@ -226,11 +226,14 @@
             mat-button
             type="button"
             class="icon-button"
-            aria-label="Favorite"
+            aria-label="Save property"
+            [disabled]="isSavingFavorite"
+            (click)="toggleSavedProperty()"
           >
-            <mat-icon>favorite_border</mat-icon>
+            <mat-icon>
+              {{ isSaved ? 'favorite' : 'favorite_border' }}
+            </mat-icon>
           </button>
-
 
           <button
             mat-button

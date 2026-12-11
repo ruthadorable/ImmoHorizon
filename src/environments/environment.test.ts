@@ -1,4 +1,4 @@
 export const environment = {
   production: false,
-  apiUrl: 'https://test-api.immohorizon.com/api'
+  apiUrl: 'https://test-api.immohorizon.com'
 };

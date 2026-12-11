@@ -41,4 +41,36 @@ export class ReservationService {
       formData
     );
   }
+  getMesVisites(): Observable<ReservationVisite[]> {
+    return this.http.get<ReservationVisite[]>(
+      `${this.apiUrl}/mes-visites`
+    );
+  }
+
+  getVisiteById(id: number): Observable<ReservationVisite> {
+    return this.http.get<ReservationVisite>(
+      `${this.apiUrl}/${id}`
+    );
+  }
+
+    // Update visit status
+  updateStatus(
+    idReservation: number,
+    statut: string
+  ): Observable<ReservationVisite> {
+
+    return this.http.put<ReservationVisite>(
+      `${this.apiUrl}/${idReservation}/statut`,
+      { statut }
+    );
+  }
+
+  // Delete reservation
+  deleteReservation(idReservation: number): Observable<void> {
+    return this.http.delete<void>(
+      `${this.apiUrl}/${idReservation}`
+    );
+  }
+
+
 }

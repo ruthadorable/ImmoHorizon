@@ -142,26 +142,48 @@ get prixAffiche(): string {
   }).format(prix);
 }
 
-creneauxVisite: CreneauVisite[] = [
-  {
-    id: 1,
-    date: new Date(2026, 10, 14),
-    heure: '10:00 - 10:30',
-    indisponible: false
-  },
-  {
-    id: 2,
-    date: new Date(2026, 10, 17),
-    heure: '14:00 - 14:30',
-    indisponible: false
-  },
-  {
-    id: 3,
-    date: new Date(2026, 10, 19),
-    heure: '16:00 - 16:30',
-    indisponible: false
+creneauxVisite: CreneauVisite[] = this.generateCreneaux();
+
+generateCreneaux(): CreneauVisite[] {
+  const creneaux: CreneauVisite[] = [];
+  const heures = [
+    '10:00 - 10:30',
+    '11:00 - 11:30',
+    '14:00 - 14:30',
+    '15:00 - 15:30',
+    '16:00 - 16:30'
+  ];
+
+  const today = new Date();
+
+  for (let i = 1; i <= 3; i++) {
+    const date = new Date(today);
+
+    // Random date between tomorrow and 30 days from now
+    date.setDate(today.getDate() + Math.floor(Math.random() * 30) + 1);
+
+    // Remove duplicates if necessary
+    while (creneaux.some(c =>
+      c.date.toDateString() === date.toDateString()
+    )) {
+      date.setDate(today.getDate() + Math.floor(Math.random() * 30) + 1);
+    }
+
+    // Random time slot
+    const heure = heures[Math.floor(Math.random() * heures.length)];
+
+    creneaux.push({
+      id: i,
+      date: date,
+      heure: heure,
+      indisponible: false
+    });
   }
-];
+
+  return creneaux.sort(
+    (a, b) => a.date.getTime() - b.date.getTime()
+  );
+}
 
 creneauSelectionne: CreneauVisite | null = null;
 

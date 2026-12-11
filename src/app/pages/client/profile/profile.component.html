@@ -73,7 +73,7 @@
 
         <button class="account-button" (click)="editProfile()">
           <img [src]="user?.avatar" [alt]="user?.nom" />
-          <span>{{ user?.nom }}</span>
+          <span>{{ user?.prenom }} {{ user?.nom }}</span>
           <mat-icon>keyboard_arrow_down</mat-icon>
         </button>
       </div>
@@ -93,7 +93,7 @@
           </div>
 
           <div class="profile-info">
-            <h1>{{ user?.nom }}</h1>
+            <h1> {{ user?.prenom }} {{ user?.nom }}</h1>
 
             <p class="email-line">
               <mat-icon>person_outline</mat-icon>
@@ -159,42 +159,33 @@
 
           @if (filteredProperties.length > 0) {
             <div class="property-grid">
-              @for (property of filteredProperties; track property.id) {
-                <article class="property-card">
-                  <div class="property-image-wrap"
-                       (click)="openItem('property', property.id)">
-                    <img class="property-image"
-                         [src]="property.image"
-                         [alt]="property.title" />
+              @for (bien of savedProperties; track bien.idBien) {
+                <div class="bg-white rounded-lg shadow p-4">
 
-                    <span class="purpose-pill">{{ property.purpose }}</span>
+                  <img
+                    [src]="bien.images?.[0]?.url"
+                    [alt]="bien.typeDeBien"
+                    class="w-full h-48 object-cover rounded-lg"
+                  />
 
-                    <button class="heart-button"
-                            [class.is-saved]="property.saved"
-                            aria-label="Remove saved property"
-                            (click)="$event.stopPropagation(); toggleSaved(property)">
-                      <mat-icon>{{ property.saved ? 'favorite' : 'favorite_border' }}</mat-icon>
-                    </button>
-                  </div>
+                  <h3 class="font-semibold mt-3">
+                    {{ bien.typeDeBien }}
+                  </h3>
 
-                  <div class="property-info">
-                    <p class="property-price">
-                      {{ property.price | currency:'EUR':'symbol':'1.0-0' }}
-                    </p>
-                    <h3>{{ property.title }}</h3>
+                  <p>{{ bien.rue }}, {{ bien.commune }}</p>
 
-                    <p class="property-address">
-                      <mat-icon>place</mat-icon>
-                      <span>{{ property.address }}, {{ property.city }}</span>
-                    </p>
+                  <p class="font-bold">
+                    {{ bien.prix | number:'1.0-0':'fr' }} €
+                  </p>
 
-                    <div class="property-features">
-                      <span><mat-icon>bed</mat-icon>{{ property.beds }} beds</span>
-                      <span><mat-icon>bathtub</mat-icon>{{ property.baths }} bath</span>
-                      <span><mat-icon>square_foot</mat-icon>{{ property.area }} sq.ft</span>
-                    </div>
-                  </div>
-                </article>
+                  <button
+                    type="button"
+                    (click)="removeFavorite(bien)"
+                  >
+                    Remove from favorites
+                  </button>
+
+                </div>
               }
             </div>
           } @else {
@@ -224,16 +215,19 @@
           <div class="activity-list">
             @for (visit of visits; track visit.id) {
               <button class="activity-row" (click)="openItem('visit', visit.id)">
-                <img [src]="visit.image" [alt]="visit.title" />
-                <div class="activity-copy">
-                  <h3>{{ visit.title }}</h3>
-                  <p>{{ visit.date }}</p>
-                  <span class="activity-address">{{ visit.address }}</span>
-                </div>
+                <img
+                  [src]="getBienImage(visit.bienId)"
+                  [alt]="getBienAdress(visit.bienId)"
+                />
+
+                <span class="mini-copy">
+                  <strong>{{ getBienAdress(visit.bienId) }}</strong>
+                  <small>{{ visit.dateCreation }}</small>
+                </span>
                 <span class="status-pill"
-                      [class.status-green]="visit.status === 'Confirmed'"
-                      [class.status-orange]="visit.status === 'Pending'">
-                  {{ visit.status }}
+                      [class.status-green]="visit.statut === 'Confirmed'"
+                      [class.status-orange]="visit.statut === 'Pending'">
+                  {{ visit.statut }}
                 </span>
                 <mat-icon class="row-chevron">chevron_right</mat-icon>
               </button>
@@ -260,17 +254,17 @@
             @for (application of candidacies; track application.id) {
               <button class="activity-row"
                       (click)="openItem('candidacy', application.id)">
-                <img [src]="application.image" [alt]="application.title" />
+                <img [src]="application.bien?.images?.[0] " [alt]="application.bien?.title" />
                 <div class="activity-copy">
-                  <h3>{{ application.title }}</h3>
-                  <p>{{ application.address }}</p>
-                  <span class="activity-address">{{ application.date }}</span>
+                  <h3>{{ application.bien?.title }}</h3>
+                  <p>{{ application.bien?.rue }} {{ application.bien?.numero }} ,{{ application.bien?.code_postal }} {{ application.bien?.commune }}</p>
+                  <span class="activity-address">{{ application.createdAt }}</span>
                 </div>
                 <span class="status-pill"
-                      [class.status-blue]="application.status === 'Under review'"
-                      [class.status-green]="application.status === 'Accepted'"
-                      [class.status-red]="application.status === 'Rejected'">
-                  {{ application.status }}
+                      [class.status-blue]="application.statut === 'EN_ATTENTE'"
+                      [class.status-green]="application.statut === 'ACCEPTEE'"
+                      [class.status-red]="application.statut === 'REFUSEE'">
+                  {{ application.statut }}
                 </span>
                 <mat-icon class="row-chevron">chevron_right</mat-icon>
               </button>
@@ -339,15 +333,19 @@
 
             @for (visit of visits; track visit.id) {
               <button class="mini-row" (click)="openItem('visit', visit.id)">
-                <img [src]="visit.image" [alt]="visit.title" />
+                <img
+                  [src]="getBienImage(visit.bienId)"
+                  [alt]="getBienAdress(visit.bienId)"
+                />
+
                 <span class="mini-copy">
-                  <strong>{{ visit.title }}</strong>
-                  <small>{{ visit.date }}</small>
-                </span>
+                  <strong>{{ getBienAdress(visit.bienId) }}</strong>
+                  <small>{{ visit.dateCreation }}</small>
+                </span> 
                 <span class="status-pill mini-status"
-                      [class.status-green]="visit.status === 'Confirmed'"
-                      [class.status-orange]="visit.status === 'Pending'">
-                  {{ visit.status }}
+                      [class.status-green]="visit.statut === 'Confirmed'"
+                      [class.status-orange]="visit.statut === 'Pending'">
+                  {{ visit.statut }}
                 </span>
               </button>
             }
@@ -367,16 +365,16 @@
 
             @for (application of candidacies; track application.id) {
               <button class="mini-row" (click)="openItem('candidacy', application.id)">
-                <img [src]="application.image" [alt]="application.title" />
+                <img [src]="application.bien?.images?.[0]" [alt]="application.bien?.title" />
                 <span class="mini-copy">
-                  <strong>{{ application.title }}</strong>
-                  <small>{{ application.date }}</small>
+                  <strong>{{ application.bien?.title }}</strong>
+                  <small>{{ application.createdAt }}</small>
                 </span>
                 <span class="status-pill mini-status"
-                      [class.status-blue]="application.status === 'Under review'"
-                      [class.status-green]="application.status === 'Accepted'"
-                      [class.status-red]="application.status === 'Rejected'">
-                  {{ application.status }}
+                      [class.status-blue]="application.statut === 'EN_ATTENTE'"
+                      [class.status-green]="application.statut === 'ACCEPTEE'"
+                      [class.status-red]="application.statut === 'REFUSEE'">
+                  {{ application.statut }}
                 </span>
               </button>
             }
@@ -395,7 +393,7 @@
             </div>
 
             @for (message of messages; track message.id) {
-              <button class="mini-message-row"
+              <!-- <button class="mini-message-row"
                       (click)="openItem('message', message.id)">
                 @if (message.avatar) {
                   <img [src]="message.avatar" [alt]="message.name" />
@@ -407,12 +405,12 @@
                   <small>{{ message.preview }}</small>
                 </span>
                 <span class="mini-message-meta">
-                  <small>{{ message.time }}</small>
+                  <!-- <small>{{ message.time }}</small>
                   @if (message.unread > 0) {
                     <span class="unread-badge">{{ message.unread }}</span>
                   }
-                </span>
-              </button>
+                </span> -->
+              <!-- </button> --> 
             }
           </section>
 
