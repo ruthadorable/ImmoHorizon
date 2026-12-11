@@ -49,10 +49,10 @@ public class SecurityConfig {
                                 "/api/blog/**",
                                 "/api/biens/**",
                                 "/api/biens/search",
-                                "/api/reservation-visite/**",
                                 "/api/biens/type/avendre",
                                 "/api/biens/type/alouer",
                                 "/api/biens/new",
+                                "/api/user/**",
                                 "/payment/v1/checkout",
                                 "/api/v1/**"
                         ).permitAll()
@@ -68,6 +68,10 @@ public class SecurityConfig {
                                 "/api/biens/publishlisting",
                                 "/api/biens/publish"
                         ).hasAnyRole("CLIENT")
+                        // Client request viewing
+                        .requestMatchers(HttpMethod.GET,
+                                "/api/reservation-visite/**")
+                        .hasAnyRole("CLIENT")
 
                         // =========================
                         // PROPERTY CREATION

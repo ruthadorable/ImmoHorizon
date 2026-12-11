@@ -4,8 +4,11 @@ import com.immohorizon.propertymanagement.dto.ReservationVisiteRequest;
 import com.immohorizon.propertymanagement.dto.ReservationVisiteResponse;
 import com.immohorizon.propertymanagement.model.ReservationVisite;
 import com.immohorizon.propertymanagement.services.ReservationVisiteService;
+import com.immohorizon.propertymanagement.services.UserService;
 import jakarta.validation.Valid;
-
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.security.core.Authentication;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -18,6 +21,9 @@ import java.util.List;
 @RequestMapping("/api/reservation-visite")
 @CrossOrigin(origins="http://localhost:4200")
 public class ReservationVisiteController {
+
+    private static final Logger logger =
+            LoggerFactory.getLogger(UserService.class);
 
     private final ReservationVisiteService reservationService;
 
@@ -52,5 +58,40 @@ public class ReservationVisiteController {
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(response);
+    }
+    // Get authenticated user's visits
+    @GetMapping("/mes-visites")
+    public ResponseEntity<List<ReservationVisite>> getMesVisites(
+            Authentication authentication) {
+        logger.info("GET mes-visites");
+
+        String email = authentication.getName();
+
+        List<ReservationVisite> visites =
+                reservationService.getMesVisites(email);
+
+        return ResponseEntity.ok(visites);
+    }
+
+    // Update visit status
+    @PutMapping("/{idReservation}/statut")
+    public ResponseEntity<ReservationVisite> updateStatus(
+            @PathVariable Long idReservation,
+            @RequestParam String statut) {
+
+        ReservationVisite updated =
+                reservationService.updateStatus(idReservation, statut);
+
+        return ResponseEntity.ok(updated);
+    }
+
+    // Delete a visit reservation
+    @DeleteMapping("/{idReservation}")
+    public ResponseEntity<Void> deleteReservation(
+            @PathVariable Long idReservation) {
+
+        reservationService.deleteReservation(idReservation);
+
+        return ResponseEntity.noContent().build();
     }
 }

@@ -22,4 +22,8 @@ public interface ReservationVisiteRepository extends JpaRepository<ReservationVi
 
     // Récupérer les réservations selon leur statut
     List<ReservationVisite> findByStatut(StatutReservation statut);
+
+    List<ReservationVisite>
+    findByEmailOrderByCreatedAtDesc(String email);
+
 }

@@ -10,5 +10,7 @@ public interface UserMapper {
 
     UserDto toDto(User user);
 
+    User toEntity(UserDto dto);
+
     User toEntity(LoginRequest dto);
 }

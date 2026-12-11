@@ -39,6 +39,9 @@ public class ReservationVisite {
     @Column(nullable = false)
     private LocalTime heureFin;
 
+    @Column
+    private LocalDateTime createdAt;
+
 
     // Coordonnées du candidat
     @Column(nullable = false)

@@ -135,6 +135,8 @@ public class UserService {
     public UserDto getUserById(int id) {
         return mapper.toDto(userRepo.getReferenceById(id));
     }
+
+
     public UserDto updateUser(
             int id,
             UpdateUserRequest request

@@ -126,4 +126,43 @@ public class ReservationVisiteService {
         return reservationRepository.save(reservation);
     }
 
+    public List<ReservationVisite> getMesVisites(String email) {
+        return reservationRepository.findByEmailOrderByCreatedAtDesc(email);
+    }
+
+    public ReservationVisite updateStatus(
+            Long idReservation,
+            String statut) {
+
+        ReservationVisite reservation = reservationRepository
+                .findById(idReservation)
+                .orElseThrow(() ->
+                        new RuntimeException("Réservation introuvable")
+                );
+
+        try {
+            reservation.setStatut(
+                    StatutReservation.valueOf(statut.toUpperCase())
+            );
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException(
+                    "Statut de réservation invalide : " + statut
+            );
+        }
+
+        return reservationRepository.save(reservation);
+    }
+
+    public void deleteReservation(Long idReservation) {
+
+        ReservationVisite reservation = reservationRepository
+                .findById(idReservation)
+                .orElseThrow(() ->
+                        new RuntimeException("Réservation introuvable")
+                );
+
+        reservationRepository.delete(reservation);
+    }
+
+
 }
