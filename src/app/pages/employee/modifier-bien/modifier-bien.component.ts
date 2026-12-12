@@ -197,89 +197,85 @@ export class ModifierBienComponent implements OnInit, OnDestroy {
   // UPDATE PROPERTY
   // ==========================================
 
-  onSubmit(): void {
+ onSubmit(): void {
+  if (this.isSaving) return;
 
-    if (this.isSaving) {
-      return;
-    }
+  if (this.propertyForm.invalid) {
+    this.propertyForm.markAllAsTouched();
+    return;
+  }
 
-    if (this.propertyForm.invalid) {
-      this.propertyForm.markAllAsTouched();
-      return;
-    }
+  if (!this.property) {
+    console.error('Cannot update: property is not loaded');
+    return;
+  }
 
-    if (!this.property) {
-      console.error('Cannot update: property is not loaded');
-      return;
-    }
+  // Extract actual File objects
+  const files: File[] = this.newImages
+    .map(image => image.file)
+    .filter((file): file is File => file instanceof File);
 
-    // Extract new files.
-    const files: File[] = this.newImages
-      .map(image => image.file)
-      .filter((file): file is File => file instanceof File);
+  const updatedBien: Bien = {
+    ...this.property,
+    ...this.propertyForm.getRawValue(),
+    images: [...(this.property.images ?? [])]
+  };
 
-          const updatedBien: Bien = {
-        ...this.property,
-        ...this.propertyForm.getRawValue(),
-        images: [...(this.property.images ?? [])]
-      };
+  console.log('Updating property:', updatedBien);
+  console.log('Files:', files.map(f => ({
+    name: f.name,
+    type: f.type,
+    size: f.size
+  })));
+  console.log('Deleted image IDs:', this.deletedImages);
 
-    console.log('Updating property:', updatedBien);
-    console.log('Uploading files:', files);
-    console.log('Deleting images:', this.deletedImages);
+  this.isSaving = true;
 
-    this.isSaving = true;
+  this.bienService.updateBien(
+    this.propertyId,
+    updatedBien,
+    files,
+    [...new Set(this.deletedImages)]
+  ).subscribe({
+    next: (response) => {
+      console.log('Property updated successfully:', response);
 
-    this.bienService.updateBien(
-      this.propertyId,
-      updatedBien,
-      files,
-      [...new Set(this.deletedImages)]
-    ).subscribe({
-
-      next: (response) => {
-
-        console.log('Property updated successfully:', response);
-
-        // Refresh from backend to retrieve persisted image URLs.
-        this.newImages.forEach(image => {
-          if (image.url?.startsWith('blob:')) {
-            URL.revokeObjectURL(image.url);
-          }
-        });
-
-        this.newImages = [];
-        this.selectedFiles = [];
-        this.deletedImages = [];
-
-        this.loadProperty();
-
-        this.isSaving = false;
-      },
-
-      error: (error) => {
-
-        console.error('Property update failed:', error);
-
-        if (error.status === 403) {
-          console.error('Access denied: check JWT and backend authorization.');
+      this.newImages.forEach(image => {
+        if (image.url?.startsWith('blob:')) {
+          URL.revokeObjectURL(image.url);
         }
+      });
 
-        if (error.status === 413) {
-          console.error('Uploaded images exceed the server upload limit.');
-        }
+      this.newImages = [];
+      this.selectedFiles = [];
+      this.deletedImages = [];
 
-        if (error.status === 500) {
-          console.error('Backend error while updating property/images.');
-        }
+      this.isSaving = false;
 
-        this.isSaving = false;
+      // Navigate only after successful update
+      this.router.navigate(['/']); // Replace with your property listing route
+    },
+
+    error: (error) => {
+      console.error('Property update failed:', {
+        status: error.status,
+        message: error.message,
+        body: error.error,
+        headers: error.headers
+      });
+
+      if (error.status === 403) {
+        console.error('403: Check JWT, user roles, and AWS proxy.');
+      } else if (error.status === 413) {
+        console.error('413: Request exceeds upload limit.');
+      } else if (error.status === 415) {
+        console.error('415: Unsupported multipart content type.');
       }
 
-    });
-    this.navBack();
-
-  }
+      this.isSaving = false;
+    }
+  });
+}
 
   // ==========================================
   // IMAGE UPLOAD
