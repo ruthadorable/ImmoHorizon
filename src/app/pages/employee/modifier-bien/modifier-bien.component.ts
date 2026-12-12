@@ -253,7 +253,7 @@ export class ModifierBienComponent implements OnInit, OnDestroy {
       this.isSaving = false;
 
       // Navigate only after successful update
-      this.router.navigate(['/']); // Replace with your property listing route
+      this.router.navigate(['/admin/properties']);
     },
 
     error: (error) => {
