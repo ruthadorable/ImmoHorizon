@@ -88,7 +88,7 @@ public class SecurityConfig {
 
                         .requestMatchers(
                                 HttpMethod.PUT,
-                                "/api/biens/**"
+                                "/api/biens/update/**"
                         ).hasAnyRole("EMPLOYE", "ADMIN")
 
                         // =========================
