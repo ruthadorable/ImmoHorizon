@@ -1,4 +1,4 @@
-import { Component, HostListener } from '@angular/core';
+import { Component, computed, HostListener, inject } from '@angular/core';
 import { MatButton, MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatCalendar } from '@angular/material/datepicker';
@@ -12,6 +12,7 @@ import { MatMenuModule } from '@angular/material/menu';
 import { RouterOutlet } from '@angular/router';
 import {MatBadgeModule} from '@angular/material/badge'
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
+import { LoginService } from '../../../services/auth/login/login.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -26,6 +27,9 @@ export class DashboardComponent {
 badgevisible = false;
 isMobile = window.innerWidth <= 768;
 drawerOpened = !this.isMobile;
+loginService= inject(LoginService);
+username = this.loginService.username;
+prenom = computed(() => this.loginService.user()?.prenom ?? '');
 constructor(
   private breakpointObserver: BreakpointObserver
 ) {

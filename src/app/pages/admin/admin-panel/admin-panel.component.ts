@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -11,6 +11,7 @@ import { RouterOutlet } from '@angular/router';
 import { SidenavComponent } from '../../employee/shared/sidenav/sidenav.component';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { AdminSidenavComponent } from '../admin-sidenav/admin-sidenav.component';
+import { LoginService } from '../../../services/auth/login/login.service';
 
 @Component({
   selector: 'app-admin-panel',
@@ -20,6 +21,8 @@ import { AdminSidenavComponent } from '../admin-sidenav/admin-sidenav.component'
   styleUrl: './admin-panel.component.css'
 })
 export class AdminPanelComponent {
+loginService= inject(LoginService);
+username = this.loginService.username;
 badgevisible = false;
 isMobile = false;
 

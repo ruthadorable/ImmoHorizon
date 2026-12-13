@@ -38,110 +38,92 @@
   </div>
 
 
-  <!-- ====================================================== -->
-  <!-- GALLERY -->
-  <!-- ====================================================== -->
+<!-- ====================================================== -->
+<!-- GALLERY -->
+<!-- ====================================================== -->
 
-  <section
-    class="mx-auto w-full max-w-7xl px-4
-           sm:px-6
-           lg:px-8"
+<section
+  class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8"
+>
+
+  <!-- Main image -->
+  <div
+    class="group relative h-[280px] overflow-hidden rounded-xl bg-gray-100
+           sm:h-[400px] md:h-[500px] lg:h-[600px]"
   >
 
-    <!-- Main image -->
+      @if (selectedImage?.id != null) {
+      <img
+          [src]="getImageUrl(selectedImage)"
+          (error)="onImageError($event)"
+        />
+              } @else {
+        <img
+          src="./images/properties/penthouse1.jpg"
+          alt="Default property image"
+        />
+      }
+
+    <!-- Previous button -->
+    <button
+      type="button"
+      (click)="previousImage()"
+      aria-label="Previous image"
+      class="absolute left-2 top-1/2 flex h-10 w-10
+             -translate-y-1/2 items-center justify-center
+             rounded-full bg-white/80 shadow-lg
+             transition duration-300 hover:bg-white
+             sm:left-4 sm:h-12 sm:w-12"
+    >
+      <mat-icon>chevron_left</mat-icon>
+    </button>
+
+    <!-- Next button -->
+    <button
+      type="button"
+      (click)="nextImage()"
+      aria-label="Next image"
+      class="absolute right-2 top-1/2 flex h-10 w-10
+             -translate-y-1/2 items-center justify-center
+             rounded-full bg-white/80 shadow-lg
+             transition duration-300 hover:bg-white
+             sm:right-4 sm:h-12 sm:w-12"
+    >
+      <mat-icon>chevron_right</mat-icon>
+    </button>
+
+  </div>
+
+  <!-- Thumbnails -->
+  @if (property?.images?.length) {
+
     <div
-      class="group relative h-[280px] overflow-hidden rounded-xl bg-gray-100
-             sm:h-[400px]
-             md:h-[500px]
-             lg:h-[600px]"
+      class="mt-3 flex gap-2 overflow-x-auto pb-2
+             sm:mt-4 sm:gap-3"
     >
 
-      <!-- Property image -->
-      @if (selectedImage) {
+      @for (image of (property?.images); track image.id) {
 
         <img
-          [src]="getImageUrl(selectedImage.url)"
-          alt="Property image"
-          class="h-full w-full object-cover transition-all duration-500"
-        />
-
-      } @else {
-
-        <!-- Fallback image -->
-        <img
-          [src]="getImageUrl('./images/properties/penthouse1.jpg')"
-          alt="Default property image"
-          class="h-full w-full object-cover transition-all duration-500"
+              [src]="getImageUrl(image)"
+              (click)="selectImage(image)"
+              (error)="onImageError($event)"
+          loading="lazy"
+          class="h-16 w-20 flex-shrink-0 cursor-pointer
+                 rounded-lg border-2 object-cover transition
+                 sm:h-20 sm:w-28"
+          [class.border-blue-600]="selectedImage?.id === image.id"
+          [class.border-transparent]="selectedImage?.id !== image.id"
         />
 
       }
 
-
-      <!-- Previous button -->
-      <button
-        type="button"
-        (click)="previousImage()"
-        aria-label="Previous image"
-        class="absolute left-2 top-1/2 flex h-10 w-10
-               -translate-y-1/2 items-center justify-center
-               rounded-full bg-white/80 shadow-lg
-               transition duration-300
-               hover:bg-white
-               sm:left-4 sm:h-12 sm:w-12"
-      >
-        <mat-icon>chevron_left</mat-icon>
-      </button>
-
-
-      <!-- Next button -->
-      <button
-        type="button"
-        (click)="nextImage()"
-        aria-label="Next image"
-        class="absolute right-2 top-1/2 flex h-10 w-10
-               -translate-y-1/2 items-center justify-center
-               rounded-full bg-white/80 shadow-lg
-               transition duration-300
-               hover:bg-white
-               sm:right-4 sm:h-12 sm:w-12"
-      >
-        <mat-icon>chevron_right</mat-icon>
-      </button>
-
     </div>
 
+  }
 
-    <!-- ==================================================== -->
-    <!-- THUMBNAILS -->
-    <!-- ==================================================== -->
+</section>
 
-    @if (property.images?.length) {
-
-      <div
-        class="mt-3 flex gap-2 overflow-x-auto pb-2
-               sm:mt-4 sm:gap-3"
-      >
-
-        @for (img of property.images ?? []; track img.id) {
-
-          <img
-            [src]="getImageUrl(img.url)"
-            [alt]="'Property image ' + img.id"
-            (click)="selectImage(img)"
-            class="h-16 w-20 flex-shrink-0 cursor-pointer
-                   rounded-lg border-2 object-cover transition
-                   sm:h-20 sm:w-28"
-            [class.border-blue-600]="selectedImage.id === img.id"
-            [class.border-transparent]="selectedImage.id !== img.id"
-          />
-
-        }
-
-      </div>
-
-    }
-
-  </section>
 
 
   <!-- ====================================================== -->
@@ -185,7 +167,7 @@
           class="mt-4 text-3xl font-light
                  sm:text-4xl"
         >
-          {{ property.typeDeBien }}
+          {{ property?.typeDeBien }}
         </h1>
 
 
@@ -206,7 +188,7 @@
                    sm:text-4xl
                    md:text-5xl"
           >
-            {{ property.prix | number:'1.0-0':'fr' }} €
+            {{ property?.prix | number:'1.0-0':'fr' }} €
           </h2>
 
         </div>
@@ -275,7 +257,7 @@
             </p>
 
             <p class="text-2xl font-bold sm:text-3xl">
-              {{ property.chambres }}
+              {{ property?.chambres }}
             </p>
 
           </div>
@@ -289,7 +271,7 @@
             </p>
 
             <p class="text-2xl font-bold sm:text-3xl">
-              {{ property.salleDeBain }}
+              {{ property?.salleDeBain }}
             </p>
 
           </div>
@@ -303,7 +285,7 @@
             </p>
 
             <p class="text-2xl font-bold sm:text-3xl">
-              {{ property.superficie }} m²
+              {{ property?.superficie }} m²
             </p>
 
           </div>
@@ -317,7 +299,7 @@
             </p>
 
             <p class="text-2xl font-bold sm:text-3xl">
-              {{ property.surfaceJardinTerrasse }} m²
+              {{ property?.surfaceJardinTerrasse }} m²
             </p>
 
           </div>
@@ -342,7 +324,7 @@
             class="text-left leading-7 text-gray-700
                    sm:leading-8"
           >
-            {{ property.description }}
+            {{ property?.description }}
           </p>
 
         </section>
@@ -379,7 +361,7 @@
               <span>Reference</span>
 
               <span class="font-medium">
-                {{ property.proprietaireId ? 'Yes' : 'No' }}
+                {{ property?.proprietaireId ? 'Yes' : 'No' }}
               </span>
             </div>
 
@@ -395,7 +377,7 @@
               </span>
 
               <span class="font-medium">
-                {{ property.disponibilite | date:'dd/MM/yyyy' }}
+                {{ property?.disponibilite | date:'dd/MM/yyyy' }}
               </span>
             </div>
 
@@ -411,7 +393,7 @@
               </span>
 
               <span class="font-medium">
-                {{ property.jardin ? 'Yes' : 'No' }}
+                {{ property?.jardin ? 'Yes' : 'No' }}
               </span>
             </div>
 
@@ -427,7 +409,7 @@
               </span>
 
               <span class="font-medium">
-                {{ property.parking ? 'Yes' : 'No' }}
+                {{ property?.parking ? 'Yes' : 'No' }}
               </span>
             </div>
 
@@ -459,7 +441,7 @@
               </p>
 
               <p class="text-3xl font-bold sm:text-4xl">
-                {{ property.peb }}
+                {{ property?.peb }}
               </p>
 
             </div>

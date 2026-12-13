@@ -1,44 +1,43 @@
-import {
- HttpInterceptor,
- HttpRequest,
- HttpHandler
-} from '@angular/common/http';
 
-import { Injectable } from '@angular/core';
+import { HttpInterceptorFn } from '@angular/common/http';
+import { inject } from '@angular/core';
+import { LoginService } from '../services/auth/login/login.service';
 
 
-@Injectable()
-export class AuthInterceptor implements HttpInterceptor {
+export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
-  intercept(
-    req: HttpRequest<any>,
-    next: HttpHandler
-  ) {
+  const loginService = inject(LoginService);
 
-    const publicEndpoints = [
-      '/api/reservation-visite/creer'
-    ];
+  const token = loginService.getToken();
 
-    const isPublicEndpoint = publicEndpoints.some(
-      endpoint => req.url.includes(endpoint)
-    );
+  // Public endpoints
+  const publicEndpoints = [
+    '/api/auth/login',
+    '/api/auth/register'
+  ];
 
-    if (isPublicEndpoint) {
-      return next.handle(req);
-    }
+  const isPublicEndpoint = publicEndpoints.some(endpoint =>
+    req.url.includes(endpoint)
+  );
 
-    const token = localStorage.getItem('token');
-
-    if (token) {
-      const clonedRequest = req.clone({
-        setHeaders: {
-          Authorization: `Bearer ${token}`
-        }
-      });
-
-      return next.handle(clonedRequest);
-    }
-
-    return next.handle(req);
+  // Do not attach JWT to public authentication requests
+  if (isPublicEndpoint || !token?.trim()) {
+    return next(req);
   }
-}
+
+  // Normalize JWT
+  const jwt = token.replace(/^Bearer\s+/i, '').trim();
+
+  if (!jwt) {
+    return next(req);
+  }
+
+  // Attach JWT to the request
+  const authReq = req.clone({
+    setHeaders: {
+      Authorization: `Bearer ${jwt}`
+    }
+  });
+
+  return next(authReq);
+};

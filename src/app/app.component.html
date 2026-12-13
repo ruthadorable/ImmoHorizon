@@ -37,8 +37,8 @@
                 <button mat-menu-item (click)="setLanguage('nl')">NL</button>
               </mat-menu> -->
               @if(this.loginService.isLoggedIn()==true ) {
-                @if(role==="User" || role ==="CLIENT"){
-                  <button [matMenuTriggerFor]="user" class="ml-4 text-white text-center invert brightness-0" mat-button>{{'GREETING.Welcome' | translate}} {{getUsername()}}</button>
+                @if(role()==="User" || role()==="CLIENT"){
+                  <button [matMenuTriggerFor]="user" class="ml-4 text-white text-center invert brightness-0" mat-button>{{'GREETING.Welcome' | translate}} {{username()}}</button>
                   <mat-menu #user="matMenu">
                       <button mat-menu-item (click)="navToProfile()">{{ 'MENU.Profile' | translate }}</button>
                       <button mat-menu-item (click)="navToSauvegarde()">{{ 'MENU.SAVED_PROPERTIES' | translate }}</button>
@@ -48,15 +48,15 @@
 
                     </mat-menu>
                 }
-                  @else if(role==="Employe" || role ==="EMPLOYE"){
-                  <button class="ml-4 text-white invert brightness-0" [matMenuTriggerFor]="dashboard" mat-button>{{'GREETING.Welcome' | translate}} {{getUsername()}}</button>
+                  @else if(role()==="Employe" || role() ==="EMPLOYE"){
+                  <button class="ml-4 text-white invert brightness-0" [matMenuTriggerFor]="dashboard" mat-button>{{'GREETING.Welcome' | translate}} {{username()}}</button>
                     <mat-menu #dashboard="matMenu">
                       <button mat-menu-item (click)="navToEmployeeDashboard()">Agent Dashboard</button>
                       <!-- <button mat-menu-item (click)="navToProfile()">Profile</button> -->
                     </mat-menu>
                   } 
-                  @else if(role==="Admin"){
-                  <button class="ml-4 text-white invert brightness-0" [matMenuTriggerFor]="dashboard" mat-button>Bienvenue {{getUsername()}}</button>
+                  @else if(role()==="Admin"){
+                  <button class="ml-4 text-white invert brightness-0" [matMenuTriggerFor]="dashboard" mat-button>Bienvenue {{username()}}</button>
                     <mat-menu #dashboard="matMenu">
                       <button mat-menu-item (click)="navToAdminDashboard()">Admin Dashboard</button>
                       <!-- <button mat-menu-item (click)="navToProfile()">Profile</button> -->
@@ -270,7 +270,7 @@
 
                   </button>
 
-                  @if (role === "CLIENT") {
+                  @if (role() === "CLIENT") {
 
                     <button
                       mat-button

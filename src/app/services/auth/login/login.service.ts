@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Inject, Injectable ,PLATFORM_ID,inject} from '@angular/core';
+import { Inject, Injectable ,PLATFORM_ID,computed,inject} from '@angular/core';
 import { Observable } from 'rxjs';
 import { LoginRequest } from '../../../models/login-request';
 import { LoginResponse } from '../../../models/login-response';
@@ -7,32 +7,48 @@ import { isPlatformBrowser } from '@angular/common';
 import { Route, Router } from '@angular/router';
 import { signal } from '@angular/core';
 import { environment } from '../../../../environments/environment';
+import { User } from '../../../models/user.model';
 @Injectable({
   providedIn: 'root'
 })
 export class LoginService {
 
-private url = `${environment.apiUrl}/api/auth`;
+ private readonly url = `${environment.apiUrl}/api/auth`;
 
-  private http = inject(HttpClient);
-  private route = inject(Router);
+  private readonly http = inject(HttpClient);
+  private readonly router = inject(Router);
 
-  private isBrowser: boolean;
+  private readonly isBrowser: boolean;
 
-  // Reactive application state
-  public role = signal<string | null>(null);
-  public username = signal<string | null>(null);
-  public isAuthenticated = signal<boolean>(false);
+  // Storage keys
+  private readonly TOKEN_KEY = 'jwtToken';
+  private readonly USER_KEY = 'user';
+  private readonly USERNAME_KEY = 'username';
+  private readonly ROLE_KEY = 'role';
+  private readonly ROLES_KEY = 'roles';
 
-  constructor(@Inject(PLATFORM_ID) private platformId: Object) {
-    this.isBrowser = isPlatformBrowser(this.platformId);
+  // Reactive authentication state
+  private readonly tokenSignal = signal<string | null>(null);
+
+  public readonly user = signal<User | null>(null);
+  public readonly role = signal<string | null>(null);
+  public readonly username = signal<string | null>(null);
+
+  public readonly isAuthenticated = computed(
+    () => !!this.tokenSignal()
+  );
+
+  constructor(@Inject(PLATFORM_ID) platformId: object) {
+    this.isBrowser = isPlatformBrowser(platformId);
 
     if (this.isBrowser) {
-      this.role.set(localStorage.getItem('role'));
-      this.username.set(localStorage.getItem('username'));
-      this.isAuthenticated.set(!!localStorage.getItem('jwtToken'));
+      this.restoreSession();
     }
   }
+
+  // ==========================
+  // AUTHENTICATION API
+  // ==========================
 
   onLogin(request: LoginRequest): Observable<LoginResponse> {
     return this.http.post<LoginResponse>(
@@ -41,96 +57,181 @@ private url = `${environment.apiUrl}/api/auth`;
     );
   }
 
-  // Store authentication information after successful login
+  // ==========================
+  // SESSION MANAGEMENT
+  // ==========================
+
   setSession(
     jwtToken: string,
     username: string,
-    roles: string[]
+    roles: string[],
+    user?: User
   ): void {
-    if (!this.isBrowser) return;
+    if (!this.isBrowser || !jwtToken) return;
 
-    // Support both "Bearer xxx" and raw JWT values
-    const token = jwtToken.startsWith('Bearer ')
-      ? jwtToken.substring(7)
-      : jwtToken;
+    const token = this.normalizeToken(jwtToken);
+    const normalizedRoles = roles ?? [];
 
-    localStorage.setItem('jwtToken', token);
-    localStorage.setItem('username', username);
-    localStorage.setItem('roles', JSON.stringify(roles));
+    const primaryRole = normalizedRoles[0] ?? user?.role ?? null;
 
+    // Persist authentication data
+    localStorage.setItem(this.TOKEN_KEY, token);
+    localStorage.setItem(this.USERNAME_KEY, username ?? '');
 
-    // Update Angular signals immediately
-    this.username.set(username);
-    this.isAuthenticated.set(true);
+    localStorage.setItem(
+      this.ROLES_KEY,
+      JSON.stringify(normalizedRoles)
+    );
+
+    if (primaryRole) {
+      localStorage.setItem(this.ROLE_KEY, primaryRole);
+    }
+
+    if (user) {
+      localStorage.setItem(this.USER_KEY, JSON.stringify(user));
+    }
+
+    // Update reactive state
+    this.tokenSignal.set(token);
+    this.username.set(username ?? '');
+    this.role.set(primaryRole);
+    this.user.set(user ?? null);
   }
 
-  isLoggedIn(): boolean {
-    return this.isAuthenticated();
+  private restoreSession(): void {
+    const token = localStorage.getItem(this.TOKEN_KEY);
+    const storedUser = localStorage.getItem(this.USER_KEY);
+    const roles = this.getRoles();
+
+    this.tokenSignal.set(token);
+    this.username.set(localStorage.getItem(this.USERNAME_KEY));
+    this.role.set(
+      localStorage.getItem(this.ROLE_KEY) ?? roles?.[0] ?? null
+    );
+
+    if (storedUser) {
+      try {
+        this.user.set(JSON.parse(storedUser));
+      } catch {
+        this.user.set(null);
+        localStorage.removeItem(this.USER_KEY);
+      }
+    }
   }
 
-  setRoles(roles: string[]): void {
+  private normalizeToken(token: string): string {
+    return token.replace(/^Bearer\s+/i, '').trim();
+  }
+
+  // ==========================
+  // TOKEN MANAGEMENT
+  // ==========================
+
+  setToken(jwtToken: string): void {
+    if (!this.isBrowser || !jwtToken) return;
+
+    const token = this.normalizeToken(jwtToken);
+
+    localStorage.setItem(this.TOKEN_KEY, token);
+    this.tokenSignal.set(token);
+  }
+
+  getToken(): string | null {
+  if (!this.isBrowser) {
+    return null;
+  }
+
+  const token = this.tokenSignal() ??
+    localStorage.getItem(this.TOKEN_KEY);
+
+  return token ? this.normalizeToken(token) : null;
+  }
+  // ==========================
+  // ROLE MANAGEMENT
+  // ==========================
+
+  setRoles(roles: string[] | string | null): void {
     if (!this.isBrowser) return;
 
-    localStorage.setItem('roles', JSON.stringify(roles));
+    const normalizedRoles = !roles
+      ? []
+      : Array.isArray(roles)
+        ? roles
+        : [roles];
 
-    const primaryRole = roles.length > 0 ? roles[0] : null;
+    localStorage.setItem(
+      this.ROLES_KEY,
+      JSON.stringify(normalizedRoles)
+    );
+
+    const primaryRole = normalizedRoles[0] ?? null;
 
     this.role.set(primaryRole);
 
     if (primaryRole) {
-      localStorage.setItem('role', primaryRole);
+      localStorage.setItem(this.ROLE_KEY, primaryRole);
+    } else {
+      localStorage.removeItem(this.ROLE_KEY);
     }
   }
 
   getRoles(): string[] | null {
     if (!this.isBrowser) return null;
 
-    const roles = localStorage.getItem('roles');
-    return roles ? JSON.parse(roles) : null;
+    const roles = localStorage.getItem(this.ROLES_KEY);
+
+    if (!roles) return null;
+
+    try {
+      const parsed = JSON.parse(roles);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
   }
 
-  setToken(jwtToken: string): void {
-    if (!this.isBrowser) return;
-
-    const token = jwtToken.startsWith('Bearer ')
-      ? jwtToken.substring(7)
-      : jwtToken;
-
-    localStorage.setItem('jwtToken', token);
-    this.isAuthenticated.set(true);
-  }
-
-  getToken(): string | null {
-    if (!this.isBrowser) return null;
-
-    return localStorage.getItem('jwtToken');
-  }
+  // ==========================
+  // USER MANAGEMENT
+  // ==========================
 
   getUsername(): string | null {
-    if (!this.isBrowser) return null;
-
-    return localStorage.getItem('username');
+    return this.isBrowser
+      ? this.username() ?? localStorage.getItem(this.USERNAME_KEY)
+      : null;
   }
+
+  // ==========================
+  // AUTHENTICATION STATUS
+  // ==========================
+
+  isLoggedIn(): boolean {
+    return this.isAuthenticated();
+  }
+
+  // ==========================
+  // LOGOUT
+  // ==========================
 
   clear(): void {
-    if (!this.isBrowser) return;
+    if (this.isBrowser) {
+      localStorage.removeItem(this.TOKEN_KEY);
+      localStorage.removeItem(this.USER_KEY);
+      localStorage.removeItem(this.USERNAME_KEY);
+      localStorage.removeItem(this.ROLE_KEY);
+      localStorage.removeItem(this.ROLES_KEY);
 
-    localStorage.removeItem('jwtToken');
-    localStorage.removeItem('username');
-    localStorage.removeItem('role');
-    localStorage.removeItem('roles');
+      // Do not clear unrelated sessionStorage data.
+    }
 
-    sessionStorage.clear();
-
-    // Reset reactive state
+    this.tokenSignal.set(null);
+    this.user.set(null);
     this.username.set(null);
     this.role.set(null);
-    this.isAuthenticated.set(false);
   }
 
-  logout(): boolean {
+  logout(): void {
+    localStorage.clear();
     this.clear();
-    this.route.navigate(['/home']);
-    return true;
+    this.router.navigate(['/home']);
   }
 }

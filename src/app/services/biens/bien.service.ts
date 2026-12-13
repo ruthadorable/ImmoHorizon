@@ -88,7 +88,7 @@ export class BienService {
 }
   updateBien(id:number,
     bien: Bien,
-    newImages: File[],
+    images: File[],
     deletedImages: number[]
   ): Observable<any> {
 
@@ -111,7 +111,7 @@ export class BienService {
 
 
     // New images
-    newImages.forEach(image => {
+    images.forEach(image => {
 
       formData.append(
         'images',

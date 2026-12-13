@@ -79,65 +79,58 @@ export class LoginDialogComponent {
     }
 
     this.loginService.onLogin(request).subscribe({
-      next: (response: any) => {
-        console.log('Received Response:', response);
+    next: (response: any) => {
 
-        const token =
-          response?.token ||
-          response?.access_token ||
-          response?.accessToken ||
-          '';
+      const token =
+        response?.token ||
+        response?.access_token ||
+        response?.accessToken ||
+        response?.jwtToken;
 
-        if (!token) {
-          console.error('No token returned from backend');
-          return;
-        }
+      const user = response?.user;
 
-          this.loginService.setSession(
+      if (!token || !user) {
+        console.error('Missing token or user information');
+        return;
+      }
+
+      const roles: string[] =
+        response.roles ?? (user.role ? [user.role] : []);
+
+      const username = user.nom ?? response.username ?? '';
+
+      this.loginService.setSession(
       response.token,
       response.username,
-      response.roles
+      response.roles,
+      response.user
     );
-        console.log(response);
-        this.loginService.setRoles(response.user?.role);
-         localStorage.setItem(
-                "token",
-                response.jwtToken
-            );
-          localStorage.setItem(
-                "user",
-                JSON.stringify(response.user)
-            );
-        const role= response.user?.role;
-        console.log("role",role);
-        localStorage.setItem('username',response.user?.nom);
-        localStorage.setItem('prenom',response.user?.prenom)
-        console.log(localStorage.getItem('username'));
-        if(role=="ADMIN"){
-          localStorage.setItem('role',"Admin")
-          console.log("should navigate to dashboard");
-          this.router.navigate(['/admin']);
-        }
-        if(role=="EMPLOYE"){
-          localStorage.setItem('role',"Employe")
-          console.log("should navigate to dashboard");
-          this.router.navigate(['/employee']);
-        }
-        if(role=="CLIENT"){
-          localStorage.setItem('role',"User")
-          // alert("Vous êtes connecté en tant qu'utilisateur. Vous serez redirigé vers la page d'accueil.");
-          // this.router.navigate(['/home']);
-  
-        }
-        this.navTo('home');
-        this.dialogRef.close(this.form.value);
-      },
+      const role = user.role ?? roles[0];
+
+      if (role === 'ADMIN') {
+        localStorage.setItem('role', 'ADMIN');
+        this.router.navigate(['/admin']);
+      } else if (role === 'EMPLOYE') {
+        localStorage.setItem('role', 'EMPLOYE');
+        this.router.navigate(['/employee']);
+      } else if (role === 'CLIENT') {
+        localStorage.setItem('role', 'CLIENT');
+       this.router.navigate(['/home']);
+      }
+
+      this.dialogRef.close(true);  
+  },
 
       error: (err) => {
         console.error('LOGIN ERROR:', err);
       }
     });
 }
+
+ navBack(){
+    window.history.back();
+  }
+
 navTo(path: string) {
     this.router.navigate([`/${path}`]);
   }

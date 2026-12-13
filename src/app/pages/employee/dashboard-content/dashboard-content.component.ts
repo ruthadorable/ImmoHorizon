@@ -29,8 +29,9 @@ export class DashboardContentComponent {
   properties!:any[];
   service=inject(BienService);
   loginService= inject(LoginService);
+  username = this.loginService.username;
+  prenom = computed(() => this.loginService.user()?.prenom ?? '');
   amount!:number;
-  username=this.loginService.getUsername();
   greeting!:string;
 
   ngOnInit(){
@@ -89,3 +90,7 @@ getGreeting(): string {
   ];
 
 }
+function computed(arg0: () => string) {
+  throw new Error('Function not implemented.');
+}
+

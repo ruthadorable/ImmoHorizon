@@ -39,18 +39,19 @@ export class AppComponent {
   public loginService = inject(LoginService);
   public dialog = inject(MatDialog);
   private platformId = inject(PLATFORM_ID);
-  public role:any;
   mobileMenuOpen = false;
   user=null;
+  isAuthenticated = this.loginService.isAuthenticated;
+  username = this.loginService.username;
+  role = this.loginService.role;
+  currentUser = this.loginService.user;
   constructor(private translate: TranslateService,private router:Router) {
     this.translate.addLangs(['en', 'fr', 'nl']);
     this.translate.use('en');
     
    }
    ngOnInit(){
-     if (isPlatformBrowser(this.platformId)) {
-      this.role = localStorage.getItem('role');
-    }
+     
    }
 
   setLanguage(lang: string) {

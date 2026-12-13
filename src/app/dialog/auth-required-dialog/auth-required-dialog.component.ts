@@ -1,8 +1,9 @@
-import { Component, Inject } from '@angular/core';
+import { Component, inject, Inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
+import { LoginDialogComponent } from '../login-dialog/login-dialog.component';
 @Component({
   selector: 'app-auth-required-dialog',
   imports: [MatButtonModule, MatDialogModule, MatIconModule],
@@ -10,6 +11,8 @@ import { MatIconModule } from '@angular/material/icon';
   styleUrl: './auth-required-dialog.component.css'
 })
 export class AuthRequiredDialogComponent {
+
+  private dialog=inject(MatDialog);
   constructor(
     private router: Router,
     private dialogRef: MatDialogRef<AuthRequiredDialogComponent>,
@@ -18,17 +21,12 @@ export class AuthRequiredDialogComponent {
 
   goToLogin(): void {
     this.dialogRef.close();
-
-    this.router.navigate(['/login'], {
-      queryParams: {
-        returnUrl: this.data?.returnUrl || '/profile'
-      }
-    });
+      this.dialog.open(LoginDialogComponent, {
+            width: '600px',
+            disableClose: true
+          });
   }
 
-  goToRegister(): void {
-    this.dialogRef.close();
-    this.router.navigate(['/register']);
-  }
+  
 }
 

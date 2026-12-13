@@ -1,6 +1,14 @@
 
-import { Component, Inject } from '@angular/core';
+import {
+  Component,
+  inject,
+  Inject,
+  effect,
+  OnInit
+} from '@angular/core';
+
 import { CommonModule } from '@angular/common';
+
 import {
   FormBuilder,
   FormGroup,
@@ -13,6 +21,7 @@ import {
   MatDialogModule,
   MatDialogRef
 } from '@angular/material/dialog';
+
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -22,12 +31,12 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatOptionModule } from '@angular/material/core';
-import { DemandeVisiteComponent } from '../../pages/demande-visite/demande-visite.component';
 import { MatDividerModule } from '@angular/material/divider';
+
 import { BienService } from '../../services/biens/bien.service';
 import { Bien } from '../../models/bien.model';
 import { ReservationService } from '../../services/reservation/reservation.service';
-import { UserService } from '../../services/user/user.service';
+import { LoginService } from '../../services/auth/login/login.service';
 
 export interface DemandeVisiteDialogData {
   idBien: number;
@@ -37,7 +46,9 @@ export interface DemandeVisiteDialogData {
 
 @Component({
   selector: 'app-visit-form-dialog',
-  imports: [CommonModule,
+  standalone: true,
+  imports: [
+    CommonModule,
     ReactiveFormsModule,
     MatDialogModule,
     MatInputModule,
@@ -45,13 +56,26 @@ export interface DemandeVisiteDialogData {
     MatFormFieldModule,
     MatDatepickerModule,
     MatButtonModule,
-    MatIconModule,MatSelectModule, MatCheckboxModule,
-    MatCheckboxModule, MatIconModule,MatOptionModule,MatButtonModule,MatFormFieldModule,MatRadioModule,MatInputModule],
+    MatIconModule,
+    MatSelectModule,
+    MatCheckboxModule,
+    MatOptionModule,
+    MatRadioModule
+  ],
   templateUrl: './visit-form-dialog.component.html',
   styleUrl: './visit-form-dialog.component.css'
 })
-export class VisitFormDialogComponent {
-     demandeForm!: FormGroup;
+export class VisitFormDialogComponent implements OnInit {
+
+  private readonly fb = inject(FormBuilder);
+  private readonly loginService = inject(LoginService);
+
+  private readonly bienService = inject(BienService);
+  private readonly reservationService = inject(ReservationService);
+
+  readonly user = this.loginService.user;
+
+  demandeForm: FormGroup;
 
   etape = 1;
 
@@ -65,12 +89,6 @@ export class VisitFormDialogComponent {
 
   erreurReservation: string | null = null;
 
-  agent = {
-    nom: 'Dupont',
-    prenom: 'Emilie',
-    email: 'emilie.dupont@immo-horizon.be'
-  };
-
   readonly tailleMaxFichier = 5 * 1024 * 1024;
 
   readonly formatsAutorises = [
@@ -82,23 +100,20 @@ export class VisitFormDialogComponent {
     'jpeg',
     'png'
   ];
+    agent = {
+    nom: 'Dupont',
+    prenom: 'Emilie',
+    email: 'emilie.dupont@immo-horizon.be'
+  };
+  
 
   constructor(
-    private fb: FormBuilder,
-
-    private dialogRef: MatDialogRef<VisitFormDialogComponent>,
+    private readonly dialogRef: MatDialogRef<VisitFormDialogComponent>,
 
     @Inject(MAT_DIALOG_DATA)
-    public data: DemandeVisiteDialogData,
-
-    private bienService: BienService,
-
-    private reservationService: ReservationService,
-
-    private userService: UserService
+    public data: DemandeVisiteDialogData
   ) {
 
-    // Initialize the form AFTER FormBuilder injection
     this.demandeForm = this.fb.group({
 
       titre: ['', Validators.required],
@@ -133,14 +148,33 @@ export class VisitFormDialogComponent {
 
     });
 
+    // Automatically synchronize the form with the logged-in user.
+    effect(() => {
+
+      const currentUser = this.user();
+
+      if (!currentUser) {
+        return;
+      }
+
+      this.demandeForm.patchValue({
+
+        prenom: currentUser.prenom ?? '',
+
+        nom: currentUser.nom ?? '',
+
+        email: currentUser.email ?? '',
+
+        telephone: currentUser.noGSM ?? ''
+
+      });
+
+    });
+
   }
 
   ngOnInit(): void {
-
     this.chargerBien();
-
-    this.chargerUtilisateur();
-
   }
 
   // =====================================================
@@ -165,49 +199,6 @@ export class VisitFormDialogComponent {
         }
 
       });
-
-  }
-
-  // =====================================================
-  // LOAD CURRENT USER
-  // =====================================================
-
-  chargerUtilisateur(): void {
-
-    this.userService.getUser().subscribe({
-
-      next: (users) => {
-
-        if (users && users.length > 0) {
-
-          const currentUser = users[0];
-
-          this.demandeForm.patchValue({
-
-            prenom: currentUser.prenom,
-
-            nom: currentUser.nom,
-
-            email: currentUser.email,
-
-            telephone: currentUser.noGSM
-
-          });
-
-        }
-
-      },
-
-      error: (error) => {
-
-        console.error(
-          'Erreur lors du chargement de l’utilisateur',
-          error
-        );
-
-      }
-
-    });
 
   }
 
@@ -243,7 +234,6 @@ export class VisitFormDialogComponent {
           `Le fichier ${fichier.name} possède un format non autorisé.`;
 
         continue;
-
       }
 
       if (fichier.size > this.tailleMaxFichier) {
@@ -252,10 +242,8 @@ export class VisitFormDialogComponent {
           `Le fichier ${fichier.name} dépasse la taille maximale de 5 Mo.`;
 
         continue;
-
       }
 
-      // Avoid duplicate files
       const existe = this.fichiers.some(
         f =>
           f.name === fichier.name &&
@@ -268,15 +256,12 @@ export class VisitFormDialogComponent {
 
     }
 
-    // Allow selecting the same file again
     input.value = '';
 
   }
 
   supprimerFichier(index: number): void {
-
     this.fichiers.splice(index, 1);
-
   }
 
   // =====================================================
@@ -288,13 +273,10 @@ export class VisitFormDialogComponent {
     this.demandeForm.markAllAsTouched();
 
     if (this.demandeForm.invalid) {
-
       console.log(
         'Formulaire invalide, veuillez corriger les erreurs.'
       );
-
       return;
-
     }
 
     this.etape++;
@@ -343,26 +325,62 @@ export class VisitFormDialogComponent {
       return;
     }
 
-    this.isSubmitting = true;
+    // Retrieve authenticated user.
+    const currentUser = this.user();
 
+    if (!currentUser) {
+
+      this.erreurReservation =
+        'Vous devez être connecté pour effectuer une réservation.';
+
+      return;
+    }
+
+    // Use the profile telephone when available.
+    // Otherwise, preserve the telephone entered in the form.
+    const telephone =
+      currentUser.noGSM?.trim() ||
+      this.demandeForm.get('telephone')?.value?.trim() ||
+      '';
+
+    if (!telephone) {
+
+      this.demandeForm.get('telephone')?.setErrors({
+        required: true
+      });
+
+      this.demandeForm.get('telephone')?.markAsTouched();
+
+      this.erreurReservation =
+        'Veuillez renseigner votre numéro de téléphone.';
+
+      return;
+    }
+
+    this.isSubmitting = true;
     this.erreurReservation = null;
 
-    // Extract start and end times
+    // Extract visit time.
     const [heureDebut, heureFin] = this.data.heureVisite
       .split(' - ')
       .map(time => time.trim());
 
-    // Prepare reservation data
+    // Build reservation payload.
     const resultat = {
 
       ...this.demandeForm.getRawValue(),
 
+      // Always use authenticated identity.
+      prenom: currentUser.prenom ?? '',
+      nom: currentUser.nom ?? '',
+      email: currentUser.email ?? '',
+
+      telephone,
+
+      // Property and visit information.
       idBien: this.data.idBien,
-
       dateVisite: this.data.dateVisite,
-
       heureDebut,
-
       heureFin
 
     };
@@ -372,7 +390,6 @@ export class VisitFormDialogComponent {
       resultat
     );
 
-    // Send reservation to backend
     this.reservationService
       .creerReservation(resultat, this.fichiers)
       .subscribe({
@@ -386,7 +403,6 @@ export class VisitFormDialogComponent {
 
           this.isSubmitting = false;
 
-          // Close only AFTER successful backend response
           this.dialogRef.close({
 
             success: true,
@@ -410,6 +426,7 @@ export class VisitFormDialogComponent {
 
           this.erreurReservation =
             error?.error?.message ||
+            error?.error?.errors?.telephone?.[0] ||
             'Une erreur est survenue lors de la création de votre réservation. Veuillez réessayer.';
 
         }

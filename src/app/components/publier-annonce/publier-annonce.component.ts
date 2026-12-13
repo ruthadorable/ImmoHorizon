@@ -254,10 +254,10 @@ export class PublierAnnonceComponent {
   }
 
   ngOnInit(): void {
-      if(localStorage.getItem('roles') === null){
-        alert("Vous devez être connecté pour publier une annonce.");
-        this.openLogin();
-      }
+       if (!this.loginService.isAuthenticated()) {
+    alert("Vous devez être connecté pour publier une annonce.");
+    this.openLogin();
+  }
   }
 
     openLogin() {

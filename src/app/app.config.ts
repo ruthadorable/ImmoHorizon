@@ -9,6 +9,7 @@ import { provideAnimations } from '@angular/platform-browser/animations';
 import { MatPaginatorIntl } from '@angular/material/paginator';
 import { frenchPaginator } from '../paginator';
 import { provideNativeDateAdapter } from '@angular/material/core';
+import { authInterceptor } from './interceptors/auth.interceptor';
 
 export function HttpLoaderFactory(http: HttpClient): TranslateHttpLoader {
   return new TranslateHttpLoader(
@@ -31,29 +32,10 @@ export const appConfig: ApplicationConfig = {
       useValue: 'fr'
     },
     provideNativeDateAdapter(),
-    provideHttpClient(withFetch(),
-  withInterceptors([
-      (req,next)=>{
-
-      const token =
-      localStorage.getItem('token');
-
-
-      if(token){
-
-      req=req.clone({
-      setHeaders:{
-      Authorization:`Bearer ${token}`
-      }
-      });
-
-      }
-
-
-      return next(req);
-
-      }
-      ])),
+    
+  provideHttpClient(
+      withInterceptors([authInterceptor])
+    ),
 
     importProvidersFrom(
       TranslateModule.forRoot({

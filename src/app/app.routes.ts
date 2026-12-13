@@ -134,11 +134,16 @@ export const routes: Routes = [
         data: { roles: ['EMPLOYE'] }
     },{
         path:'content',
-        component: DashboardContentComponent
+        component: DashboardContentComponent,
+        canActivate: [AuthGuard, HasRoleGuard],
+        data: { roles: ['EMPLOYE'] }
+
     },
     {
         path: 'blog',
-        component: GererBlogComponent
+        component: GererBlogComponent,
+        canActivate: [AuthGuard, HasRoleGuard],
+        data: { roles: ['EMPLOYE'] }
       },
       {
         path:'blog/creer-blog',

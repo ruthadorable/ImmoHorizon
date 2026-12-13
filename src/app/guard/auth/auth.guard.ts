@@ -4,18 +4,16 @@ import { Router } from '@angular/router';
 import { LoginService } from '../../services/auth/login/login.service';
 import { Observable } from 'rxjs';
 
-export const AuthGuard: CanActivateFn = () => {
+export const AuthGuard: CanActivateFn = (route, state) => {
+
   const auth = inject(LoginService);
   const router = inject(Router);
 
+  // Check whether the user has an active session
+  if (auth.isAuthenticated()) {
+    return true;
+  }
 
-  if(auth.isLoggedIn())
-  {
-    return  true;
-  }else{
-    router.navigate(["/home"]);
-    alert("You cannot access this page ! You must login first!")
-    return false;
-
-}
+  // Redirect unauthenticated users
+  return router.createUrlTree(['/home']);
 };

@@ -8,11 +8,14 @@ export class AuthService {
 
   private currentUser = signal<User | null>(null);
 
+
+
   user = this.currentUser.asReadonly();
 
   setUser(user: User) {
     this.currentUser.set(user);
   }
+
 
   getRoles(): string[] {
     return this.currentUser()?.roles ?? [];
