@@ -1,12 +1,11 @@
 package com.immohorizon.propertymanagement.dto;
 
 import com.immohorizon.propertymanagement.Enum.StatutCandidature;
-
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
-public class CandidatureResponseDTO{
+public record CandidatureResponseDTO(
         Long idDossier,
         Long bienId,
         String titreBien,
@@ -18,4 +17,5 @@ public class CandidatureResponseDTO{
         String message,
         StatutCandidature statut,
         LocalDateTime createdAt
+) {
 }
