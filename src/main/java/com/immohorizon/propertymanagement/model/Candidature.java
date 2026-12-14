@@ -21,8 +21,8 @@ import java.util.List;
 public class Candidature {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id")
-    private Long id;
+    @Column(unique = true)
+    private long idDossier;
 
     // Relationship with User
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

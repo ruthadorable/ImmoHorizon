@@ -1,25 +1,22 @@
 package com.immohorizon.propertymanagement.repository;
 
-import com.immohorizon.propertymanagement.dto.CandidatureStatusDTO;
-import com.immohorizon.propertymanagement.Enum.StatutCandidature;
 import com.immohorizon.propertymanagement.model.Candidature;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-
-
 import java.util.List;
+import java.util.Optional;
 
-public interface CandidatureRepository extends JpaRepository<Candidature,Long> {
-    boolean existsByUser_IdUserAndBien_IdBien(
-            int idUser,
-            long idBien
+public interface CandidatureRepository
+        extends JpaRepository<Candidature, Long> {
+
+    // Retrieve all applications belonging to a user
+    List<Candidature> findByUser_IdUserOrderByCreatedAtDesc(
+            Long userId
     );
 
-    List<Candidature> findByUser_IdUser(int idUser);
-
-    List<Candidature> findByStatut(StatutCandidature statut);
-
-    List<Candidature> findByBien_IdBien(long idBien);
-
-    List<Candidature> findAllByOrderByCreatedAtDesc();
+    // Retrieve one application belonging to a specific user
+    Optional<Candidature> findByIdDossierAndUser_IdUser(
+            Long idDossier,
+            Long userId
+    );
 }

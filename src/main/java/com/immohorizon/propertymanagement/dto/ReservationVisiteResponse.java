@@ -20,7 +20,6 @@ public class ReservationVisiteResponse{
 
         // Informations du bien
         Long bienId;
-        String titreBien;
 
         // Informations du demandeur
         String nom;

@@ -6,6 +6,7 @@ import com.immohorizon.propertymanagement.dto.BienDto;
 import com.immohorizon.propertymanagement.dto.CritereRechercheDto;
 import com.immohorizon.propertymanagement.dto.PropertyRequest;
 import com.immohorizon.propertymanagement.model.Bien;
+import com.immohorizon.propertymanagement.model.Image;
 import com.immohorizon.propertymanagement.model.Paiement;
 import com.immohorizon.propertymanagement.repository.BienRepository;
 import com.immohorizon.propertymanagement.services.BienService;
@@ -53,25 +54,13 @@ public class BienController
         return bienService.getBiensRecents();
     }
     @GetMapping("/{id}")
-    public Bien getBien(@PathVariable long id){
+    public ResponseEntity<Bien> getBien(@PathVariable long id){
 
-        Bien bien = repository.findById(id)
-                .orElseThrow();
+        Bien bien = bienService.getBienById(id);
 
-
-        bien.getImages()
-                .forEach(image -> {
-
-                    image.setUrl(
-                            s3Service.generateUrl(
-                                    image.getImageKey()
-                            )
-                    );
-
-                });
-
-
-        return bien;
+        return ResponseEntity.ok(
+                bienService.getBienById(id)
+        );
     }
     @PostMapping(
             value = "/create",

@@ -3,6 +3,7 @@ package com.immohorizon.propertymanagement.controller;
 import com.immohorizon.propertymanagement.dto.ReservationVisiteRequest;
 import com.immohorizon.propertymanagement.dto.ReservationVisiteResponse;
 import com.immohorizon.propertymanagement.model.ReservationVisite;
+import com.immohorizon.propertymanagement.security.AuthenticatedUser;
 import com.immohorizon.propertymanagement.services.ReservationVisiteService;
 import com.immohorizon.propertymanagement.services.UserService;
 import jakarta.validation.Valid;
@@ -14,12 +15,13 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/reservation-visite")
-@CrossOrigin(origins="http://localhost:4200")
+@CrossOrigin(origins="${FRONTEND_URL}")
 public class ReservationVisiteController {
 
     private static final Logger logger =
@@ -61,18 +63,24 @@ public class ReservationVisiteController {
     }
     // Get authenticated user's visits
     @GetMapping("/mes-visites")
-    public ResponseEntity<List<ReservationVisite>> getMesVisites(
+    public ResponseEntity<List<ReservationVisiteResponse>> getMesVisites(
             Authentication authentication) {
+
         logger.info("GET mes-visites");
 
-        String email = authentication.getName();
+        AuthenticatedUser user =
+                (AuthenticatedUser) authentication.getPrincipal();
 
-        List<ReservationVisite> visites =
-                reservationService.getMesVisites(email);
+        Long candidatId = user.id();
+
+        List<ReservationVisiteResponse> visites =
+                reservationService.getMesVisites(candidatId);
+
+        logger.info("Found {} visits for candidatId: {}",
+                visites.size(), candidatId);
 
         return ResponseEntity.ok(visites);
     }
-
     // Update visit status
     @PutMapping("/{idReservation}/statut")
     public ResponseEntity<ReservationVisite> updateStatus(

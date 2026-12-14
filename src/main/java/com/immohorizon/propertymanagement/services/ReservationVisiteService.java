@@ -1,8 +1,8 @@
 package com.immohorizon.propertymanagement.services;
-
+import com.immohorizon.propertymanagement.mapper.ReservationMapper;
 import com.immohorizon.propertymanagement.Enum.StatutReservation;
-import com.immohorizon.propertymanagement.dto.DocumentDto;
 import com.immohorizon.propertymanagement.dto.ReservationVisiteRequest;
+import com.immohorizon.propertymanagement.dto.ReservationVisiteResponse;
 import com.immohorizon.propertymanagement.model.Bien;
 import com.immohorizon.propertymanagement.model.Document;
 import com.immohorizon.propertymanagement.model.ReservationVisite;
@@ -21,15 +21,17 @@ public class ReservationVisiteService {
     private final ReservationVisiteRepository reservationRepository;
     private final BienRepository bienRepository;
     private S3Service s3Service;
+    private ReservationMapper mapper;
 
     public ReservationVisiteService(
             ReservationVisiteRepository reservationRepository,
             BienRepository bienRepository,
-            S3Service s3Service) {
+            S3Service s3Service,ReservationMapper mapper) {
 
         this.reservationRepository = reservationRepository;
         this.bienRepository = bienRepository;
         this.s3Service=s3Service;
+        this.mapper=mapper;
     }
 
 
@@ -126,10 +128,27 @@ public class ReservationVisiteService {
         return reservationRepository.save(reservation);
     }
 
-    public List<ReservationVisite> getMesVisites(String email) {
-        return reservationRepository.findByEmailOrderByCreatedAtDesc(email);
-    }
+    @Transactional(readOnly = true)
+    public List<ReservationVisiteResponse> getMesVisites(Long candidatId) {
+        List <ReservationVisiteResponse> responses = List.of();
+        List<ReservationVisite> reservations =
+                reservationRepository
+                        .findByCandidatIdOrderByCreatedAtDesc(candidatId);
 
+        if (reservations == null || reservations.isEmpty()) {
+            return List.of();
+        }
+        try{
+        responses = reservations.stream()
+                .map(mapper::toResponseDto)
+                .toList();
+        }
+        catch (Exception e)
+        {
+            System.out.println(e);
+        }
+        return responses;
+    }
     public ReservationVisite updateStatus(
             Long idReservation,
             String statut) {

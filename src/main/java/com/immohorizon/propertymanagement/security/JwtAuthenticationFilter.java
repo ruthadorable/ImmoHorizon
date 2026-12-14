@@ -1,3 +1,4 @@
+
 package com.immohorizon.propertymanagement.security;
 
 import com.immohorizon.propertymanagement.model.User;
@@ -11,10 +12,14 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
-
+import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
@@ -23,6 +28,9 @@ import java.util.List;
 
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
+
+    private static final Logger log =
+            LoggerFactory.getLogger(JwtAuthenticationFilter.class);
 
     private final JwtService jwtService;
     private final UserRepository userRepository;
@@ -44,60 +52,100 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         String authHeader = request.getHeader("Authorization");
 
-        // No JWT provided
+        // No JWT: continue and let Spring Security handle access.
         if (authHeader == null ||
-                !authHeader.startsWith("Bearer ")) {
+                !authHeader.regionMatches(true, 0, "Bearer ", 0, 7)) {
+
+            log.debug("No Bearer token provided for {} {}",
+                    request.getMethod(), request.getRequestURI());
 
             filterChain.doFilter(request, response);
             return;
         }
 
-        String token = authHeader.substring(7);
+        String token = authHeader.substring(7).trim();
+
+        if (token.isEmpty()) {
+            log.warn("Empty Bearer token for {}", request.getRequestURI());
+            filterChain.doFilter(request, response);
+            return;
+        }
 
         try {
 
             String email = jwtService.extractEmail(token);
 
-            if (email != null &&
-                    SecurityContextHolder
-                            .getContext()
-                            .getAuthentication() == null) {
+            if (email == null || email.isBlank()) {
+                log.warn("JWT does not contain a valid email claim");
+                filterChain.doFilter(request, response);
+                return;
+            }
 
-                User user = userRepository
-                        .findByEmail(email)
-                        .orElse(null);
+            if (SecurityContextHolder.getContext().getAuthentication() == null) {
 
-                if (user != null) {
+                // Retrieve authenticated user.
+                User user = userRepository.findByEmail(email).orElse(null);
 
-                    UsernamePasswordAuthenticationToken authentication =
-                            new UsernamePasswordAuthenticationToken(
-                                    user,
-                                    null,
-                                    List.of(
-                                            new SimpleGrantedAuthority(
-                                                    "ROLE_" + user.getRole()
-                                            )
-                                    )
-                            );
-
-                    SecurityContextHolder
-                            .getContext()
-                            .setAuthentication(authentication);
+                if (user == null) {
+                    log.warn("No user found for email: {}", email);
+                    filterChain.doFilter(request, response);
+                    return;
                 }
+
+                // Validate user role.
+                String role = String.valueOf(user.getRole());
+
+                if (role.isBlank() || "null".equals(role)) {
+                    log.warn("User has no role assigned: {}", email);
+                    filterChain.doFilter(request, response);
+                    return;
+                }
+
+                // Avoid ROLE_ROLE_CLIENT.
+                String authority = role.startsWith("ROLE_")
+                        ? role
+                        : "ROLE_" + role;
+
+                // Build authenticated principal with user ID.
+                AuthenticatedUser principal = new AuthenticatedUser(
+                        (long) user.getIdUser(),
+                        user.getEmail()
+                );
+
+                UsernamePasswordAuthenticationToken authentication =
+                        new UsernamePasswordAuthenticationToken(
+                                principal,
+                                null,
+                                List.of(new SimpleGrantedAuthority(authority))
+                        );
+
+                authentication.setDetails(
+                        new WebAuthenticationDetailsSource()
+                                .buildDetails(request)
+                );
+
+                // Set authentication context.
+                SecurityContext context =
+                        SecurityContextHolder.createEmptyContext();
+
+                context.setAuthentication(authentication);
+                SecurityContextHolder.setContext(context);
+
+                log.info(
+                        "JWT authenticated user: {} with ID: {} and authority: {}",
+                        user.getEmail(),
+                        user.getIdUser(),
+                        authority
+                );
             }
 
         } catch (JwtException | IllegalArgumentException e) {
 
-            /*
-             * Invalid/expired JWT.
-             *
-             * Do not return 403 here.
-             * Simply leave the SecurityContext unauthenticated
-             * and let Spring Security decide whether the endpoint
-             * requires authentication.
-             */
+            log.warn("Invalid or expired JWT for {}: {}",
+                    request.getRequestURI(), e.getMessage());
 
             SecurityContextHolder.clearContext();
+
         }
 
         filterChain.doFilter(request, response);

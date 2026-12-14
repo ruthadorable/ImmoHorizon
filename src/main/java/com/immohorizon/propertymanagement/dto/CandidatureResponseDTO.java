@@ -1,4 +1,21 @@
 package com.immohorizon.propertymanagement.dto;
 
-public class CandidatureResponseDTO {
+import com.immohorizon.propertymanagement.Enum.StatutCandidature;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
+public class CandidatureResponseDTO{
+        Long idDossier,
+        Long bienId,
+        String titreBien,
+        String telephone,
+        String situationProfessionnelle,
+        BigDecimal revenusMensuels,
+        Integer nombreOccupants,
+        LocalDate dateEntreeSouhaitee,
+        String message,
+        StatutCandidature statut,
+        LocalDateTime createdAt
 }

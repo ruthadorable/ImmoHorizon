@@ -53,7 +53,7 @@ public class UserService {
         return userRepo.findAll();
     }
 
-    public User getUser(int id){
+    public User getUser(long id){
         logger.info("Fetching user by id");
         return userRepo.getById(id);
     }
@@ -132,7 +132,7 @@ public class UserService {
     }
 
     @Transactional(readOnly = true)
-    public UserDto getUserById(int id) {
+    public UserDto getUserById(long id) {
         return mapper.toDto(userRepo.getReferenceById(id));
     }
 
@@ -164,12 +164,12 @@ public class UserService {
         return mapper.toDto(userRepo.save(user));
     }
 
-    public void deleteUser(int id) {
+    public void deleteUser(long id) {
         User user = findUser(id);
         userRepo.delete(user);
     }
 
-    private User findUser(int id) {
+    private User findUser(long id) {
         return userRepo.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND,

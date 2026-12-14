@@ -26,4 +26,6 @@ public interface ReservationVisiteRepository extends JpaRepository<ReservationVi
     List<ReservationVisite>
     findByEmailOrderByCreatedAtDesc(String email);
 
+    public List<ReservationVisite> findByCandidatIdOrderByCreatedAtDesc(Long candidatId);
+
 }

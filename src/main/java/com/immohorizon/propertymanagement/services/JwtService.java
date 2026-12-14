@@ -24,12 +24,10 @@ public class JwtService {
         return Jwts.builder()
                 .setSubject(user.getEmail())
                 .claim("role", user.getRole())
-                .setIssuedAt(new Date())
-                .setExpiration(
-                        new Date(
-                                System.currentTimeMillis() + 86400000
-                        )
-                )
+                .subject(user.getEmail())
+                .claim("userId", user.getIdUser())
+                .issuedAt(new Date())
+                .expiration(new Date(System.currentTimeMillis() + 86400000))
                 .signWith(
                         Keys.hmacShaKeyFor(
                                 secret.getBytes()
