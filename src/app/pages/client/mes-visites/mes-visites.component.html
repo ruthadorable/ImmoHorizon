@@ -1,1 +1,81 @@
-<p>mes-visites works!</p>
+<section class="content-panel">
+
+          <div class="section-heading">
+            <div class="heading-copy">
+              <mat-icon>calendar_month</mat-icon>
+              <div>
+                <h2>{{ 'PROFILE.VISITS.TITLE' | translate }}</h2>
+                <p>{{ 'PROFILE.VISITS.SUBTITLE' | translate }}</p>
+              </div>
+            </div>
+
+            <span class="count-pill">
+              {{ visits.length }}
+              {{ 'PROFILE.VISITS.COUNT' | translate }}
+            </span>
+          </div>
+
+          @if (loadingVisits) {
+            <div class="empty-state">
+              <p>{{ 'PROFILE.VISITS.LOADING' | translate }}</p>
+            </div>
+          }
+          @else if (visitsError) {
+            <div class="empty-state">
+              <mat-icon>error_outline</mat-icon>
+              <h3>{{ 'PROFILE.VISITS.ERROR_TITLE' | translate }}</h3>
+              <button (click)="loadMesVisites()">
+                {{ 'PROFILE.ACTIONS.TRY_AGAIN' | translate }}
+              </button>
+            </div>
+          }
+          @else if (visits.length === 0) {
+            <div class="empty-state">
+              <mat-icon>event_busy</mat-icon>
+              <h3>{{ 'PROFILE.VISITS.EMPTY_TITLE' | translate }}</h3>
+              <p>{{ 'PROFILE.VISITS.EMPTY_DESCRIPTION' | translate }}</p>
+            </div>
+          }
+          @else {
+            <div class="activity-list">
+
+              @for (visit of visits; track visit.id) {
+                <button
+                  class="activity-row"
+                 (click)="openVisit( visit.id )">
+
+                  <img
+                    [src]="getBienImage(visit.bienId) || 'assets/images/property-placeholder.jpg'"
+                    [alt]="getBienAdress(visit.bienId) || ('PROFILE.VISITS.PROPERTY_UNAVAILABLE' | translate)"
+                  />
+
+                  <span class="mini-copy">
+                    <strong>
+                      {{ getBienAdress(visit.bienId) || ('PROFILE.VISITS.PROPERTY_UNAVAILABLE' | translate) }}
+                    </strong>
+
+                    <small>
+                      {{ visit.dateVisite | date:'dd/MM/yyyy' }}
+                      · {{ visit.heureVisite }}
+                    </small>
+                  </span>
+
+                  <span class="status-pill">
+                    {{
+                      visit.statut
+                        ? ('PROFILE.STATUS.' + visit.statut | translate)
+                        : ('PROFILE.STATUS.PENDING' | translate)
+                    }}
+                  </span>
+
+                  <mat-icon class="row-chevron">
+                    chevron_right
+                  </mat-icon>
+
+                </button>
+              }
+
+            </div>
+          }
+
+        </section>

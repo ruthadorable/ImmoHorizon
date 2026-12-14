@@ -30,6 +30,12 @@ import { UpdateUserComponent } from './pages/admin/update-user/update-user.compo
 import { ViewUserComponent } from './pages/admin/view-user/view-user.component';
 import { ProfileComponent } from './pages/client/profile/profile.component';
 import { DemandeVisiteComponent } from './pages/demande-visite/demande-visite.component';
+import { VisitDetailsComponent } from './pages/client/visit-details/visit-details.component';
+import { MessagesComponent } from './pages/client/messages/messages.component';
+import { SavedPropertiesComponent } from './pages/client/saved-properties/saved-properties.component';
+import { MesVisitesComponent } from './pages/client/mes-visites/mes-visites.component';
+import { MesCandidaturesComponent } from './pages/client/mes-candidatures/mes-candidatures.component';
+import { EditProfileComponent } from './pages/client/edit-profile/edit-profile.component';
 export const routes: Routes = [
     {
         path:'',
@@ -243,7 +249,44 @@ export const routes: Routes = [
 },{
     path: 'profile',
     component: ProfileComponent,
-    data: { roles: ['CLIENT'] }
+    data: { roles: ['CLIENT'] },
+     children: [
+         {
+      path: '',
+      redirectTo: 'saved',
+      pathMatch: 'full'
+    },
+    {
+      path: 'saved',
+      component: SavedPropertiesComponent
+    },
+    {
+      path: 'visits',
+      component: MesVisitesComponent
+    },
+    {
+      path: 'visits/:id',
+      component: VisitDetailsComponent
+    },
+    {
+      path: 'candidacies',
+      component: MesCandidaturesComponent
+    },
+    {
+      path: 'messages',
+      component: MessagesComponent
+    },
+    {
+      path: 'edit',
+      component: EditProfileComponent
+    }
+        ,
+      {
+        path: 'visits/:id',
+        component: VisitDetailsComponent,
+        data: { roles: ['CLIENT'] }
+      }
+    ]
   },
   {
         path:'blog/:id',

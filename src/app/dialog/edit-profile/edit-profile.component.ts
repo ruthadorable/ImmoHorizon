@@ -1,5 +1,5 @@
 
-import { Component, Inject } from '@angular/core';
+import { Component, inject, Inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   FormBuilder,
@@ -20,6 +20,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 
 import { UserService } from '../../services/user/user.service';
+import { User } from '../../models/user.model';
 
 export interface ProfileDialogData {
   idUser: number;
@@ -36,6 +37,8 @@ export interface ProfileDialogData {
   styleUrl: './edit-profile.component.css'
 })
 export class EditProfileComponent {
+  private dialogRef = inject(MatDialogRef<EditProfileComponent>);
+  public data = inject<User>(MAT_DIALOG_DATA);
 
   profileForm: FormGroup;
 
@@ -48,22 +51,20 @@ export class EditProfileComponent {
 
   constructor(
     private fb: FormBuilder,
-    private userService: UserService,
-    private dialogRef: MatDialogRef<EditProfileComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: ProfileDialogData
+    private userService: UserService
   ) {
 
     this.profileForm = this.fb.group({
-      nom: [data.nom, Validators.required],
-      prenom: [data.prenom, Validators.required],
+      nom: [this.data.nom, Validators.required],
+      prenom: [this.data.prenom, Validators.required],
       email: [
-        { value: data.email, disabled: true },
+        { value: this.data.email, disabled: true },
         [Validators.required, Validators.email]
       ],
-      noGsm: [data.noGsm || '']
+      noGsm: [this.data.noGSM || '']
     });
 
-    this.previewImage = data.photoUrl || null;
+    this.previewImage = this.data.avatar || null;
   }
 
   // Change profile photo
@@ -129,7 +130,7 @@ export class EditProfileComponent {
       formData.append('photo', this.selectedFile);
     }
 
-    this.userService.updateUser(this.data.idUser, formData)
+    this.userService.updateUser(this.data.idUser!, formData)
       .subscribe({
         next: (updatedUser) => {
           this.isLoading = false;

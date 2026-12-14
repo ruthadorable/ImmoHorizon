@@ -1,0 +1,189 @@
+
+<section class="content-panel">
+
+  <!-- Section heading -->
+  <div class="section-heading">
+
+    <div class="heading-copy">
+      <mat-icon>favorite</mat-icon>
+
+      <div>
+        <h2>{{ 'PROFILE.SAVED.TITLE' | translate }}</h2>
+        <p>{{ 'PROFILE.SAVED.SUBTITLE' | translate }}</p>
+      </div>
+    </div>
+
+    <span class="count-pill">
+      {{ savedProperties.length }}
+      {{ 'PROFILE.SAVED.COUNT' | translate }}
+    </span>
+
+  </div>
+
+  <!-- Search -->
+  <div class="saved-toolbar">
+
+    <div class="saved-search">
+      <mat-icon>search</mat-icon>
+
+      <input
+        type="search"
+        [(ngModel)]="searchText"
+        [placeholder]="'PROFILE.SAVED.SEARCH_PLACEHOLDER' | translate"
+      />
+
+      @if (searchText) {
+        <button
+          type="button"
+          class="clear-search"
+          (click)="searchText = ''"
+          aria-label="Clear search">
+          <mat-icon>close</mat-icon>
+        </button>
+      }
+    </div>
+
+    <span class="results-count">
+      {{ filteredProperties.length }}
+      {{ 'PROFILE.SAVED.RESULTS' | translate }}
+    </span>
+
+  </div>
+
+  <!-- Loading -->
+  @if (isLoading) {
+
+    <div class="empty-state">
+      <mat-icon>hourglass_empty</mat-icon>
+      <p>{{ 'PROFILE.SAVED.LOADING' | translate }}</p>
+    </div>
+
+  }
+
+  <!-- Error -->
+  @else if (hasError) {
+
+    <div class="empty-state">
+      <mat-icon>error_outline</mat-icon>
+
+      <h3>{{ 'PROFILE.SAVED.ERROR_TITLE' | translate }}</h3>
+
+      <p>{{ 'PROFILE.SAVED.ERROR_DESCRIPTION' | translate }}</p>
+
+      <button class="retry-button" (click)="retry()">
+        <mat-icon>refresh</mat-icon>
+        {{ 'PROFILE.ACTIONS.TRY_AGAIN' | translate }}
+      </button>
+    </div>
+
+  }
+
+  <!-- No favorites -->
+  @else if (savedProperties.length === 0) {
+
+    <div class="empty-state">
+      <mat-icon>favorite_border</mat-icon>
+
+      <h3>{{ 'PROFILE.SAVED.EMPTY_TITLE' | translate }}</h3>
+
+      <p>{{ 'PROFILE.SAVED.EMPTY_DESCRIPTION' | translate }}</p>
+    </div>
+
+  }
+
+  <!-- No search results -->
+  @else if (filteredProperties.length === 0) {
+
+    <div class="empty-state">
+      <mat-icon>search_off</mat-icon>
+
+      <h3>{{ 'PROFILE.SAVED.NO_RESULTS_TITLE' | translate }}</h3>
+
+      <p>{{ 'PROFILE.SAVED.NO_RESULTS_DESCRIPTION' | translate }}</p>
+
+      <button class="retry-button" (click)="searchText = ''">
+        {{ 'PROFILE.SAVED.CLEAR_SEARCH' | translate }}
+      </button>
+    </div>
+
+  }
+
+  <!-- Property cards -->
+  @else {
+
+    <div class="property-grid">
+
+      @for (bien of filteredProperties; track bien.idBien) {
+
+        <article class="property-card">
+
+          <!-- Property image -->
+          <div
+            class="property-image-wrap"
+            (click)="openProperty(bien)"
+            (keydown.enter)="openProperty(bien)"
+            role="button"
+            tabindex="0"
+            [attr.aria-label]="getBienTitle(bien)">
+
+            <img
+              class="property-image"
+              [src]="getBienImage(bien)"
+              [alt]="getBienTitle(bien)"
+            />
+
+            <span class="purpose-pill">
+              {{ getBienType(bien) }}
+            </span>
+
+            <button
+              type="button"
+              class="heart-button is-saved"
+              [attr.aria-label]="'PROFILE.SAVED.REMOVE' | translate"
+              (click)="removeFavorite($event, bien)">
+
+              <mat-icon>favorite</mat-icon>
+
+            </button>
+
+          </div>
+
+          <!-- Property information -->
+          <div class="property-info">
+
+            @if (getBienPrice(bien) !== null) {
+              <p class="property-price">
+                {{ getBienPrice(bien) | currency:'EUR':'symbol':'1.0-0':'fr-BE' }}
+              </p>
+            }
+
+            <h3>{{ getBienTitle(bien) }}</h3>
+
+            <p class="property-address">
+              <mat-icon>place</mat-icon>
+              {{ getBienAddress(bien) }}
+            </p>
+
+            <div class="property-actions">
+
+              <button
+                type="button"
+                class="details-button"
+                (click)="openProperty(bien)">
+                {{ 'PROFILE.SAVED.VIEW_DETAILS' | translate }}
+                <mat-icon>arrow_forward</mat-icon>
+              </button>
+
+            </div>
+
+          </div>
+
+        </article>
+
+      }
+
+    </div>
+
+  }
+
+</section>

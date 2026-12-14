@@ -1,1 +1,71 @@
-<p>mes-candidatures works!</p>
+        <section class="content-panel">
+
+          <div class="section-heading">
+            <div class="heading-copy">
+              <mat-icon>description</mat-icon>
+              <div>
+                <h2>{{ 'PROFILE.CANDIDACIES.TITLE' | translate }}</h2>
+                <p>{{ 'PROFILE.CANDIDACIES.SUBTITLE' | translate }}</p>
+              </div>
+            </div>
+
+            <span class="count-pill">
+              {{ candidacies.length }}
+              {{ 'PROFILE.CANDIDACIES.COUNT' | translate }}
+            </span>
+          </div>
+
+          @if (candidacies.length === 0) {
+            <div class="empty-state">
+              <mat-icon>description</mat-icon>
+              <h3>{{ 'PROFILE.CANDIDACIES.EMPTY_TITLE' | translate }}</h3>
+              <p>{{ 'PROFILE.CANDIDACIES.EMPTY_DESCRIPTION' | translate }}</p>
+            </div>
+          }
+          @else {
+            <div class="activity-list">
+
+              @for (application of candidacies; track application.id) {
+                <button
+                  class="activity-row"
+                  (click)="openItem('candidacy', application.id)">
+
+                  <img
+                    [src]="application.bien?.images?.[0]"
+                    [alt]="application.bien?.title"
+                  />
+
+                  <div class="activity-copy">
+                    <h3>{{ application.bien?.title }}</h3>
+
+                    <p>
+                      {{ application.bien?.rue }}
+                      {{ application.bien?.numero }},
+                      {{ application.bien?.code_postal }}
+                      {{ application.bien?.commune }}
+                    </p>
+
+                    <span class="activity-address">
+                      {{ application.createdAt | date:'dd/MM/yyyy' }}
+                    </span>
+                  </div>
+
+                  <span
+                    class="status-pill"
+                    [class.status-blue]="application.statut === 'EN_ATTENTE'"
+                    [class.status-green]="application.statut === 'ACCEPTEE'"
+                    [class.status-red]="application.statut === 'REFUSEE'">
+
+                    {{ 'PROFILE.STATUS.' + application.statut | translate }}
+
+                  </span>
+
+                  <mat-icon class="row-chevron">chevron_right</mat-icon>
+
+                </button>
+              }
+
+            </div>
+          }
+
+        </section>

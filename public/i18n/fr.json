@@ -465,35 +465,40 @@
     },
         
     "PROFILE": {
-        "SEARCH_PLACEHOLDER": "Rechercher un bien, une ville ou un mot-clé...",
+        "SAVED": {
+        "TITLE": "Mes favoris",
+        "SUBTITLE": "Retrouvez les biens immobiliers que vous avez enregistrés.",
+        "COUNT": "biens enregistrés",
+        "SEARCH_PLACEHOLDER": "Rechercher un bien...",
+        "RESULTS": "résultats",
+        "LOADING": "Chargement de vos favoris...",
+        "ERROR_TITLE": "Impossible de charger vos favoris",
+        "ERROR_DESCRIPTION": "Une erreur est survenue. Veuillez réessayer.",
+        "EMPTY_TITLE": "Aucun favori pour le moment",
+        "EMPTY_DESCRIPTION": "Les biens que vous ajoutez à vos favoris apparaîtront ici.",
+        "NO_RESULTS_TITLE": "Aucun résultat",
+        "NO_RESULTS_DESCRIPTION": "Aucun bien ne correspond à votre recherche.",
+        "CLEAR_SEARCH": "Effacer la recherche",
+        "REMOVE": "Retirer des favoris",
+        "VIEW_DETAILS": "Voir les détails",
+        "EMPTY": "Aucun bien favori pour le moment."
+        },
+        "ACTIONS": {
+        "TRY_AGAIN": "Réessayer",
+        "VIEW_ALL": "Voir tout"
+        },
+            "SEARCH_PLACEHOLDER": "Rechercher un bien, une ville ou un mot-clé...",
         "NOTIFICATIONS": "Notifications",
         "CHANGE_PHOTO": "Modifier la photo de profil",
         "MEMBER_SINCE": "Membre depuis",
         "EDIT_PROFILE": "Modifier mon profil",
         "SECTIONS": "Sections du profil",
-
         "TABS": {
         "SAVED": "Biens favoris",
         "VISITS": "Mes visites",
         "CANDIDACIES": "Mes candidatures",
         "MESSAGES": "Messages"
         },
-
-        "ACTIONS": {
-        "VIEW_ALL": "Voir tout",
-        "TRY_AGAIN": "Réessayer"
-        },
-
-        "SAVED": {
-        "TITLE": "Biens favoris",
-        "SUBTITLE": "Les biens que vous avez enregistrés pour plus tard",
-        "COUNT": "biens",
-        "REMOVE": "Retirer des favoris",
-        "EMPTY": "Aucun bien favori pour le moment.",
-        "EMPTY_TITLE": "Aucun bien favori trouvé",
-        "EMPTY_DESCRIPTION": "Ajoutez un bien à vos favoris ou essayez une autre recherche."
-        },
-
         "VISITS": {
         "TITLE": "Mes visites",
         "SUBTITLE": "Vos visites à venir et passées",
@@ -528,8 +533,8 @@
         "STATUS": {
         "CONFIRMEE": "Confirmée",
         "EN_ATTENTE": "En attente",
-        "REFUSEE": "Refusée",
-        "ACCEPTEE": "Acceptée",
+        "ANNULEE": "Annulée",
+        "EFFECTUEE": "Effectuée",
         "PENDING": "En attente",
         "CONFIRMED": "Confirmée",
         "REJECTED": "Refusée",
@@ -551,5 +556,107 @@
     "INFO": "Si vous pensez qu'il s'agit d'une erreur, veuillez contacter notre équipe.",
     "UNDERSTOOD": "J'ai compris",
     "SECURITY_MESSAGE": "La sécurité de votre compte est notre priorité."
+  },
+    "VISIT_DETAILS":{
+    "TITLE": "Détails de la visite",
+    "SUBTITLE": "Informations sur votre demande de visite",
+    "PROPERTY": "Bien immobilier",
+    "VISIT_INFORMATION": "Informations de la visite",
+    "DATE": "Date de visite",
+    "TIME": "Heure",
+    "OCCUPANTS": "Nombre d'occupants",
+    "STATUS": "Statut",
+    "CONTACT_INFORMATION": "Informations du demandeur",
+    "FIRST_NAME": "Prénom",
+    "LAST_NAME": "Nom",
+    "EMAIL": "Adresse e-mail",
+    "PHONE": "Téléphone",
+    "MESSAGE": "Votre message",
+    "DOCUMENTS": "Documents joints",
+    "CREATED_ON": "Demande créée le",
+    "BACK": "Retour",
+    "CLOSE": "Fermer",
+    "LOADING": "Chargement des informations...",
+    "NOT_FOUND": "Visite introuvable",
+    "ERROR": "Une erreur est survenue lors du chargement des détails de la visite.",
+    "NO_MESSAGE": "Aucun message fourni.",
+    "NO_DOCUMENTS": "Aucun document joint.",
+    "DOWNLOAD_DOCUMENT": "Télécharger le document",
+    "VIEW_DOCUMENT": "Voir le document",
+    "UNKNOWN": "Non renseigné",
+    "PENDING": "En attente",
+    "CONFIRMED": "Confirmée",
+    "CANCELLED": "Annulée",
+    "COMPLETED": "Terminée",
+    "CANDIDACY": {
+      "NEXT_STEP": "PROCHAINE ÉTAPE",
+      "TITLE": "Intéressé par ce bien ?",
+      "DESCRIPTION": "Votre visite est terminée. Vous pouvez maintenant soumettre votre candidature pour ce bien.",
+      "BUTTON": "Soumettre ma candidature"
+    }
+  },
+  "CANDIDATURE_DIALOG": {
+    "TITLE": "Déposer une candidature",
+    "SUBTITLE": "Complétez le formulaire pour postuler à ce bien.",
+    "SELECTED_PROPERTY": "Bien sélectionné",
+    "PROPERTY": "Bien immobilier",
+    "REFERENCE": "Référence",
+    "PERSONAL_INFO": "Informations personnelles",
+    "PHONE": "Numéro de téléphone",
+    "PHONE_PLACEHOLDER": "+32 470 00 00 00",
+    "PROFESSIONAL_INFO": "Situation professionnelle et financière",
+    "PROFESSIONAL_STATUS": "Situation professionnelle",
+    "SELECT_STATUS": "Sélectionnez votre situation",
+    "STATUSES": {
+      "CDI": "Contrat à durée indéterminée (CDI)",
+      "CDD": "Contrat à durée déterminée (CDD)",
+      "INDEPENDANT": "Indépendant(e)",
+      "STUDENT": "Étudiant(e)",
+      "RETIRED": "Retraité(e)",
+      "UNEMPLOYED": "Sans emploi",
+      "OTHER": "Autre"
+    },
+    "MONTHLY_INCOME": "Revenus mensuels (€)",
+    "INCOME_PLACEHOLDER": "2500",
+    "OCCUPANTS": "Nombre d'occupants",
+    "ENTRY_DATE": "Date d'entrée souhaitée",
+    "MOTIVATION": "Motivation",
+    "MESSAGE": "Message",
+    "MESSAGE_PLACEHOLDER": "Présentez votre candidature et expliquez votre intérêt pour ce bien...",
+    "MESSAGE_HINT": "Minimum 20 caractères.",
+    "DOCUMENTS": "Documents justificatifs",
+    "UPLOAD_DOCUMENTS": "Télécharger vos documents",
+    "FILE_HINT": "PDF, JPG ou PNG · Maximum 5 Mo par fichier",
+    "CANCEL": "Annuler",
+    "SUBMIT": "Envoyer ma candidature",
+    "SUBMITTING": "Envoi en cours...",
+    "ERRORS": {
+      "PHONE": "Veuillez saisir un numéro de téléphone valide.",
+      "STATUS": "Veuillez sélectionner votre situation professionnelle.",
+      "INCOME": "Veuillez saisir un revenu mensuel valide.",
+      "OCCUPANTS": "Veuillez indiquer au moins un occupant.",
+      "MESSAGE": "Votre message doit contenir au moins 20 caractères."
+    },
+    "ERROR_MESSAGES": {
+      "DOCUMENT_REQUIRED": "Veuillez joindre au moins un document justificatif.",
+      "INVALID_FILE": "Formats acceptés : PDF, JPG et PNG. Taille maximale : 5 Mo par fichier.",
+      "SUBMISSION_FAILED": "Impossible d'envoyer votre candidature. Veuillez réessayer."
+    },
+    "SUCCESS": "Votre candidature a été envoyée avec succès !",
+    "DOCUMENTS": {
+      "TITLE": "Documents justificatifs",
+      "SUBTITLE": "Veuillez joindre les documents nécessaires à l'étude de votre candidature.",
+      "REQUIRED_TITLE": "Documents obligatoires",
+      "REQUIRED_DESCRIPTION": "Afin de compléter votre dossier, veuillez fournir les documents suivants :",
+      "PAYSLIPS": "Les 3 dernières fiches de paie.",
+      "ID_CARDS": "Une copie recto-verso des cartes d'identité de chaque occupant majeur.",
+      "UPLOAD_TITLE": "Déposez vos documents ici",
+      "UPLOAD_DESCRIPTION": "ou sélectionnez les fichiers depuis votre appareil.",
+      "BROWSE": "Parcourir les fichiers",
+      "FORMATS": "Formats acceptés : PDF, JPG, PNG (5 MB maximum par fichier)",
+      "SELECTED_FILES": "Fichiers sélectionnés",
+      "REMOVE": "Supprimer le fichier",
+      "REQUIRED_ERROR": "Veuillez joindre au moins un document justificatif."
+    }
   }
 }

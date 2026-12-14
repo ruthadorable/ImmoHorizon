@@ -17,6 +17,6 @@ export interface Candidature {
   nombreOccupants?: number;
   dateEntreeSouhaitee?: string;
   message?: string;
-  bien: Bien | null; // Assuming Bien is another interface defined elsewhere
+  bienId: number; // Assuming Bien is another interface defined elsewhere
   documents?: Document[]; // Assuming Document is another interface defined elsewhere
 }

@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Candidature } from '../../models/candidature.model';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -9,11 +10,10 @@ import { Candidature } from '../../models/candidature.model';
 export class CandidatureService {
 
   private http = inject(HttpClient);
-
-  private readonly apiUrl = '/api/candidatures';
-
+  private readonly apiUrl = `${environment.apiUrl}/api/candidatures`;
+ 
   // Retrieve applications belonging to the authenticated user
-  getMyCandidatures(): Observable<Candidature[]> {
+  getMesCandidatures(): Observable<Candidature[]> {
     return this.http.get<Candidature[]>(
       `${this.apiUrl}/me`
     );
@@ -25,4 +25,11 @@ export class CandidatureService {
       `${this.apiUrl}/${id}`
     );
   }
+
+  createCandidature(formData: FormData): Observable<any> {
+  return this.http.post<any>(
+    `${this.apiUrl}`,
+    formData
+  );
+}
 }

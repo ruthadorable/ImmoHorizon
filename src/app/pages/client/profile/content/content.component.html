@@ -1,0 +1,145 @@
+ <div class="bottom-grid">
+
+          <!-- Visits summary -->
+          <section class="content-panel mini-panel">
+
+            <div class="mini-heading">
+              <div class="heading-copy">
+                <mat-icon>calendar_month</mat-icon>
+                <div>
+                  <h2>{{ 'PROFILE.VISITS.TITLE' | translate }}</h2>
+                  <p>{{ 'PROFILE.VISITS.SUBTITLE' | translate }}</p>
+                </div>
+              </div>
+
+              <button class="view-all" (click)="selectTab('visits')">
+                {{ 'PROFILE.ACTIONS.VIEW_ALL' | translate }}
+              </button>
+            </div>
+
+            @if (visits.length === 0) {
+              <p class="empty-state">
+                {{ 'PROFILE.VISITS.EMPTY' | translate }}
+              </p>
+            }
+            @else {
+              @for (visit of visits.slice(0, 3); track visit.id) {
+                <button
+                  class="mini-row"
+                 (click)="openVisit(visit.id)">
+
+                  <img
+                    [src]="getBienImage(visit.bienId) || 'assets/images/property-placeholder.jpg'"
+                    [alt]="getBienAdress(visit.bienId) || ('PROFILE.VISITS.PROPERTY_UNAVAILABLE' | translate)"
+                  />
+
+                  <span class="mini-copy">
+                    <strong>
+                      {{ getBienAdress(visit.bienId) || ('PROFILE.VISITS.PROPERTY_UNAVAILABLE' | translate) }}
+                    </strong>
+
+                    <small>
+                      {{ visit.dateCreation | date:'dd/MM/yyyy' }}
+                    </small>
+                  </span>
+
+                  <span
+                    class="status-pill mini-status"
+                    [class.status-green]="visit.statut === 'CONFIRMEE'"
+                    [class.status-orange]="visit.statut === 'EN_ATTENTE'"
+                    [class.status-red]="visit.statut === 'REFUSEE'">
+
+                    {{
+                      visit.statut
+                        ? ('PROFILE.STATUS.' + visit.statut | translate)
+                        : ('PROFILE.STATUS.PENDING' | translate)
+                    }}
+
+                  </span>
+
+                </button>
+              }
+            }
+
+          </section>
+
+          <!-- Candidacies summary -->
+          <section class="content-panel mini-panel">
+
+            <div class="mini-heading">
+              <div class="heading-copy">
+                <mat-icon>description</mat-icon>
+                <div>
+                  <h2>{{ 'PROFILE.CANDIDACIES.TITLE' | translate }}</h2>
+                  <p>{{ 'PROFILE.CANDIDACIES.SUBTITLE' | translate }}</p>
+                </div>
+              </div>
+
+              <button class="view-all" (click)="selectTab('candidacies')">
+                {{ 'PROFILE.ACTIONS.VIEW_ALL' | translate }}
+              </button>
+            </div>
+
+            @if (candidacies.length === 0) {
+              <p class="empty-state">
+                {{ 'PROFILE.CANDIDACIES.EMPTY' | translate }}
+              </p>
+            }
+            @else {
+              @for (application of candidacies.slice(0, 3); track application.id) {
+                <button
+                  class="mini-row"
+                  (click)="openItem('candidacy', application.id)">
+
+                  <img
+                    [src]="application.bien?.images?.[0]"
+                    [alt]="application.bien?.title"
+                  />
+
+                  <span class="mini-copy">
+                    <strong>{{ application.bien?.title }}</strong>
+                    <small>{{ application.createdAt | date:'dd/MM/yyyy' }}</small>
+                  </span>
+
+                  <span
+                    class="status-pill mini-status"
+                    [class.status-blue]="application.statut === 'EN_ATTENTE'"
+                    [class.status-green]="application.statut === 'ACCEPTEE'"
+                    [class.status-red]="application.statut === 'REFUSEE'">
+
+                    {{ 'PROFILE.STATUS.' + application.statut | translate }}
+
+                  </span>
+
+                </button>
+              }
+            }
+
+          </section>
+
+          <!-- Messages summary -->
+          <section class="content-panel mini-panel messages-panel">
+
+            <div class="mini-heading">
+              <div class="heading-copy">
+                <mat-icon>chat_bubble_outline</mat-icon>
+                <div>
+                  <h2>{{ 'PROFILE.MESSAGES.TITLE' | translate }}</h2>
+                  <p>{{ 'PROFILE.MESSAGES.SHORT_SUBTITLE' | translate }}</p>
+                </div>
+              </div>
+
+              <button class="view-all" (click)="selectTab('messages')">
+                {{ 'PROFILE.ACTIONS.VIEW_ALL' | translate }}
+              </button>
+            </div>
+
+            @if (messages.length === 0) {
+              <p class="empty-state">
+                {{ 'PROFILE.MESSAGES.EMPTY' | translate }}
+              </p>
+            }
+
+          </section>
+
+        </div>

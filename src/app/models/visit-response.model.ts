@@ -1,3 +1,5 @@
+import { DocumentDto } from "./document-dto.model";
+
 export interface VisitResponse {
   // Informations du bien
   id: number;
@@ -21,7 +23,7 @@ export interface VisitResponse {
   statut: string | null;
 
   // Documents associés
-  documents: Document[] | null;
+  documents: DocumentDto[] | null;
 
   // Date de création
   dateCreation: string | null;

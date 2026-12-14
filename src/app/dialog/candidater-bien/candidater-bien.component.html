@@ -1,0 +1,388 @@
+<div class="candidature-dialog">
+
+  <!-- Header -->
+  <div class="dialog-header">
+    <div class="header-icon">
+      <mat-icon>description</mat-icon>
+    </div>
+
+    <div class="header-content">
+      <h2>{{ 'CANDIDATURE_DIALOG.TITLE' | translate }}</h2>
+      <p>{{ 'CANDIDATURE_DIALOG.SUBTITLE' | translate }}</p>
+    </div>
+
+    <button
+      type="button"
+      class="close-button"
+      (click)="closeDialog()"
+      [disabled]="isSubmitting"
+      [attr.aria-label]="'CANDIDATURE_DIALOG.CANCEL' | translate">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <!-- Property information -->
+  <div class="property-summary">
+    <mat-icon>home</mat-icon>
+
+    <div>
+      <strong>
+        {{ data.titre || ('CANDIDATURE_DIALOG.SELECTED_PROPERTY' | translate) }}
+      </strong>
+
+      <span>
+        {{ data.typeDeBien || ('CANDIDATURE_DIALOG.PROPERTY' | translate) }}
+        · {{ 'CANDIDATURE_DIALOG.REFERENCE' | translate }} #{{ data.bienId }}
+      </span>
+    </div>
+  </div>
+
+  <!-- Application form -->
+  <form
+    [formGroup]="candidatureForm"
+    (ngSubmit)="submitCandidature()">
+
+    <div class="form-content">
+
+      <!-- Personal information -->
+      <h3>{{ 'CANDIDATURE_DIALOG.PERSONAL_INFO' | translate }}</h3>
+
+      <!-- Phone -->
+      <div class="form-field">
+        <label>
+          {{ 'CANDIDATURE_DIALOG.PHONE' | translate }} *
+        </label>
+
+        <input
+          type="tel"
+          formControlName="telephone"
+          [placeholder]="'CANDIDATURE_DIALOG.PHONE_PLACEHOLDER' | translate">
+
+        @if (f.telephone.touched && f.telephone.invalid) {
+          <small class="field-error">
+            {{ 'CANDIDATURE_DIALOG.ERRORS.PHONE' | translate }}
+          </small>
+        }
+      </div>
+
+      <!-- Professional information -->
+      <h3>{{ 'CANDIDATURE_DIALOG.PROFESSIONAL_INFO' | translate }}</h3>
+
+      <div class="form-field">
+        <label>
+          {{ 'CANDIDATURE_DIALOG.PROFESSIONAL_STATUS' | translate }} *
+        </label>
+
+        <select formControlName="situationProfessionnelle">
+          <option value="">
+            {{ 'CANDIDATURE_DIALOG.SELECT_STATUS' | translate }}
+          </option>
+
+          <option value="CDI">
+            {{ 'CANDIDATURE_DIALOG.STATUSES.CDI' | translate }}
+          </option>
+
+          <option value="CDD">
+            {{ 'CANDIDATURE_DIALOG.STATUSES.CDD' | translate }}
+          </option>
+
+          <option value="INDEPENDANT">
+            {{ 'CANDIDATURE_DIALOG.STATUSES.INDEPENDANT' | translate }}
+          </option>
+
+          <option value="ETUDIANT">
+            {{ 'CANDIDATURE_DIALOG.STATUSES.STUDENT' | translate }}
+          </option>
+
+          <option value="RETRAITE">
+            {{ 'CANDIDATURE_DIALOG.STATUSES.RETIRED' | translate }}
+          </option>
+
+          <option value="SANS_EMPLOI">
+            {{ 'CANDIDATURE_DIALOG.STATUSES.UNEMPLOYED' | translate }}
+          </option>
+
+          <option value="AUTRE">
+            {{ 'CANDIDATURE_DIALOG.STATUSES.OTHER' | translate }}
+          </option>
+        </select>
+
+        @if (f.situationProfessionnelle.touched &&
+             f.situationProfessionnelle.invalid) {
+          <small class="field-error">
+            {{ 'CANDIDATURE_DIALOG.ERRORS.STATUS' | translate }}
+          </small>
+        }
+      </div>
+
+      <!-- Income and occupants -->
+      <div class="form-row">
+
+        <div class="form-field">
+          <label>
+            {{ 'CANDIDATURE_DIALOG.MONTHLY_INCOME' | translate }} *
+          </label>
+
+          <input
+            type="number"
+            min="0"
+            formControlName="revenusMensuels"
+            [placeholder]="'CANDIDATURE_DIALOG.INCOME_PLACEHOLDER' | translate">
+
+          @if (f.revenusMensuels.touched &&
+               f.revenusMensuels.invalid) {
+            <small class="field-error">
+              {{ 'CANDIDATURE_DIALOG.ERRORS.INCOME' | translate }}
+            </small>
+          }
+        </div>
+
+        <div class="form-field">
+          <label>
+            {{ 'CANDIDATURE_DIALOG.OCCUPANTS' | translate }} *
+          </label>
+
+          <input
+            type="number"
+            min="1"
+            formControlName="nombreOccupants">
+
+          @if (f.nombreOccupants.touched &&
+               f.nombreOccupants.invalid) {
+            <small class="field-error">
+              {{ 'CANDIDATURE_DIALOG.ERRORS.OCCUPANTS' | translate }}
+            </small>
+          }
+        </div>
+
+      </div>
+
+      <!-- Desired entry date -->
+      <div class="form-field">
+        <label>
+          {{ 'CANDIDATURE_DIALOG.ENTRY_DATE' | translate }} *
+        </label>
+
+        <input
+          type="date"
+          formControlName="dateEntreeSouhaitee">
+
+        @if (f.dateEntreeSouhaitee.touched &&
+             f.dateEntreeSouhaitee.invalid) {
+          <small class="field-error">
+            {{ 'CANDIDATURE_DIALOG.ERRORS.ENTRY_DATE' | translate }}
+          </small>
+        }
+      </div>
+
+      <!-- Motivation -->
+      <h3>{{ 'CANDIDATURE_DIALOG.MOTIVATION' | translate }}</h3>
+
+      <div class="form-field">
+        <label>
+          {{ 'CANDIDATURE_DIALOG.MESSAGE' | translate }} *
+        </label>
+
+        <textarea
+          formControlName="message"
+          rows="4"
+          maxlength="1500"
+          [placeholder]="'CANDIDATURE_DIALOG.MESSAGE_PLACEHOLDER' | translate">
+        </textarea>
+
+        <small class="field-hint">
+          {{ 'CANDIDATURE_DIALOG.MESSAGE_HINT' | translate }}
+        </small>
+
+        @if (f.message.touched && f.message.invalid) {
+          <small class="field-error">
+            {{ 'CANDIDATURE_DIALOG.ERRORS.MESSAGE' | translate }}
+          </small>
+        }
+      </div>
+
+      <!-- Supporting documents -->
+      <div class="form-section documents-section">
+
+        <div class="section-heading">
+          <div class="section-icon">
+            <mat-icon>folder_open</mat-icon>
+          </div>
+
+          <div>
+            <h3>
+              {{ 'CANDIDATURE_DIALOG.DOCUMENTS.TITLE' | translate }}
+            </h3>
+
+            <p>
+              {{ 'CANDIDATURE_DIALOG.DOCUMENTS.SUBTITLE' | translate }}
+            </p>
+          </div>
+        </div>
+
+        <!-- Required documents notice -->
+        <div class="documents-notice">
+
+          <div class="notice-icon">
+            <mat-icon>info</mat-icon>
+          </div>
+
+          <div class="notice-content">
+
+            <strong>
+              {{ 'CANDIDATURE_DIALOG.DOCUMENTS.REQUIRED_TITLE' | translate }}
+            </strong>
+
+            <p>
+              {{ 'CANDIDATURE_DIALOG.DOCUMENTS.REQUIRED_DESCRIPTION' | translate }}
+            </p>
+
+            <ul>
+              <li>
+                <mat-icon>description</mat-icon>
+                <span>
+                  {{ 'CANDIDATURE_DIALOG.DOCUMENTS.PAYSLIPS' | translate }}
+                </span>
+              </li>
+
+              <li>
+                <mat-icon>badge</mat-icon>
+                <span>
+                  {{ 'CANDIDATURE_DIALOG.DOCUMENTS.ID_CARDS' | translate }}
+                </span>
+              </li>
+            </ul>
+
+          </div>
+        </div>
+
+        <!-- Upload area -->
+        <div class="upload-area">
+
+          <input
+            #fileInput
+            type="file"
+            hidden
+            multiple
+            accept=".pdf,.jpg,.jpeg,.png"
+            (change)="onFilesSelected($event)">
+
+          <mat-icon class="upload-icon">cloud_upload</mat-icon>
+
+          <h4>
+            {{ 'CANDIDATURE_DIALOG.DOCUMENTS.UPLOAD_TITLE' | translate }}
+          </h4>
+
+          <p>
+            {{ 'CANDIDATURE_DIALOG.DOCUMENTS.UPLOAD_DESCRIPTION' | translate }}
+          </p>
+
+          <button
+            type="button"
+            class="upload-button"
+            (click)="fileInput.click()">
+
+            <mat-icon>add</mat-icon>
+
+            {{ 'CANDIDATURE_DIALOG.DOCUMENTS.BROWSE' | translate }}
+          </button>
+
+          <span class="upload-hint">
+            {{ 'CANDIDATURE_DIALOG.DOCUMENTS.FORMATS' | translate }}
+          </span>
+
+        </div>
+
+        <!-- Selected files -->
+        @if (selectedFiles.length > 0) {
+
+          <div class="selected-files">
+
+            <h4>
+              {{ 'CANDIDATURE_DIALOG.DOCUMENTS.SELECTED_FILES' | translate }}
+              ({{ selectedFiles.length }})
+            </h4>
+
+            @for (file of selectedFiles; track $index) {
+
+              <div class="file-item">
+
+                <div class="file-icon">
+                  <mat-icon>
+                    {{ file.type === 'application/pdf'
+                      ? 'picture_as_pdf'
+                      : 'image' }}
+                  </mat-icon>
+                </div>
+
+                <div class="file-info">
+                  <span class="file-name">
+                    {{ file.name }}
+                  </span>
+
+                  <span class="file-size">
+                    {{ (file.size / 1024 / 1024).toFixed(2) }} MB
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  class="remove-file"
+                  (click)="removeFile($index)"
+                  [disabled]="isSubmitting"
+                  [attr.aria-label]="'CANDIDATURE_DIALOG.DOCUMENTS.REMOVE' | translate">
+
+                  <mat-icon>close</mat-icon>
+                </button>
+
+              </div>
+
+            }
+
+          </div>
+
+        }
+
+        <!-- Document validation -->
+        @if (selectedFiles.length === 0 && errorMessage) {
+          <p class="document-error">
+            {{ 'CANDIDATURE_DIALOG.DOCUMENTS.REQUIRED_ERROR' | translate }}
+          </p>
+        }
+
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="dialog-footer">
+
+      <button
+        type="button"
+        class="cancel-button"
+        (click)="closeDialog()"
+        [disabled]="isSubmitting">
+
+        {{ 'CANDIDATURE_DIALOG.CANCEL' | translate }}
+      </button>
+
+      <button
+        type="submit"
+        class="submit-button"
+        [disabled]="isSubmitting">
+
+        @if (isSubmitting) {
+          <mat-icon>hourglass_empty</mat-icon>
+          {{ 'CANDIDATURE_DIALOG.SUBMITTING' | translate }}
+        } @else {
+          <mat-icon>send</mat-icon>
+          {{ 'CANDIDATURE_DIALOG.SUBMIT' | translate }}
+        }
+
+      </button>
+
+    </div>
+
+  </form>
+
+</div>

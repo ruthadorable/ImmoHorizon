@@ -462,77 +462,111 @@
   "PrivacyDescription": "I agree that my data may be used to process my quote request."
 },
 "PROFILE": {
-    "SEARCH_PLACEHOLDER": "Search for a property, city, or keyword...",
-    "NOTIFICATIONS": "Notifications",
-    "CHANGE_PHOTO": "Change profile photo",
-    "MEMBER_SINCE": "Member since",
-    "EDIT_PROFILE": "Edit profile",
-    "SECTIONS": "Profile sections",
-
-    "TABS": {
-      "SAVED": "Saved Properties",
-      "VISITS": "My Visits",
-      "CANDIDACIES": "My Candidacies",
-      "MESSAGES": "Messages"
-    },
-
-    "ACTIONS": {
-      "VIEW_ALL": "View all",
-      "TRY_AGAIN": "Try again"
-    },
-
-    "SAVED": {
-      "TITLE": "Saved Properties",
-      "SUBTITLE": "Properties you have saved for later",
-      "COUNT": "properties",
-      "REMOVE": "Remove from favorites",
-      "EMPTY": "No saved properties yet.",
-      "EMPTY_TITLE": "No saved properties found",
-      "EMPTY_DESCRIPTION": "Save a property or try a different search."
-    },
-
-    "VISITS": {
-      "TITLE": "My Visits",
-      "SUBTITLE": "Your upcoming and past property visits",
-      "COUNT": "visits",
-      "LOADING": "Loading your visits...",
-      "ERROR_TITLE": "Unable to load your visits",
-      "EMPTY": "No visits yet.",
-      "EMPTY_TITLE": "No visits found",
-      "EMPTY_DESCRIPTION": "You haven't booked any property visits yet.",
-      "PROPERTY_UNAVAILABLE": "Property details unavailable"
-    },
-
-    "CANDIDACIES": {
-      "TITLE": "My Candidacies",
-      "SUBTITLE": "Applications you have submitted",
-      "COUNT": "applications",
-      "EMPTY": "No applications yet.",
-      "EMPTY_TITLE": "No applications found",
-      "EMPTY_DESCRIPTION": "You haven't submitted any applications yet."
-    },
-
-    "MESSAGES": {
-      "TITLE": "Messages",
-      "SUBTITLE": "Your conversations with agents and the ImmoHorizon team",
-      "SHORT_SUBTITLE": "Your conversations",
-      "COUNT": "conversations",
-      "EMPTY": "No messages yet.",
-      "EMPTY_TITLE": "No conversations",
-      "EMPTY_DESCRIPTION": "You don't have any conversations yet."
-    },
-
-    "STATUS": {
-      "CONFIRMEE": "Confirmed",
-      "EN_ATTENTE": "Pending",
-      "REFUSEE": "Rejected",
-      "ACCEPTEE": "Accepted",
-      "PENDING": "Pending",
-      "CONFIRMED": "Confirmed",
-      "REJECTED": "Rejected",
-      "ACCEPTED": "Accepted"
-    }
+  "SAVED": {
+    "TITLE": "My favorites",
+    "SUBTITLE": "Find the properties you have saved.",
+    "COUNT": "saved properties",
+    "SEARCH_PLACEHOLDER": "Search for a property...",
+    "RESULTS": "results",
+    "LOADING": "Loading your favorites...",
+    "ERROR_TITLE": "Unable to load your favorites",
+    "ERROR_DESCRIPTION": "An error occurred. Please try again.",
+    "EMPTY_TITLE": "No favorites yet",
+    "EMPTY_DESCRIPTION": "Properties you add to your favorites will appear here.",
+    "NO_RESULTS_TITLE": "No results found",
+    "NO_RESULTS_DESCRIPTION": "No properties match your search.",
+    "CLEAR_SEARCH": "Clear search",
+    "REMOVE": "Remove from favorites",
+    "VIEW_DETAILS": "View details",
+    "EMPTY": "No favorite properties yet."
   },
+  "ACTIONS": {
+    "TRY_AGAIN": "Try again",
+    "VIEW_ALL": "View all"
+  },
+  "SEARCH_PLACEHOLDER": "Search for a property, city or keyword...",
+  "NOTIFICATIONS": "Notifications",
+  "CHANGE_PHOTO": "Change profile picture",
+  "MEMBER_SINCE": "Member since",
+  "EDIT_PROFILE": "Edit my profile",
+  "SECTIONS": "Profile sections",
+  "TABS": {
+    "SAVED": "Saved properties",
+    "VISITS": "My visits",
+    "CANDIDACIES": "My applications",
+    "MESSAGES": "Messages"
+  },
+  "VISITS": {
+    "TITLE": "My visits",
+    "SUBTITLE": "Your upcoming and past visits",
+    "COUNT": "visits",
+    "LOADING": "Loading your visits...",
+    "ERROR_TITLE": "Unable to load your visits",
+    "EMPTY": "No visits at the moment.",
+    "EMPTY_TITLE": "No visits found",
+    "EMPTY_DESCRIPTION": "You have not booked any property visits yet.",
+    "PROPERTY_UNAVAILABLE": "Property information unavailable"
+  },
+  "CANDIDACIES": {
+    "TITLE": "My applications",
+    "SUBTITLE": "Applications you have submitted",
+    "COUNT": "applications",
+    "EMPTY": "No applications at the moment.",
+    "EMPTY_TITLE": "No applications found",
+    "EMPTY_DESCRIPTION": "You have not submitted any applications yet."
+  },
+  "MESSAGES": {
+    "TITLE": "Messages",
+    "SUBTITLE": "Your conversations with agents and the ImmoHorizon team",
+    "SHORT_SUBTITLE": "Your conversations",
+    "COUNT": "conversations",
+    "EMPTY": "No messages at the moment.",
+    "EMPTY_TITLE": "No conversations",
+    "EMPTY_DESCRIPTION": "You do not have any conversations yet."
+  },
+  "STATUS": {
+    "CONFIRMEE": "Confirmed",
+    "EN_ATTENTE": "Pending",
+    "ANNULEE": "Cancelled",
+    "EFFECTUEE": "Done",
+    "PENDING": "Pending",
+    "CONFIRMED": "Confirmed",
+    "REJECTED": "Rejected",
+    "ACCEPTED": "Accepted"
+  }
+},
+"VISIT_DETAILS": {
+  "TITLE": "Visit details",
+  "SUBTITLE": "Information about your visit request",
+  "PROPERTY": "Property",
+  "VISIT_INFORMATION": "Visit information",
+  "DATE": "Visit date",
+  "TIME": "Time",
+  "OCCUPANTS": "Number of occupants",
+  "STATUS": "Status",
+  "CONTACT_INFORMATION": "Applicant information",
+  "FIRST_NAME": "First name",
+  "LAST_NAME": "Last name",
+  "EMAIL": "Email address",
+  "PHONE": "Phone number",
+  "MESSAGE": "Your message",
+  "DOCUMENTS": "Attached documents",
+  "CREATED_ON": "Request created on",
+  "BACK": "Back",
+  "CLOSE": "Close",
+  "LOADING": "Loading information...",
+  "NOT_FOUND": "Visit not found",
+  "ERROR": "An error occurred while loading the visit details.",
+  "NO_MESSAGE": "No message provided.",
+  "NO_DOCUMENTS": "No documents attached.",
+  "DOWNLOAD_DOCUMENT": "Download document",
+  "VIEW_DOCUMENT": "View document",
+  "UNKNOWN": "Not provided",
+  "PENDING": "Pending",
+  "CONFIRMED": "Confirmed",
+  "CANCELLED": "Cancelled",
+  "COMPLETED": "Completed"
+},
   "AUTH_DIALOG": {
     "CLOSE": "Close",
     "TITLE": "Sign in to continue",
@@ -549,6 +583,107 @@
     "INFO": "If you believe this is a mistake, please contact our team.",
     "UNDERSTOOD": "Understood",
     "SECURITY_MESSAGE": "Your account security is our priority."
+  },
+"VISIT_DETAILS": {
+    "TITLE": "Visit details",
+    "SUBTITLE": "Information about your visit request",
+    "PROPERTY": "Property",
+    "VISIT_INFORMATION": "Visit information",
+    "DATE": "Visit date",
+    "TIME": "Time",
+    "OCCUPANTS": "Number of occupants",
+    "STATUS": "Status",
+    "CONTACT_INFORMATION": "Applicant information",
+    "FIRST_NAME": "First name",
+    "LAST_NAME": "Last name",
+    "EMAIL": "Email address",
+    "PHONE": "Phone number",
+    "MESSAGE": "Your message",
+    "DOCUMENTS": "Attached documents",
+    "CREATED_ON": "Request created on",
+    "BACK": "Back",
+    "CLOSE": "Close",
+    "LOADING": "Loading information...",
+    "NOT_FOUND": "Visit not found",
+    "ERROR": "An error occurred while loading the visit details.",
+    "NO_MESSAGE": "No message provided.",
+    "NO_DOCUMENTS": "No documents attached.",
+    "DOWNLOAD_DOCUMENT": "Download document",
+    "VIEW_DOCUMENT": "View document",
+    "UNKNOWN": "Not provided",
+    "PENDING": "Pending",
+    "CONFIRMED": "Confirmed",
+    "CANCELLED": "Cancelled",
+    "COMPLETED": "Completed",
+    "CANDIDACY": {
+      "NEXT_STEP": "NEXT STEP",
+      "TITLE": "Interested in this property?",
+      "DESCRIPTION": "Your visit is completed. You can now submit your application for this property.",
+      "BUTTON": "Submit candidacy"
+    }
+  },
+  "CANDIDATURE_DIALOG": {
+    "TITLE": "Submit your application",
+    "SUBTITLE": "Complete the form to apply for this property.",
+    "SELECTED_PROPERTY": "Selected property",
+    "PROPERTY": "Property",
+    "REFERENCE": "Reference",
+    "PERSONAL_INFO": "Personal information",
+    "PHONE": "Phone number",
+    "PHONE_PLACEHOLDER": "+32 470 00 00 00",
+    "PROFESSIONAL_INFO": "Professional and financial situation",
+    "PROFESSIONAL_STATUS": "Professional situation",
+    "SELECT_STATUS": "Select your situation",
+    "STATUSES": {
+      "CDI": "Permanent contract (CDI)",
+      "CDD": "Fixed-term contract (CDD)",
+      "INDEPENDANT": "Self-employed",
+      "STUDENT": "Student",
+      "RETIRED": "Retired",
+      "UNEMPLOYED": "Unemployed",
+      "OTHER": "Other"
+    },
+    "MONTHLY_INCOME": "Monthly income (€)",
+    "INCOME_PLACEHOLDER": "2500",
+    "OCCUPANTS": "Number of occupants",
+    "ENTRY_DATE": "Desired entry date",
+    "MOTIVATION": "Motivation",
+    "MESSAGE": "Message",
+    "MESSAGE_PLACEHOLDER": "Tell us more about yourself and your interest in this property...",
+    "MESSAGE_HINT": "Minimum 20 characters.",
+    "DOCUMENTS": "Supporting documents",
+    "UPLOAD_DOCUMENTS": "Upload your documents",
+    "FILE_HINT": "PDF, JPG or PNG · Maximum 5 MB per file",
+    "CANCEL": "Cancel",
+    "SUBMIT": "Submit application",
+    "SUBMITTING": "Submitting...",
+    "ERRORS": {
+      "PHONE": "Please enter a valid phone number.",
+      "STATUS": "Please select your professional situation.",
+      "INCOME": "Please enter a valid monthly income.",
+      "OCCUPANTS": "Please specify at least one occupant.",
+      "MESSAGE": "Your message must contain at least 20 characters."
+    },
+    "ERROR_MESSAGES": {
+      "DOCUMENT_REQUIRED": "Please attach at least one supporting document.",
+      "INVALID_FILE": "Accepted formats: PDF, JPG and PNG. Maximum 5 MB per file.",
+      "SUBMISSION_FAILED": "Unable to submit your application. Please try again."
+    },
+    "SUCCESS": "Your application has been submitted successfully!",
+     "DOCUMENTS": {
+      "TITLE": "Supporting documents",
+      "SUBTITLE": "Please attach the necessary documents for the assessment of your application.",
+      "REQUIRED_TITLE": "Mandatory documents",
+      "REQUIRED_DESCRIPTION": "To complete your application, please provide the following documents:",
+      "PAYSLIPS": "Your 3 most recent payslips.",
+      "ID_CARDS": "A copy of both sides of the identity cards of every adult occupant.",
+      "UPLOAD_TITLE": "Drop your documents here",
+      "UPLOAD_DESCRIPTION": "or select files from your device.",
+      "BROWSE": "Browse files",
+      "FORMATS": "Accepted formats: PDF, JPG, PNG (maximum 5 MB per file)",
+      "SELECTED_FILES": "Selected files",
+      "REMOVE": "Remove file",
+      "REQUIRED_ERROR": "Please attach at least one supporting document."
+    }
   }
-
 }

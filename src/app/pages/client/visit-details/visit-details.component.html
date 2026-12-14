@@ -1,0 +1,240 @@
+
+<div class="visit-details-page">
+
+  <!-- Back button -->
+  <button type="button" class="back-button" (click)="goBack()">
+    <mat-icon>arrow_back</mat-icon>
+    {{ 'VISIT_DETAILS.BACK' | translate }}
+  </button>
+
+  @if (loading) {
+    <div class="state-card loading-state">
+      <mat-icon>hourglass_empty</mat-icon>
+      <p>{{ 'VISIT_DETAILS.LOADING' | translate }}</p>
+    </div>
+  }
+  @else if (error || !visit) {
+    <div class="state-card error-state">
+      <mat-icon>error_outline</mat-icon>
+      <h2>{{ 'VISIT_DETAILS.NOT_FOUND' | translate }}</h2>
+      <button type="button" (click)="goBack()">
+        {{ 'VISIT_DETAILS.BACK' | translate }}
+      </button>
+    </div>
+  }
+  @else {
+
+    <!-- Page heading -->
+    <header class="page-heading">
+      <div>
+        <span class="eyebrow">
+          {{ 'VISIT_DETAILS.SUBTITLE' | translate }}
+        </span>
+        <h1>{{ 'VISIT_DETAILS.TITLE' | translate }}</h1>
+      </div>
+
+      <span class="status-pill">
+        {{
+          visit.statut
+            ? ('PROFILE.STATUS.' + visit.statut | translate)
+            : ('PROFILE.STATUS.PENDING' | translate)
+        }}
+      </span>
+    </header>
+
+    <!-- Property card -->
+    <section class="details-card property-card">
+
+      <div class="property-image-wrapper">
+        <img
+          class="property-image"
+          [src]="bien?.images?.[0]?.url || 'assets/images/property-placeholder.jpg'"
+          [alt]="bien?.typeDeBien || 'Property'"
+        />
+      </div>
+
+      <div class="property-content">
+        <span class="property-type">
+          {{ bien?.typeDeBien || ('PROFILE.VISITS.PROPERTY_UNAVAILABLE' | translate) }}
+        </span>
+
+        <h2>
+          {{ bien?.title || bien?.title || bien?.typeDeBien }}
+        </h2>
+
+        <p class="property-address">
+          <mat-icon>location_on</mat-icon>
+          <span>
+            {{ bien?.rue }} {{ bien?.numero }},
+            {{ bien?.code_postal }} {{ bien?.commune }}
+          </span>
+        </p>
+
+        @if (bien?.prix) {
+          <strong class="property-price">
+            {{ bien?.prix | number:'1.0-0':'fr' }} €
+          </strong>
+        }
+      </div>
+
+    </section>
+          @if (visit.statut === 'EFFECTUEE') {
+      <section class="candidacy-cta">
+
+        <div class="cta-decoration">
+          <mat-icon>home_work</mat-icon>
+        </div>
+
+        <div class="cta-content">
+          <span class="cta-eyebrow">
+            <span class="gold-line"></span>
+            {{ 'VISIT_DETAILS.CANDIDACY.NEXT_STEP' | translate }}
+          </span>
+
+          <h2>
+            {{ 'VISIT_DETAILS.CANDIDACY.TITLE' | translate }}
+          </h2>
+
+          <p>
+            {{ 'VISIT_DETAILS.CANDIDACY.DESCRIPTION' | translate }}
+          </p>
+        </div>
+
+        <button
+          type="button"
+          class="candidacy-button"
+          (click)="submitCandidacy()">
+
+          <span>{{ 'VISIT_DETAILS.CANDIDACY.BUTTON' | translate }}</span>
+          <mat-icon>arrow_forward</mat-icon>
+        </button>
+
+      </section>
+    }
+
+    <!-- Visit information -->
+    <section class="details-card">
+      <div class="section-title">
+        <mat-icon>calendar_month</mat-icon>
+        <h2>{{ 'VISIT_DETAILS.VISIT_INFORMATION' | translate }}</h2>
+      </div>
+
+      <div class="details-grid">
+
+        <div class="detail-item">
+          <span class="detail-icon">
+            <mat-icon>calendar_today</mat-icon>
+          </span>
+          <div>
+            <span>{{ 'VISIT_DETAILS.DATE' | translate }}</span>
+            <strong>{{ visit.dateVisite | date:'dd/MM/yyyy' }}</strong>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-icon">
+            <mat-icon>schedule</mat-icon>
+          </span>
+          <div>
+            <span>{{ 'VISIT_DETAILS.TIME' | translate }}</span>
+            <strong>{{ visit.heureVisite }}</strong>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-icon">
+            <mat-icon>people</mat-icon>
+          </span>
+          <div>
+            <span>{{ 'VISIT_DETAILS.OCCUPANTS' | translate }}</span>
+            <strong>{{ visit.nombreOccupants ?? '—' }}</strong>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-icon">
+            <mat-icon>event</mat-icon>
+          </span>
+          <div>
+            <span>{{ 'VISIT_DETAILS.CREATED_ON' | translate }}</span>
+            <strong>{{ visit.dateCreation | date:'dd/MM/yyyy' }}</strong>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="details-card">
+      <div class="section-title">
+        <mat-icon>contact_mail</mat-icon>
+        <h2>{{ 'VISIT_DETAILS.CONTACT_INFORMATION' | translate }}</h2>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-item">
+          <mat-icon>person</mat-icon>
+          <div>
+            <span>{{ 'VISIT_DETAILS.FIRST_NAME' | translate }} / {{ 'VISIT_DETAILS.LAST_NAME' | translate }}</span>
+            <strong>{{ visit.prenom }} {{ visit.nom }}</strong>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <mat-icon>email</mat-icon>
+          <div>
+            <span>{{ 'VISIT_DETAILS.EMAIL' | translate }}</span>
+            <strong>{{ visit.email }}</strong>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <mat-icon>phone</mat-icon>
+          <div>
+            <span>{{ 'VISIT_DETAILS.PHONE' | translate }}</span>
+            <strong>{{ visit.telephone }}</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Message -->
+    @if (visit.message) {
+      <section class="details-card">
+        <div class="section-title">
+          <mat-icon>chat</mat-icon>
+          <h2>{{ 'VISIT_DETAILS.MESSAGE' | translate }}</h2>
+        </div>
+        <p class="message-content">{{ visit.message }}</p>
+      </section>
+    }
+
+    <!-- Documents -->
+    @if (visit.documents?.length) {
+      <section class="details-card">
+        <div class="section-title">
+          <mat-icon>folder_open</mat-icon>
+          <h2>{{ 'VISIT_DETAILS.DOCUMENTS' | translate }}</h2>
+        </div>
+
+        <div class="document-list">
+          @for (document of visit.documents; track document.id) {
+            <a
+              class="document-item"
+              [href]="document.url"
+              target="_blank"
+              rel="noopener noreferrer">
+
+              <mat-icon>description</mat-icon>
+              <span>{{ document.nom }}</span>
+              <mat-icon class="document-open">open_in_new</mat-icon>
+            </a>
+          }
+        </div>
+      </section>
+    }
+
+
+  }
+
+</div>

@@ -1,0 +1,187 @@
+
+<div class="edit-profile-page">
+
+  <button type="button" class="back-button" (click)="goBack()">
+    <mat-icon>arrow_back</mat-icon>
+    Back to profile
+  </button>
+
+  <div class="page-heading">
+    <span class="eyebrow">ACCOUNT SETTINGS</span>
+    <h1>Edit your profile</h1>
+    <p>Update your personal information and profile picture.</p>
+  </div>
+
+  @if (loading) {
+    <div class="state-message">
+      <mat-icon>hourglass_empty</mat-icon>
+      Loading your profile...
+    </div>
+  }
+  @else {
+
+    <form #profileForm="ngForm" (ngSubmit)="saveProfile()">
+
+      <!-- Profile picture -->
+      <section class="edit-card">
+        <div class="section-heading">
+          <mat-icon>account_circle</mat-icon>
+          <div>
+            <h2>Profile picture</h2>
+            <p>Use a publicly accessible image URL.</p>
+          </div>
+        </div>
+
+        <div class="avatar-section">
+          <img
+            class="profile-avatar"
+            [src]="user.avatar || defaultAvatar"
+            alt="Profile picture"
+            (error)="onAvatarError()"
+          />
+
+          <div class="avatar-input">
+            <label for="avatar">Profile picture URL</label>
+            <input
+              id="avatar"
+              type="url"
+              name="avatar"
+              [(ngModel)]="user.avatar"
+              placeholder="https://example.com/profile.jpg"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- Personal information -->
+      <section class="edit-card">
+
+        <div class="section-heading">
+          <mat-icon>person</mat-icon>
+          <div>
+            <h2>Personal information</h2>
+            <p>Keep your account information up to date.</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+
+          <div class="form-field">
+            <label for="prenom">First name *</label>
+            <input
+              id="prenom"
+              type="text"
+              name="prenom"
+              [(ngModel)]="user.prenom"
+              required
+              placeholder="First name"
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="nom">Last name *</label>
+            <input
+              id="nom"
+              type="text"
+              name="nom"
+              [(ngModel)]="user.nom"
+              required
+              placeholder="Last name"
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="email">Email address *</label>
+            <input
+              id="email"
+              type="email"
+              name="email"
+              [(ngModel)]="user.email"
+              required
+              email
+              placeholder="your@email.com"
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="noGSM">Phone number</label>
+            <input
+              id="noGSM"
+              type="tel"
+              name="noGSM"
+              [(ngModel)]="user.noGSM"
+              placeholder="+32 ..."
+            />
+          </div>
+
+          <div class="form-field full-width">
+            <label for="location">Location</label>
+            <input
+              id="location"
+              type="text"
+              name="location"
+              [(ngModel)]="user.location"
+              placeholder="Your city or region"
+            />
+          </div>
+
+          <div class="form-field full-width">
+            <label for="description">About me</label>
+            <textarea
+              id="description"
+              name="description"
+              [(ngModel)]="user.description"
+              rows="4"
+              placeholder="Tell us a little about yourself..."
+            ></textarea>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Feedback -->
+      @if (successMessage) {
+        <div class="feedback success">
+          <mat-icon>check_circle</mat-icon>
+          {{ successMessage }}
+        </div>
+      }
+
+      @if (errorMessage) {
+        <div class="feedback error">
+          <mat-icon>error_outline</mat-icon>
+          {{ errorMessage }}
+        </div>
+      }
+
+      <!-- Actions -->
+      <div class="form-actions">
+        <button
+          type="button"
+          class="cancel-button"
+          (click)="goBack()"
+          [disabled]="saving"
+        >
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="save-button"
+          [disabled]="saving || profileForm.invalid"
+        >
+          @if (saving) {
+            <mat-icon>hourglass_empty</mat-icon>
+            Saving...
+          }
+          @else {
+            <mat-icon>save</mat-icon>
+            Save changes
+          }
+        </button>
+      </div>
+
+    </form>
+  }
+
+</div>

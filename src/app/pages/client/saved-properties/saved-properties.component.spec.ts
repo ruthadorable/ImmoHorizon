@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { MessagerieComponent } from './messagerie.component';
+import { SavedPropertiesComponent } from './saved-properties.component';
 
-describe('MessagerieComponent', () => {
-  let component: MessagerieComponent;
-  let fixture: ComponentFixture<MessagerieComponent>;
+describe('SavedPropertiesComponent', () => {
+  let component: SavedPropertiesComponent;
+  let fixture: ComponentFixture<SavedPropertiesComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [MessagerieComponent]
+      imports: [SavedPropertiesComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(MessagerieComponent);
+    fixture = TestBed.createComponent(SavedPropertiesComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

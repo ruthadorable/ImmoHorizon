@@ -7,6 +7,7 @@ import { Bien } from '../../../models/bien.model';
 import { Router } from '@angular/router';
 import {CommonModule, CurrencyPipe}  from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
+import { FavoriteService } from '../../../services/favorite/favorite.service';
 
 
 
@@ -21,8 +22,8 @@ export class PropertyCardComponent {
 
   @Input()
   property! : Bien;
-
   router=inject(Router);
+  private favoriteService=inject(FavoriteService);
 
   getImageUrl(url?: string): string {
      if (!url) {
@@ -31,6 +32,29 @@ export class PropertyCardComponent {
   return url;
   }
 
+saveToFavorites(id: number): void {
+  console.log('Adding property to favorites. Property ID:', id);
+
+  this.favoriteService.saveFavorite(id).subscribe({
+    next: (response) => {
+      console.log('Property successfully added to favorites:', response);
+    },
+    error: (error) => {
+      console.error('Error adding property to favorites:', error);
+
+      if (error.status === 401 || error.status === 403) {
+        console.error('Authentication or authorization error.');
+      } else if (error.status === 404) {
+        console.error('Property not found.');
+      } else {
+        console.error('Unexpected server error:', error.message);
+      }
+    },
+    complete: () => {
+      console.log('Save favorite request completed.');
+    }
+  });
+}
 navigateToProperty(id: number) {
   console.log("Property id :"+id)
   this.router.navigate(['/property',id]);

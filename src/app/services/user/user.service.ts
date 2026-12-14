@@ -108,7 +108,7 @@ export class UserService{
     return this.httpclient.post<User>(`${this.addUserUrl}`, user);
   }
 
-  public updateUser(id: number, user: User): Observable<User>{
+  public updateUser(id: number, user: User  | FormData): Observable<User>{
     return this.httpclient.put<User>(`${this.updateUserUrl}/${id}`,user);
   }
   public getUserById(id:number, user: User): Observable<User>{
@@ -118,5 +118,19 @@ export class UserService{
   public deleteUser(id:number): Observable<User>{
     return this.httpclient.delete<User>(`${this.deleteUserUrl}${id}`);
   }
+
+  deactivateAccount(): Observable<void> {
+  const token = localStorage.getItem('token');
+
+  const headers = new HttpHeaders({
+    Authorization: `Bearer ${token}`
+  });
+
+  return this.httpclient.put<void>(
+    `${this.baseUrl}/deactivate`,
+    {},
+    { headers }
+  );
+}
     
 }

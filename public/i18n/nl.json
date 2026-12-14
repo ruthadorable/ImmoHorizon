@@ -449,78 +449,112 @@
   "Both": "Beide",
   "PrivacyDescription": "Ik ga ermee akkoord dat mijn gegevens worden gebruikt om mijn offerteaanvraag te verwerken."
 },
-  "PROFILE": {
-    "SEARCH_PLACEHOLDER": "Zoek een woning, stad of trefwoord...",
-    "NOTIFICATIONS": "Meldingen",
-    "CHANGE_PHOTO": "Profielfoto wijzigen",
-    "MEMBER_SINCE": "Lid sinds",
-    "EDIT_PROFILE": "Mijn profiel bewerken",
-    "SECTIONS": "Profielonderdelen",
-
-    "TABS": {
-      "SAVED": "Favoriete woningen",
-      "VISITS": "Mijn bezoeken",
-      "CANDIDACIES": "Mijn kandidaturen",
-      "MESSAGES": "Berichten"
-    },
-
-    "ACTIONS": {
-      "VIEW_ALL": "Alles bekijken",
-      "TRY_AGAIN": "Opnieuw proberen"
-    },
-
-    "SAVED": {
-      "TITLE": "Favoriete woningen",
-      "SUBTITLE": "Woningen die u hebt bewaard voor later",
-      "COUNT": "woningen",
-      "REMOVE": "Uit favorieten verwijderen",
-      "EMPTY": "Momenteel geen favoriete woningen.",
-      "EMPTY_TITLE": "Geen favoriete woningen gevonden",
-      "EMPTY_DESCRIPTION": "Voeg een woning toe aan uw favorieten of probeer een andere zoekopdracht."
-    },
-
-    "VISITS": {
-      "TITLE": "Mijn bezoeken",
-      "SUBTITLE": "Uw toekomstige en afgelopen bezoeken",
-      "COUNT": "bezoeken",
-      "LOADING": "Uw bezoeken worden geladen...",
-      "ERROR_TITLE": "Uw bezoeken konden niet worden geladen",
-      "EMPTY": "Momenteel geen bezoeken.",
-      "EMPTY_TITLE": "Geen bezoeken gevonden",
-      "EMPTY_DESCRIPTION": "U hebt nog geen bezoek aan een woning geboekt.",
-      "PROPERTY_UNAVAILABLE": "Woninginformatie niet beschikbaar"
-    },
-
-    "CANDIDACIES": {
-      "TITLE": "Mijn kandidaturen",
-      "SUBTITLE": "De kandidaturen die u hebt ingediend",
-      "COUNT": "kandidaturen",
-      "EMPTY": "Momenteel geen kandidaturen.",
-      "EMPTY_TITLE": "Geen kandidaturen gevonden",
-      "EMPTY_DESCRIPTION": "U hebt nog geen kandidatuur ingediend."
-    },
-
-    "MESSAGES": {
-      "TITLE": "Berichten",
-      "SUBTITLE": "Uw gesprekken met makelaars en het ImmoHorizon-team",
-      "SHORT_SUBTITLE": "Uw gesprekken",
-      "COUNT": "gesprekken",
-      "EMPTY": "Momenteel geen berichten.",
-      "EMPTY_TITLE": "Geen gesprekken",
-      "EMPTY_DESCRIPTION": "U hebt nog geen gesprekken."
-    },
-
-    "STATUS": {
-      "CONFIRMEE": "Bevestigd",
-      "EN_ATTENTE": "In afwachting",
-      "REFUSEE": "Geweigerd",
-      "ACCEPTEE": "Goedgekeurd",
-      "PENDING": "In afwachting",
-      "CONFIRMED": "Bevestigd",
-      "REJECTED": "Geweigerd",
-      "ACCEPTED": "Goedgekeurd"
-    }
+ "PROFILE": {
+  "SAVED": {
+    "TITLE": "Mijn favorieten",
+    "SUBTITLE": "Bekijk de vastgoedpanden die u hebt opgeslagen.",
+    "COUNT": "opgeslagen panden",
+    "SEARCH_PLACEHOLDER": "Zoek een pand...",
+    "RESULTS": "resultaten",
+    "LOADING": "Uw favorieten worden geladen...",
+    "ERROR_TITLE": "Uw favorieten konden niet worden geladen",
+    "ERROR_DESCRIPTION": "Er is een fout opgetreden. Probeer het opnieuw.",
+    "EMPTY_TITLE": "Nog geen favorieten",
+    "EMPTY_DESCRIPTION": "De panden die u aan uw favorieten toevoegt, verschijnen hier.",
+    "NO_RESULTS_TITLE": "Geen resultaten gevonden",
+    "NO_RESULTS_DESCRIPTION": "Er zijn geen panden die overeenkomen met uw zoekopdracht.",
+    "CLEAR_SEARCH": "Zoekopdracht wissen",
+    "REMOVE": "Uit favorieten verwijderen",
+    "VIEW_DETAILS": "Details bekijken",
+    "EMPTY": "U hebt momenteel geen favoriete panden."
   },
+  "ACTIONS": {
+    "TRY_AGAIN": "Opnieuw proberen",
+    "VIEW_ALL": "Alles bekijken"
+  },
+  "SEARCH_PLACEHOLDER": "Zoek een pand, gemeente of trefwoord...",
+  "NOTIFICATIONS": "Meldingen",
+  "CHANGE_PHOTO": "Profielfoto wijzigen",
+  "MEMBER_SINCE": "Lid sinds",
+  "EDIT_PROFILE": "Mijn profiel bewerken",
+  "SECTIONS": "Profielonderdelen",
+  "TABS": {
+    "SAVED": "Favoriete panden",
+    "VISITS": "Mijn bezoeken",
+    "CANDIDACIES": "Mijn aanvragen",
+    "MESSAGES": "Berichten"
+  },
+  "VISITS": {
+    "TITLE": "Mijn bezoeken",
+    "SUBTITLE": "Uw toekomstige en eerdere bezoeken",
+    "COUNT": "bezoeken",
+    "LOADING": "Uw bezoeken worden geladen...",
+    "ERROR_TITLE": "Uw bezoeken konden niet worden geladen",
+    "EMPTY": "Momenteel geen bezoeken.",
+    "EMPTY_TITLE": "Geen bezoeken gevonden",
+    "EMPTY_DESCRIPTION": "U hebt nog geen bezoek aan een vastgoedpand geboekt.",
+    "PROPERTY_UNAVAILABLE": "Informatie over het pand is niet beschikbaar"
+  },
+  "CANDIDACIES": {
+    "TITLE": "Mijn aanvragen",
+    "SUBTITLE": "De aanvragen die u hebt ingediend",
+    "COUNT": "aanvragen",
+    "EMPTY": "Momenteel geen aanvragen.",
+    "EMPTY_TITLE": "Geen aanvragen gevonden",
+    "EMPTY_DESCRIPTION": "U hebt nog geen aanvragen ingediend."
+  },
+  "MESSAGES": {
+    "TITLE": "Berichten",
+    "SUBTITLE": "Uw gesprekken met makelaars en het ImmoHorizon-team",
+    "SHORT_SUBTITLE": "Uw gesprekken",
+    "COUNT": "gesprekken",
+    "EMPTY": "Momenteel geen berichten.",
+    "EMPTY_TITLE": "Geen gesprekken",
+    "EMPTY_DESCRIPTION": "U hebt nog geen gesprekken."
+  },
+  "STATUS": {
+    "CONFIRMEE": "Bevestigd",
+    "EN_ATTENTE": "In afwachting",
+    "ANNULEE": "Geweigerd",
+    "EFFECTUEE": "Uitgevoerd Bezoek",
+    "PENDING": "In afwachting",
+    "CONFIRMED": "Bevestigd",
+    "REJECTED": "Geweigerd",
+    "ACCEPTED": "Aanvaard"
+  }
+},
+"VISIT_DETAILS": {
+  "TITLE": "Bezoekdetails",
+  "SUBTITLE": "Informatie over uw bezoekaanvraag",
+  "PROPERTY": "Vastgoedpand",
+  "VISIT_INFORMATION": "Bezoekinformatie",
+  "DATE": "Bezoekdatum",
+  "TIME": "Tijdstip",
+  "OCCUPANTS": "Aantal personen",
+  "STATUS": "Status",
+  "CONTACT_INFORMATION": "Gegevens van de aanvrager",
+  "FIRST_NAME": "Voornaam",
+  "LAST_NAME": "Achternaam",
+  "EMAIL": "E-mailadres",
+  "PHONE": "Telefoonnummer",
+  "MESSAGE": "Uw bericht",
+  "DOCUMENTS": "Bijgevoegde documenten",
+  "CREATED_ON": "Aanvraag aangemaakt op",
+  "BACK": "Terug",
+  "CLOSE": "Sluiten",
+  "LOADING": "Informatie wordt geladen...",
+  "NOT_FOUND": "Bezoek niet gevonden",
+  "ERROR": "Er is een fout opgetreden bij het laden van de bezoekdetails.",
+  "NO_MESSAGE": "Geen bericht opgegeven.",
+  "NO_DOCUMENTS": "Geen documenten bijgevoegd.",
+  "DOWNLOAD_DOCUMENT": "Document downloaden",
+  "VIEW_DOCUMENT": "Document bekijken",
+  "UNKNOWN": "Niet opgegeven",
+  "PENDING": "In afwachting",
+  "CONFIRMED": "Bevestigd",
+  "CANCELLED": "Geannuleerd",
+  "COMPLETED": "Voltooid"
+},
   "AUTH_DIALOG": {
     "CLOSE": "Sluiten",
     "TITLE": "Log in om verder te gaan",
@@ -536,5 +570,108 @@
     "INFO": "Denkt u dat dit een vergissing is? Neem dan contact op met ons team.",
     "UNDERSTOOD": "Begrepen",
     "SECURITY_MESSAGE": "De veiligheid van uw account is onze prioriteit."
+  },
+
+   "VISIT_DETAILS": {
+    "TITLE": "Details van de bezichtiging",
+    "SUBTITLE": "Informatie over uw bezichtigingsaanvraag",
+    "PROPERTY": "Vastgoed",
+    "VISIT_INFORMATION": "Informatie over de bezichtiging",
+    "DATE": "Datum van de bezichtiging",
+    "TIME": "Tijdstip",
+    "OCCUPANTS": "Aantal bewoners",
+    "STATUS": "Status",
+    "CONTACT_INFORMATION": "Gegevens van de aanvrager",
+    "FIRST_NAME": "Voornaam",
+    "LAST_NAME": "Achternaam",
+    "EMAIL": "E-mailadres",
+    "PHONE": "Telefoonnummer",
+    "MESSAGE": "Uw bericht",
+    "DOCUMENTS": "Bijgevoegde documenten",
+    "CREATED_ON": "Aanvraag aangemaakt op",
+    "BACK": "Terug",
+    "CLOSE": "Sluiten",
+    "LOADING": "Informatie laden...",
+    "NOT_FOUND": "Bezichtiging niet gevonden",
+    "ERROR": "Er is een fout opgetreden bij het laden van de details van de bezichtiging.",
+    "NO_MESSAGE": "Geen bericht opgegeven.",
+    "NO_DOCUMENTS": "Geen documenten bijgevoegd.",
+    "DOWNLOAD_DOCUMENT": "Document downloaden",
+    "VIEW_DOCUMENT": "Document bekijken",
+    "UNKNOWN": "Niet opgegeven",
+    "PENDING": "In afwachting",
+    "CONFIRMED": "Bevestigd",
+    "CANCELLED": "Geannuleerd",
+    "COMPLETED": "Voltooid",
+        "CANDIDACY": {
+        "NEXT_STEP": "VOLGENDE STAP",
+        "TITLE": "Heeft u interesse in deze woning?",
+        "DESCRIPTION": "Uw bezoek is afgerond. U kunt nu uw kandidatuur voor deze woning indienen.",
+        "BUTTON": "Kandidatuur indienen"
+        }
+  },
+  "CANDIDATURE_DIALOG": {
+    "TITLE": "Een kandidatuur indienen",
+    "SUBTITLE": "Vul het formulier in om u kandidaat te stellen voor deze woning.",
+    "SELECTED_PROPERTY": "Geselecteerde woning",
+    "PROPERTY": "Vastgoed",
+    "REFERENCE": "Referentie",
+    "PERSONAL_INFO": "Persoonlijke gegevens",
+    "PHONE": "Telefoonnummer",
+    "PHONE_PLACEHOLDER": "+32 470 00 00 00",
+    "PROFESSIONAL_INFO": "Professionele en financiële situatie",
+    "PROFESSIONAL_STATUS": "Beroepssituatie",
+    "SELECT_STATUS": "Selecteer uw situatie",
+    "STATUSES": {
+      "CDI": "Contract van onbepaalde duur",
+      "CDD": "Contract van bepaalde duur",
+      "INDEPENDANT": "Zelfstandige",
+      "STUDENT": "Student",
+      "RETIRED": "Gepensioneerd",
+      "UNEMPLOYED": "Werkloos",
+      "OTHER": "Andere"
+    },
+    "MONTHLY_INCOME": "Maandelijks inkomen (€)",
+    "INCOME_PLACEHOLDER": "2500",
+    "OCCUPANTS": "Aantal bewoners",
+    "ENTRY_DATE": "Gewenste intrekdatum",
+    "MOTIVATION": "Motivatie",
+    "MESSAGE": "Bericht",
+    "MESSAGE_PLACEHOLDER": "Stel uzelf voor en leg uit waarom u geïnteresseerd bent in deze woning...",
+    "MESSAGE_HINT": "Minimaal 20 tekens.",
+    "DOCUMENTS": "Bewijsdocumenten",
+    "UPLOAD_DOCUMENTS": "Uw documenten uploaden",
+    "FILE_HINT": "PDF, JPG of PNG · Maximaal 5 MB per bestand",
+    "CANCEL": "Annuleren",
+    "SUBMIT": "Kandidatuur indienen",
+    "SUBMITTING": "Bezig met verzenden...",
+    "ERRORS": {
+      "PHONE": "Voer een geldig telefoonnummer in.",
+      "STATUS": "Selecteer uw beroepssituatie.",
+      "INCOME": "Voer een geldig maandelijks inkomen in.",
+      "OCCUPANTS": "Geef minstens één bewoner op.",
+      "MESSAGE": "Uw bericht moet minstens 20 tekens bevatten."
+    },
+    "ERROR_MESSAGES": {
+      "DOCUMENT_REQUIRED": "Voeg minstens één bewijsdocument toe.",
+      "INVALID_FILE": "Toegestane formaten: PDF, JPG en PNG. Maximaal 5 MB per bestand.",
+      "SUBMISSION_FAILED": "Uw kandidatuur kon niet worden verzonden. Probeer het opnieuw."
+    },
+    "SUCCESS": "Uw kandidatuur werd succesvol verzonden!",
+    "DOCUMENTS": {
+      "TITLE": "Ondersteunende documenten",
+      "SUBTITLE": "Voeg de nodige documenten toe om uw kandidatuur te kunnen beoordelen.",
+      "REQUIRED_TITLE": "Verplichte documenten",
+      "REQUIRED_DESCRIPTION": "Gelieve de volgende documenten te bezorgen om uw dossier te vervolledigen:",
+      "PAYSLIPS": "De 3 meest recente loonfiches.",
+      "ID_CARDS": "Een kopie van de voor- en achterkant van de identiteitskaarten van elke meerderjarige bewoner.",
+      "UPLOAD_TITLE": "Plaats uw documenten hier",
+      "UPLOAD_DESCRIPTION": "of selecteer bestanden vanaf uw apparaat.",
+      "BROWSE": "Bestanden selecteren",
+      "FORMATS": "Toegestane formaten: PDF, JPG, PNG (maximaal 5 MB per bestand)",
+      "SELECTED_FILES": "Geselecteerde bestanden",
+      "REMOVE": "Bestand verwijderen",
+      "REQUIRED_ERROR": "Gelieve minstens één ondersteunend document toe te voegen."
+    }
   }
 }
