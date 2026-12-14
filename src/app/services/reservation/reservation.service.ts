@@ -3,7 +3,7 @@ import { environment } from '../../../environments/environment';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { ReservationVisite } from '../../models/reservation-visite.model';
-import { ReservationVisiteResponse } from '../../models/visit-response.model';
+import { VisitResponse } from '../../models/visit-response.model';
 
 @Injectable({
   providedIn: 'root'
@@ -18,7 +18,7 @@ export class ReservationService {
   creerReservation(
     reservation: ReservationVisite,
     documents: File[] = []
-  ): Observable<ReservationVisiteResponse> {
+  ): Observable<ReservationVisite> {
 
     const formData = new FormData();
 
@@ -36,13 +36,17 @@ export class ReservationService {
       formData.append('documents', document);
     });
 
-    return this.http.post<ReservationVisiteResponse>(
+    return this.http.post<ReservationVisite>(
       `${this.apiUrl}/creer`,
       formData
     );
   }
-  getMesVisites(): Observable<ReservationVisite[]> {
-    return this.http.get<ReservationVisite[]>(
+
+  /**
+   * Get authenticated user's visits
+   */
+  getMesVisites(): Observable<VisitResponse[]> {
+    return this.http.get<VisitResponse[]>(
       `${this.apiUrl}/mes-visites`
     );
   }

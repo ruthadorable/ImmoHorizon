@@ -1,7 +1,9 @@
-
 <div class="auth-dialog">
 
-  <button class="close-btn" mat-dialog-close aria-label="Close">
+  <button
+    class="close-btn"
+    mat-dialog-close
+    [attr.aria-label]="'AUTH_DIALOG.CLOSE' | translate">
     <mat-icon>close</mat-icon>
   </button>
 
@@ -9,15 +11,14 @@
     <mat-icon>lock</mat-icon>
   </div>
 
-  <h2>Sign in to continue</h2>
+  <h2>{{ 'AUTH_DIALOG.TITLE' | translate }}</h2>
 
   <p>
-    To request a property viewing, you need to be
-    signed in to your ImmoHorizon account.
+    {{ 'AUTH_DIALOG.DESCRIPTION' | translate }}
   </p>
 
   <p class="subtitle">
-    Don't have an account yet? Create one for free ! 
+    {{ 'AUTH_DIALOG.NO_ACCOUNT' | translate }}
   </p>
 
   <div class="actions">
@@ -25,14 +26,13 @@
       mat-flat-button
       class="login-btn"
       (click)="goToLogin()">
-      Sign In
+      {{ 'AUTH_DIALOG.SIGN_IN' | translate }}
     </button>
-
   </div>
 
   <div class="footer">
     <mat-icon>verified_user</mat-icon>
-    Your information is safe with us.
+    {{ 'AUTH_DIALOG.SECURITY_MESSAGE' | translate }}
   </div>
 
 </div>

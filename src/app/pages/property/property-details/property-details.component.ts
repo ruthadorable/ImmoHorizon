@@ -189,9 +189,12 @@ export class PropertyDetailsComponent {
     if (role !== 'CLIENT') {
 
       this.dialog.open(AccessDeniedDialogComponent, {
-        width: '400px'
+        width: '450px',
+        maxWidth: '95vw',
+        autoFocus: false,
+        disableClose: false,
+        panelClass: 'custom-dialog-container'
       });
-
       return;
     }
 

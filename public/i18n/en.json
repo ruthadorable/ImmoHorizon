@@ -79,6 +79,10 @@
         "Messages": "My Messages",
         "Candidatures": "My Applications"
     },
+        "CARD":{
+        "NEW":"New",
+        "VOIR":"View details"
+    },
     "SERVICES":{
         "Title": "Our Services",
         "BUY":"Buy",
@@ -456,5 +460,95 @@
   "Submit": "Send My Request",
   "Both": "Both",
   "PrivacyDescription": "I agree that my data may be used to process my quote request."
-}
+},
+"PROFILE": {
+    "SEARCH_PLACEHOLDER": "Search for a property, city, or keyword...",
+    "NOTIFICATIONS": "Notifications",
+    "CHANGE_PHOTO": "Change profile photo",
+    "MEMBER_SINCE": "Member since",
+    "EDIT_PROFILE": "Edit profile",
+    "SECTIONS": "Profile sections",
+
+    "TABS": {
+      "SAVED": "Saved Properties",
+      "VISITS": "My Visits",
+      "CANDIDACIES": "My Candidacies",
+      "MESSAGES": "Messages"
+    },
+
+    "ACTIONS": {
+      "VIEW_ALL": "View all",
+      "TRY_AGAIN": "Try again"
+    },
+
+    "SAVED": {
+      "TITLE": "Saved Properties",
+      "SUBTITLE": "Properties you have saved for later",
+      "COUNT": "properties",
+      "REMOVE": "Remove from favorites",
+      "EMPTY": "No saved properties yet.",
+      "EMPTY_TITLE": "No saved properties found",
+      "EMPTY_DESCRIPTION": "Save a property or try a different search."
+    },
+
+    "VISITS": {
+      "TITLE": "My Visits",
+      "SUBTITLE": "Your upcoming and past property visits",
+      "COUNT": "visits",
+      "LOADING": "Loading your visits...",
+      "ERROR_TITLE": "Unable to load your visits",
+      "EMPTY": "No visits yet.",
+      "EMPTY_TITLE": "No visits found",
+      "EMPTY_DESCRIPTION": "You haven't booked any property visits yet.",
+      "PROPERTY_UNAVAILABLE": "Property details unavailable"
+    },
+
+    "CANDIDACIES": {
+      "TITLE": "My Candidacies",
+      "SUBTITLE": "Applications you have submitted",
+      "COUNT": "applications",
+      "EMPTY": "No applications yet.",
+      "EMPTY_TITLE": "No applications found",
+      "EMPTY_DESCRIPTION": "You haven't submitted any applications yet."
+    },
+
+    "MESSAGES": {
+      "TITLE": "Messages",
+      "SUBTITLE": "Your conversations with agents and the ImmoHorizon team",
+      "SHORT_SUBTITLE": "Your conversations",
+      "COUNT": "conversations",
+      "EMPTY": "No messages yet.",
+      "EMPTY_TITLE": "No conversations",
+      "EMPTY_DESCRIPTION": "You don't have any conversations yet."
+    },
+
+    "STATUS": {
+      "CONFIRMEE": "Confirmed",
+      "EN_ATTENTE": "Pending",
+      "REFUSEE": "Rejected",
+      "ACCEPTEE": "Accepted",
+      "PENDING": "Pending",
+      "CONFIRMED": "Confirmed",
+      "REJECTED": "Rejected",
+      "ACCEPTED": "Accepted"
+    }
+  },
+  "AUTH_DIALOG": {
+    "CLOSE": "Close",
+    "TITLE": "Sign in to continue",
+    "DESCRIPTION": "To request a property viewing, you need to be signed in to your ImmoHorizon account.",
+    "NO_ACCOUNT": "Don't have an account yet? Create one for free!",
+    "SIGN_IN": "Sign In",
+    "SECURITY_MESSAGE": "Your information is safe with us."
+  },
+  
+  "ACCESS_DENIED": {
+    "CLOSE": "Close",
+    "TITLE": "Access denied",
+    "DESCRIPTION": "You do not have the necessary permissions to access this page or perform this action.",
+    "INFO": "If you believe this is a mistake, please contact our team.",
+    "UNDERSTOOD": "Understood",
+    "SECURITY_MESSAGE": "Your account security is our priority."
+  }
+
 }

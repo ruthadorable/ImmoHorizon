@@ -75,6 +75,11 @@
         "Messages": "Berichten",
         "Candidatures": "Mijn sollicitaties"
     },
+    "CARD":{
+        "NEW":"Nieuw",
+        "VOIR":"Bekijk details"
+    },
+
  "SERVICES":{
         "Title": "Onze Diensten",
         "BUY":"Kopen",
@@ -443,5 +448,93 @@
   "Submit": "Mijn aanvraag versturen",
   "Both": "Beide",
   "PrivacyDescription": "Ik ga ermee akkoord dat mijn gegevens worden gebruikt om mijn offerteaanvraag te verwerken."
-}
+},
+  "PROFILE": {
+    "SEARCH_PLACEHOLDER": "Zoek een woning, stad of trefwoord...",
+    "NOTIFICATIONS": "Meldingen",
+    "CHANGE_PHOTO": "Profielfoto wijzigen",
+    "MEMBER_SINCE": "Lid sinds",
+    "EDIT_PROFILE": "Mijn profiel bewerken",
+    "SECTIONS": "Profielonderdelen",
+
+    "TABS": {
+      "SAVED": "Favoriete woningen",
+      "VISITS": "Mijn bezoeken",
+      "CANDIDACIES": "Mijn kandidaturen",
+      "MESSAGES": "Berichten"
+    },
+
+    "ACTIONS": {
+      "VIEW_ALL": "Alles bekijken",
+      "TRY_AGAIN": "Opnieuw proberen"
+    },
+
+    "SAVED": {
+      "TITLE": "Favoriete woningen",
+      "SUBTITLE": "Woningen die u hebt bewaard voor later",
+      "COUNT": "woningen",
+      "REMOVE": "Uit favorieten verwijderen",
+      "EMPTY": "Momenteel geen favoriete woningen.",
+      "EMPTY_TITLE": "Geen favoriete woningen gevonden",
+      "EMPTY_DESCRIPTION": "Voeg een woning toe aan uw favorieten of probeer een andere zoekopdracht."
+    },
+
+    "VISITS": {
+      "TITLE": "Mijn bezoeken",
+      "SUBTITLE": "Uw toekomstige en afgelopen bezoeken",
+      "COUNT": "bezoeken",
+      "LOADING": "Uw bezoeken worden geladen...",
+      "ERROR_TITLE": "Uw bezoeken konden niet worden geladen",
+      "EMPTY": "Momenteel geen bezoeken.",
+      "EMPTY_TITLE": "Geen bezoeken gevonden",
+      "EMPTY_DESCRIPTION": "U hebt nog geen bezoek aan een woning geboekt.",
+      "PROPERTY_UNAVAILABLE": "Woninginformatie niet beschikbaar"
+    },
+
+    "CANDIDACIES": {
+      "TITLE": "Mijn kandidaturen",
+      "SUBTITLE": "De kandidaturen die u hebt ingediend",
+      "COUNT": "kandidaturen",
+      "EMPTY": "Momenteel geen kandidaturen.",
+      "EMPTY_TITLE": "Geen kandidaturen gevonden",
+      "EMPTY_DESCRIPTION": "U hebt nog geen kandidatuur ingediend."
+    },
+
+    "MESSAGES": {
+      "TITLE": "Berichten",
+      "SUBTITLE": "Uw gesprekken met makelaars en het ImmoHorizon-team",
+      "SHORT_SUBTITLE": "Uw gesprekken",
+      "COUNT": "gesprekken",
+      "EMPTY": "Momenteel geen berichten.",
+      "EMPTY_TITLE": "Geen gesprekken",
+      "EMPTY_DESCRIPTION": "U hebt nog geen gesprekken."
+    },
+
+    "STATUS": {
+      "CONFIRMEE": "Bevestigd",
+      "EN_ATTENTE": "In afwachting",
+      "REFUSEE": "Geweigerd",
+      "ACCEPTEE": "Goedgekeurd",
+      "PENDING": "In afwachting",
+      "CONFIRMED": "Bevestigd",
+      "REJECTED": "Geweigerd",
+      "ACCEPTED": "Goedgekeurd"
+    }
+  },
+  "AUTH_DIALOG": {
+    "CLOSE": "Sluiten",
+    "TITLE": "Log in om verder te gaan",
+    "DESCRIPTION": "Om een bezichtiging van een woning aan te vragen, moet u ingelogd zijn op uw ImmoHorizon-account.",
+    "NO_ACCOUNT": "Heeft u nog geen account? Maak er gratis een aan!",
+    "SIGN_IN": "Inloggen",
+    "SECURITY_MESSAGE": "Uw gegevens zijn bij ons veilig."
+  },
+    "ACCESS_DENIED": {
+    "CLOSE": "Sluiten",
+    "TITLE": "Toegang geweigerd",
+    "DESCRIPTION": "U beschikt niet over de nodige machtigingen om deze pagina te openen of deze actie uit te voeren.",
+    "INFO": "Denkt u dat dit een vergissing is? Neem dan contact op met ons team.",
+    "UNDERSTOOD": "Begrepen",
+    "SECURITY_MESSAGE": "De veiligheid van uw account is onze prioriteit."
+  }
 }

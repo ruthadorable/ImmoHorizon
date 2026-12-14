@@ -76,6 +76,11 @@
         "Messages": "Messagerie",
         "Candidatures": "Mes candidatures"
     },
+        "CARD":{
+        "NEW":"Nouveau",
+        "VOIR":"Voir détails"
+    },
+
     "LOGIN":{
         "PASSWORD":"Mot de passe",
         "PASENCOREINSCRIT": "Pas encore inscrit?",
@@ -457,5 +462,94 @@
         "Both":"les deux",
         "PrivacyDescription": "J'accepte que mes données soient utilisées afin de traiter ma demande de devis."
 
-    }
+    },
+        
+    "PROFILE": {
+        "SEARCH_PLACEHOLDER": "Rechercher un bien, une ville ou un mot-clé...",
+        "NOTIFICATIONS": "Notifications",
+        "CHANGE_PHOTO": "Modifier la photo de profil",
+        "MEMBER_SINCE": "Membre depuis",
+        "EDIT_PROFILE": "Modifier mon profil",
+        "SECTIONS": "Sections du profil",
+
+        "TABS": {
+        "SAVED": "Biens favoris",
+        "VISITS": "Mes visites",
+        "CANDIDACIES": "Mes candidatures",
+        "MESSAGES": "Messages"
+        },
+
+        "ACTIONS": {
+        "VIEW_ALL": "Voir tout",
+        "TRY_AGAIN": "Réessayer"
+        },
+
+        "SAVED": {
+        "TITLE": "Biens favoris",
+        "SUBTITLE": "Les biens que vous avez enregistrés pour plus tard",
+        "COUNT": "biens",
+        "REMOVE": "Retirer des favoris",
+        "EMPTY": "Aucun bien favori pour le moment.",
+        "EMPTY_TITLE": "Aucun bien favori trouvé",
+        "EMPTY_DESCRIPTION": "Ajoutez un bien à vos favoris ou essayez une autre recherche."
+        },
+
+        "VISITS": {
+        "TITLE": "Mes visites",
+        "SUBTITLE": "Vos visites à venir et passées",
+        "COUNT": "visites",
+        "LOADING": "Chargement de vos visites...",
+        "ERROR_TITLE": "Impossible de charger vos visites",
+        "EMPTY": "Aucune visite pour le moment.",
+        "EMPTY_TITLE": "Aucune visite trouvée",
+        "EMPTY_DESCRIPTION": "Vous n'avez pas encore réservé de visite immobilière.",
+        "PROPERTY_UNAVAILABLE": "Informations du bien indisponibles"
+        },
+
+        "CANDIDACIES": {
+        "TITLE": "Mes candidatures",
+        "SUBTITLE": "Les candidatures que vous avez soumises",
+        "COUNT": "candidatures",
+        "EMPTY": "Aucune candidature pour le moment.",
+        "EMPTY_TITLE": "Aucune candidature trouvée",
+        "EMPTY_DESCRIPTION": "Vous n'avez pas encore soumis de candidature."
+        },
+
+        "MESSAGES": {
+        "TITLE": "Messages",
+        "SUBTITLE": "Vos conversations avec les agents et l'équipe ImmoHorizon",
+        "SHORT_SUBTITLE": "Vos conversations",
+        "COUNT": "conversations",
+        "EMPTY": "Aucun message pour le moment.",
+        "EMPTY_TITLE": "Aucune conversation",
+        "EMPTY_DESCRIPTION": "Vous n'avez pas encore de conversation."
+        },
+
+        "STATUS": {
+        "CONFIRMEE": "Confirmée",
+        "EN_ATTENTE": "En attente",
+        "REFUSEE": "Refusée",
+        "ACCEPTEE": "Acceptée",
+        "PENDING": "En attente",
+        "CONFIRMED": "Confirmée",
+        "REJECTED": "Refusée",
+        "ACCEPTED": "Acceptée"
+        }
+    },
+     "AUTH_DIALOG": {
+    "CLOSE": "Fermer",
+    "TITLE": "Connectez-vous pour continuer",
+    "DESCRIPTION": "Pour demander une visite immobilière, vous devez être connecté à votre compte ImmoHorizon.",
+    "NO_ACCOUNT": "Vous n'avez pas encore de compte ? Créez-en un gratuitement !",
+    "SIGN_IN": "Se connecter",
+    "SECURITY_MESSAGE": "Vos informations sont en sécurité avec nous."
+  },
+  "ACCESS_DENIED": {
+    "CLOSE": "Fermer",
+    "TITLE": "Accès refusé",
+    "DESCRIPTION": "Vous ne disposez pas des autorisations nécessaires pour accéder à cette page ou effectuer cette action.",
+    "INFO": "Si vous pensez qu'il s'agit d'une erreur, veuillez contacter notre équipe.",
+    "UNDERSTOOD": "J'ai compris",
+    "SECURITY_MESSAGE": "La sécurité de votre compte est notre priorité."
+  }
 }

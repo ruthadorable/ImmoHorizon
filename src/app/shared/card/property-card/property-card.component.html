@@ -17,7 +17,7 @@
     <!-- New Badge -->
     @if (isRecent()) {
       <div class="new-badge">
-        ✨ NIEUW
+        {{ 'CARD.NEW' | translate }}
       </div>
     }
 
@@ -111,7 +111,7 @@
         class="property-details-button"
         (click)="navigateToProperty(property.idBien!)"
       >
-        Voir détails
+        {{ 'CARD.VOIR' | translate }}
         <mat-icon>arrow_forward</mat-icon>
       </button>
     </div>

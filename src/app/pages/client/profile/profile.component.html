@@ -1,57 +1,7 @@
 <div class="profile-app min-h-screen bg-white text-slate-800">
 
-        <!-- Sidebar
-  <aside class="sidebar">
-    <a class="brand" routerLink="/">
-      <mat-icon class="brand-icon">home</mat-icon>
-      <span>Immo<span class="brand-yellow">Horizon</span></span>
-    </a>
-
-    <nav class="side-nav">
-      <a class="nav-link" routerLink="/dashboard">
-        <mat-icon>space_dashboard</mat-icon>
-        <span>Dashboard</span>
-      </a>
-
-      <a class="nav-link" routerLink="/properties">
-        <mat-icon>home</mat-icon>
-        <span>Properties</span>
-      </a>
-
-      <button class="nav-link" (click)="selectTab('saved')"
-              [class.active]="activeTab === 'saved'">
-        <mat-icon>favorite_border</mat-icon>
-        <span>Saved Properties</span>
-      </button>
-
-      <button class="nav-link" (click)="selectTab('visits')"
-              [class.active]="activeTab === 'visits'">
-        <mat-icon>event_note</mat-icon>
-        <span>Visits</span>
-      </button>
-
-      <button class="nav-link" (click)="selectTab('candidacies')"
-              [class.active]="activeTab === 'candidacies'">
-        <mat-icon>description</mat-icon>
-        <span>Candidacies</span>
-      </button>
-
-      <button class="nav-link" (click)="selectTab('messages')"
-              [class.active]="activeTab === 'messages'">
-        <mat-icon>chat_bubble_outline</mat-icon>
-        <span>Messages</span>
-      </button>
-
-      <button class="nav-link" [class.active]="true">
-        <mat-icon>person_outline</mat-icon>
-        <span>My Profile</span>
-      </button>
-    </nav>
-  </aside> -->
-  
   <!-- Main content -->
   <main class="main-area">
-
 
     <!-- Topbar -->
     <header class="topbar">
@@ -59,14 +9,16 @@
         <mat-icon>search</mat-icon>
         <input
           type="search"
-          placeholder="Search for a property, city, or keyword..."
+          [placeholder]="'PROFILE.SEARCH_PLACEHOLDER' | translate"
           [(ngModel)]="searchText"
         />
       </div>
 
       <div class="topbar-right">
-        <button class="notification-button" aria-label="Notifications"
-                (click)="openItem('notifications')">
+        <button
+          class="notification-button"
+          [attr.aria-label]="'PROFILE.NOTIFICATIONS' | translate"
+          (click)="openItem('notifications')">
           <mat-icon>notifications_none</mat-icon>
           <span class="notification-count">{{ notificationCount }}</span>
         </button>
@@ -80,20 +32,25 @@
     </header>
 
     <div class="page-content">
+
       <!-- Profile banner -->
       <section class="profile-banner">
         <div class="banner-photo"></div>
+
         <div class="banner-content">
           <div class="avatar-wrapper">
             <img class="profile-avatar" [src]="user?.avatar" [alt]="user?.nom" />
-            <button class="camera-button" aria-label="Change profile photo"
-                    (click)="editProfile()">
+
+            <button
+              class="camera-button"
+              [attr.aria-label]="'PROFILE.CHANGE_PHOTO' | translate"
+              (click)="editProfile()">
               <mat-icon>photo_camera</mat-icon>
             </button>
           </div>
 
           <div class="profile-info">
-            <h1> {{ user?.prenom }} {{ user?.nom }}</h1>
+            <h1>{{ user?.prenom }} {{ user?.nom }}</h1>
 
             <p class="email-line">
               <mat-icon>person_outline</mat-icon>
@@ -101,64 +58,90 @@
             </p>
 
             <div class="profile-meta">
-              <span><mat-icon>person_outline</mat-icon>{{ user?.role }}</span>
-              <span><mat-icon>place</mat-icon>{{ user?.location }}</span>
-              <span><mat-icon>calendar_today</mat-icon>Member since {{ user?.memberSince }}</span>
-            </div>
+              <span>
+                <mat-icon>person_outline</mat-icon>
+                {{ user?.role }}
+              </span>
 
-            <!-- <p class="profile-description">{{ user?.description }}</p> -->
+              <span>
+                <mat-icon>place</mat-icon>
+                {{ user?.location }}
+              </span>
+
+              <span>
+                <mat-icon>calendar_today</mat-icon>
+                {{ 'PROFILE.MEMBER_SINCE' | translate }}
+                {{ user?.memberSince }}
+              </span>
+            </div>
           </div>
 
           <button class="edit-profile-button" (click)="editProfile()">
             <mat-icon>edit</mat-icon>
-            Edit Profile
+            {{ 'PROFILE.EDIT_PROFILE' | translate }}
           </button>
         </div>
       </section>
 
       <!-- Tabs -->
-      <nav class="profile-tabs" aria-label="Profile sections">
-        <button class="profile-tab" [class.selected]="activeTab === 'saved'"
-                (click)="selectTab('saved')">
+      <nav class="profile-tabs" [attr.aria-label]="'PROFILE.SECTIONS' | translate">
+
+        <button
+          class="profile-tab"
+          [class.selected]="activeTab === 'saved'"
+          (click)="selectTab('saved')">
           <mat-icon>favorite_border</mat-icon>
-          <span>Saved Properties</span>
+          <span>{{ 'PROFILE.TABS.SAVED' | translate }}</span>
         </button>
 
-        <button class="profile-tab" [class.selected]="activeTab === 'visits'"
-                (click)="selectTab('visits')">
+        <button
+          class="profile-tab"
+          [class.selected]="activeTab === 'visits'"
+          (click)="selectTab('visits')">
           <mat-icon>calendar_month</mat-icon>
-          <span>My Visits</span>
+          <span>{{ 'PROFILE.TABS.VISITS' | translate }}</span>
         </button>
 
-        <button class="profile-tab" [class.selected]="activeTab === 'candidacies'"
-                (click)="selectTab('candidacies')">
+        <button
+          class="profile-tab"
+          [class.selected]="activeTab === 'candidacies'"
+          (click)="selectTab('candidacies')">
           <mat-icon>description</mat-icon>
-          <span>My Candidacies</span>
+          <span>{{ 'PROFILE.TABS.CANDIDACIES' | translate }}</span>
         </button>
 
-        <button class="profile-tab" [class.selected]="activeTab === 'messages'"
-                (click)="selectTab('messages')">
+        <button
+          class="profile-tab"
+          [class.selected]="activeTab === 'messages'"
+          (click)="selectTab('messages')">
           <mat-icon>chat_bubble_outline</mat-icon>
-          <span>Messages</span>
+          <span>{{ 'PROFILE.TABS.MESSAGES' | translate }}</span>
         </button>
+
       </nav>
 
       <!-- Saved properties -->
       @if (activeTab === 'saved') {
         <section class="content-panel saved-panel">
+
           <div class="section-heading">
             <div class="heading-copy">
               <mat-icon>favorite_border</mat-icon>
               <div>
-                <h2>Saved Properties</h2>
-                <p>Properties you have saved for later</p>
+                <h2>{{ 'PROFILE.SAVED.TITLE' | translate }}</h2>
+                <p>{{ 'PROFILE.SAVED.SUBTITLE' | translate }}</p>
               </div>
             </div>
-            <span class="count-pill">{{ filteredProperties.length }} properties</span>
+
+            <span class="count-pill">
+              {{ filteredProperties.length }}
+              {{ 'PROFILE.SAVED.COUNT' | translate }}
+            </span>
           </div>
 
           @if (filteredProperties.length > 0) {
             <div class="property-grid">
+
               @for (bien of savedProperties; track bien.idBien) {
                 <div class="bg-white rounded-lg shadow p-4">
 
@@ -180,238 +163,395 @@
 
                   <button
                     type="button"
-                    (click)="removeFavorite(bien)"
-                  >
-                    Remove from favorites
+                    (click)="removeFavorite(bien)">
+                    {{ 'PROFILE.SAVED.REMOVE' | translate }}
                   </button>
 
                 </div>
               }
+
             </div>
           } @else {
             <div class="empty-state">
               <mat-icon>favorite_border</mat-icon>
-              <h3>No saved properties found</h3>
-              <p>Save a property or try a different search.</p>
+              <h3>{{ 'PROFILE.SAVED.EMPTY_TITLE' | translate }}</h3>
+              <p>{{ 'PROFILE.SAVED.EMPTY_DESCRIPTION' | translate }}</p>
             </div>
           }
+
         </section>
       }
 
       <!-- Visits -->
       @if (activeTab === 'visits') {
         <section class="content-panel">
+
           <div class="section-heading">
             <div class="heading-copy">
               <mat-icon>calendar_month</mat-icon>
               <div>
-                <h2>My Visits</h2>
-                <p>Your upcoming and past property visits</p>
+                <h2>{{ 'PROFILE.VISITS.TITLE' | translate }}</h2>
+                <p>{{ 'PROFILE.VISITS.SUBTITLE' | translate }}</p>
               </div>
             </div>
-            <span class="count-pill">{{ visits.length }} visits</span>
+
+            <span class="count-pill">
+              {{ visits.length }}
+              {{ 'PROFILE.VISITS.COUNT' | translate }}
+            </span>
           </div>
 
-          <div class="activity-list">
-            @for (visit of visits; track visit.id) {
-              <button class="activity-row" (click)="openItem('visit', visit.id)">
-                <img
-                  [src]="getBienImage(visit.bienId)"
-                  [alt]="getBienAdress(visit.bienId)"
-                />
-
-                <span class="mini-copy">
-                  <strong>{{ getBienAdress(visit.bienId) }}</strong>
-                  <small>{{ visit.dateCreation }}</small>
-                </span>
-                <span class="status-pill"
-                      [class.status-green]="visit.statut === 'Confirmed'"
-                      [class.status-orange]="visit.statut === 'Pending'">
-                  {{ visit.statut }}
-                </span>
-                <mat-icon class="row-chevron">chevron_right</mat-icon>
+          @if (loadingVisits) {
+            <div class="empty-state">
+              <p>{{ 'PROFILE.VISITS.LOADING' | translate }}</p>
+            </div>
+          }
+          @else if (visitsError) {
+            <div class="empty-state">
+              <mat-icon>error_outline</mat-icon>
+              <h3>{{ 'PROFILE.VISITS.ERROR_TITLE' | translate }}</h3>
+              <button (click)="loadMesVisites()">
+                {{ 'PROFILE.ACTIONS.TRY_AGAIN' | translate }}
               </button>
-            }
-          </div>
+            </div>
+          }
+          @else if (visits.length === 0) {
+            <div class="empty-state">
+              <mat-icon>event_busy</mat-icon>
+              <h3>{{ 'PROFILE.VISITS.EMPTY_TITLE' | translate }}</h3>
+              <p>{{ 'PROFILE.VISITS.EMPTY_DESCRIPTION' | translate }}</p>
+            </div>
+          }
+          @else {
+            <div class="activity-list">
+
+              @for (visit of visits; track visit.id) {
+                <button
+                  class="activity-row"
+                  (click)="openItem('visit', visit.id)">
+
+                  <img
+                    [src]="getBienImage(visit.bienId) || 'assets/images/property-placeholder.jpg'"
+                    [alt]="getBienAdress(visit.bienId) || ('PROFILE.VISITS.PROPERTY_UNAVAILABLE' | translate)"
+                  />
+
+                  <span class="mini-copy">
+                    <strong>
+                      {{ getBienAdress(visit.bienId) || ('PROFILE.VISITS.PROPERTY_UNAVAILABLE' | translate) }}
+                    </strong>
+
+                    <small>
+                      {{ visit.dateVisite | date:'dd/MM/yyyy' }}
+                      · {{ visit.heureVisite }}
+                    </small>
+                  </span>
+
+                  <span class="status-pill">
+                    {{
+                      visit.statut
+                        ? ('PROFILE.STATUS.' + visit.statut | translate)
+                        : ('PROFILE.STATUS.PENDING' | translate)
+                    }}
+                  </span>
+
+                  <mat-icon class="row-chevron">
+                    chevron_right
+                  </mat-icon>
+
+                </button>
+              }
+
+            </div>
+          }
+
         </section>
       }
 
       <!-- Candidacies -->
       @if (activeTab === 'candidacies') {
         <section class="content-panel">
+
           <div class="section-heading">
             <div class="heading-copy">
               <mat-icon>description</mat-icon>
               <div>
-                <h2>My Candidacies</h2>
-                <p>Applications you have submitted</p>
+                <h2>{{ 'PROFILE.CANDIDACIES.TITLE' | translate }}</h2>
+                <p>{{ 'PROFILE.CANDIDACIES.SUBTITLE' | translate }}</p>
               </div>
             </div>
-            <span class="count-pill">{{ candidacies.length }} applications</span>
+
+            <span class="count-pill">
+              {{ candidacies.length }}
+              {{ 'PROFILE.CANDIDACIES.COUNT' | translate }}
+            </span>
           </div>
 
-          <div class="activity-list">
-            @for (application of candidacies; track application.id) {
-              <button class="activity-row"
-                      (click)="openItem('candidacy', application.id)">
-                <img [src]="application.bien?.images?.[0] " [alt]="application.bien?.title" />
-                <div class="activity-copy">
-                  <h3>{{ application.bien?.title }}</h3>
-                  <p>{{ application.bien?.rue }} {{ application.bien?.numero }} ,{{ application.bien?.code_postal }} {{ application.bien?.commune }}</p>
-                  <span class="activity-address">{{ application.createdAt }}</span>
-                </div>
-                <span class="status-pill"
-                      [class.status-blue]="application.statut === 'EN_ATTENTE'"
-                      [class.status-green]="application.statut === 'ACCEPTEE'"
-                      [class.status-red]="application.statut === 'REFUSEE'">
-                  {{ application.statut }}
-                </span>
-                <mat-icon class="row-chevron">chevron_right</mat-icon>
-              </button>
-            }
-          </div>
+          @if (candidacies.length === 0) {
+            <div class="empty-state">
+              <mat-icon>description</mat-icon>
+              <h3>{{ 'PROFILE.CANDIDACIES.EMPTY_TITLE' | translate }}</h3>
+              <p>{{ 'PROFILE.CANDIDACIES.EMPTY_DESCRIPTION' | translate }}</p>
+            </div>
+          }
+          @else {
+            <div class="activity-list">
+
+              @for (application of candidacies; track application.id) {
+                <button
+                  class="activity-row"
+                  (click)="openItem('candidacy', application.id)">
+
+                  <img
+                    [src]="application.bien?.images?.[0]"
+                    [alt]="application.bien?.title"
+                  />
+
+                  <div class="activity-copy">
+                    <h3>{{ application.bien?.title }}</h3>
+
+                    <p>
+                      {{ application.bien?.rue }}
+                      {{ application.bien?.numero }},
+                      {{ application.bien?.code_postal }}
+                      {{ application.bien?.commune }}
+                    </p>
+
+                    <span class="activity-address">
+                      {{ application.createdAt | date:'dd/MM/yyyy' }}
+                    </span>
+                  </div>
+
+                  <span
+                    class="status-pill"
+                    [class.status-blue]="application.statut === 'EN_ATTENTE'"
+                    [class.status-green]="application.statut === 'ACCEPTEE'"
+                    [class.status-red]="application.statut === 'REFUSEE'">
+
+                    {{ 'PROFILE.STATUS.' + application.statut | translate }}
+
+                  </span>
+
+                  <mat-icon class="row-chevron">chevron_right</mat-icon>
+
+                </button>
+              }
+
+            </div>
+          }
+
         </section>
       }
 
       <!-- Messages -->
       @if (activeTab === 'messages') {
         <section class="content-panel">
+
           <div class="section-heading">
             <div class="heading-copy">
               <mat-icon>chat_bubble_outline</mat-icon>
               <div>
-                <h2>Messages</h2>
-                <p>Your conversations with agents and the ImmoHorizon team</p>
+                <h2>{{ 'PROFILE.MESSAGES.TITLE' | translate }}</h2>
+                <p>{{ 'PROFILE.MESSAGES.SUBTITLE' | translate }}</p>
               </div>
             </div>
+
             <span class="count-pill">
-              {{ messages.length }} conversations
+              {{ messages.length }}
+              {{ 'PROFILE.MESSAGES.COUNT' | translate }}
             </span>
           </div>
 
-          <div class="message-list">
-            @for (message of messages; track message.id) {
-              <button class="message-row" (click)="openItem('message', message.id)">
-                @if (message.avatar) {
-                  <img class="message-avatar" [src]="message.avatar" [alt]="message.name" />
-                } @else {
-                  <span class="admin-avatar">A</span>
-                }
+          @if (messages.length === 0) {
+            <div class="empty-state">
+              <mat-icon>chat_bubble_outline</mat-icon>
+              <h3>{{ 'PROFILE.MESSAGES.EMPTY_TITLE' | translate }}</h3>
+              <p>{{ 'PROFILE.MESSAGES.EMPTY_DESCRIPTION' | translate }}</p>
+            </div>
+          }
+          @else {
+            <div class="message-list">
 
-                <span class="message-copy">
-                  <span class="message-name">{{ message.name }}</span>
-                  <span class="message-preview">{{ message.preview }}</span>
-                </span>
+              @for (message of messages; track message.id) {
+                <button
+                  class="message-row"
+                  (click)="openItem('message', message.id)">
 
-                <span class="message-meta">
-                  <span>{{ message.time }}</span>
-                  @if (message.unread > 0) {
-                    <span class="unread-badge">{{ message.unread }}</span>
+                  @if (message.avatar) {
+                    <img
+                      class="message-avatar"
+                      [src]="message.avatar"
+                      [alt]="message.name"
+                    />
+                  } @else {
+                    <span class="admin-avatar">A</span>
                   }
-                </span>
-              </button>
-            }
-          </div>
+
+                  <span class="message-copy">
+                    <span class="message-name">{{ message.name }}</span>
+                    <span class="message-preview">{{ message.preview }}</span>
+                  </span>
+
+                  <span class="message-meta">
+                    <span>{{ message.time }}</span>
+
+                    @if (message.unread > 0) {
+                      <span class="unread-badge">{{ message.unread }}</span>
+                    }
+                  </span>
+
+                </button>
+              }
+
+            </div>
+          }
+
         </section>
       }
 
-      <!-- Dashboard summary: visible on saved tab -->
+      <!-- Dashboard summary -->
       @if (activeTab === 'saved') {
         <div class="bottom-grid">
 
+          <!-- Visits summary -->
           <section class="content-panel mini-panel">
+
             <div class="mini-heading">
               <div class="heading-copy">
                 <mat-icon>calendar_month</mat-icon>
                 <div>
-                  <h2>My Visits</h2>
-                  <p>Upcoming and past visits</p>
+                  <h2>{{ 'PROFILE.VISITS.TITLE' | translate }}</h2>
+                  <p>{{ 'PROFILE.VISITS.SUBTITLE' | translate }}</p>
                 </div>
               </div>
-              <button class="view-all" (click)="selectTab('visits')">View all</button>
+
+              <button class="view-all" (click)="selectTab('visits')">
+                {{ 'PROFILE.ACTIONS.VIEW_ALL' | translate }}
+              </button>
             </div>
 
-            @for (visit of visits; track visit.id) {
-              <button class="mini-row" (click)="openItem('visit', visit.id)">
-                <img
-                  [src]="getBienImage(visit.bienId)"
-                  [alt]="getBienAdress(visit.bienId)"
-                />
-
-                <span class="mini-copy">
-                  <strong>{{ getBienAdress(visit.bienId) }}</strong>
-                  <small>{{ visit.dateCreation }}</small>
-                </span> 
-                <span class="status-pill mini-status"
-                      [class.status-green]="visit.statut === 'Confirmed'"
-                      [class.status-orange]="visit.statut === 'Pending'">
-                  {{ visit.statut }}
-                </span>
-              </button>
+            @if (visits.length === 0) {
+              <p class="empty-state">
+                {{ 'PROFILE.VISITS.EMPTY' | translate }}
+              </p>
             }
+            @else {
+              @for (visit of visits.slice(0, 3); track visit.id) {
+                <button
+                  class="mini-row"
+                  (click)="openItem('visit', visit.id)">
+
+                  <img
+                    [src]="getBienImage(visit.bienId) || 'assets/images/property-placeholder.jpg'"
+                    [alt]="getBienAdress(visit.bienId) || ('PROFILE.VISITS.PROPERTY_UNAVAILABLE' | translate)"
+                  />
+
+                  <span class="mini-copy">
+                    <strong>
+                      {{ getBienAdress(visit.bienId) || ('PROFILE.VISITS.PROPERTY_UNAVAILABLE' | translate) }}
+                    </strong>
+
+                    <small>
+                      {{ visit.dateCreation | date:'dd/MM/yyyy' }}
+                    </small>
+                  </span>
+
+                  <span
+                    class="status-pill mini-status"
+                    [class.status-green]="visit.statut === 'CONFIRMEE'"
+                    [class.status-orange]="visit.statut === 'EN_ATTENTE'"
+                    [class.status-red]="visit.statut === 'REFUSEE'">
+
+                    {{
+                      visit.statut
+                        ? ('PROFILE.STATUS.' + visit.statut | translate)
+                        : ('PROFILE.STATUS.PENDING' | translate)
+                    }}
+
+                  </span>
+
+                </button>
+              }
+            }
+
           </section>
 
+          <!-- Candidacies summary -->
           <section class="content-panel mini-panel">
+
             <div class="mini-heading">
               <div class="heading-copy">
                 <mat-icon>description</mat-icon>
                 <div>
-                  <h2>My Candidacies</h2>
-                  <p>Applications you have submitted</p>
+                  <h2>{{ 'PROFILE.CANDIDACIES.TITLE' | translate }}</h2>
+                  <p>{{ 'PROFILE.CANDIDACIES.SUBTITLE' | translate }}</p>
                 </div>
               </div>
-              <button class="view-all" (click)="selectTab('candidacies')">View all</button>
+
+              <button class="view-all" (click)="selectTab('candidacies')">
+                {{ 'PROFILE.ACTIONS.VIEW_ALL' | translate }}
+              </button>
             </div>
 
-            @for (application of candidacies; track application.id) {
-              <button class="mini-row" (click)="openItem('candidacy', application.id)">
-                <img [src]="application.bien?.images?.[0]" [alt]="application.bien?.title" />
-                <span class="mini-copy">
-                  <strong>{{ application.bien?.title }}</strong>
-                  <small>{{ application.createdAt }}</small>
-                </span>
-                <span class="status-pill mini-status"
-                      [class.status-blue]="application.statut === 'EN_ATTENTE'"
-                      [class.status-green]="application.statut === 'ACCEPTEE'"
-                      [class.status-red]="application.statut === 'REFUSEE'">
-                  {{ application.statut }}
-                </span>
-              </button>
+            @if (candidacies.length === 0) {
+              <p class="empty-state">
+                {{ 'PROFILE.CANDIDACIES.EMPTY' | translate }}
+              </p>
             }
+            @else {
+              @for (application of candidacies.slice(0, 3); track application.id) {
+                <button
+                  class="mini-row"
+                  (click)="openItem('candidacy', application.id)">
+
+                  <img
+                    [src]="application.bien?.images?.[0]"
+                    [alt]="application.bien?.title"
+                  />
+
+                  <span class="mini-copy">
+                    <strong>{{ application.bien?.title }}</strong>
+                    <small>{{ application.createdAt | date:'dd/MM/yyyy' }}</small>
+                  </span>
+
+                  <span
+                    class="status-pill mini-status"
+                    [class.status-blue]="application.statut === 'EN_ATTENTE'"
+                    [class.status-green]="application.statut === 'ACCEPTEE'"
+                    [class.status-red]="application.statut === 'REFUSEE'">
+
+                    {{ 'PROFILE.STATUS.' + application.statut | translate }}
+
+                  </span>
+
+                </button>
+              }
+            }
+
           </section>
 
+          <!-- Messages summary -->
           <section class="content-panel mini-panel messages-panel">
+
             <div class="mini-heading">
               <div class="heading-copy">
                 <mat-icon>chat_bubble_outline</mat-icon>
                 <div>
-                  <h2>Messages</h2>
-                  <p>Your conversations</p>
+                  <h2>{{ 'PROFILE.MESSAGES.TITLE' | translate }}</h2>
+                  <p>{{ 'PROFILE.MESSAGES.SHORT_SUBTITLE' | translate }}</p>
                 </div>
               </div>
-              <button class="view-all" (click)="selectTab('messages')">View all</button>
+
+              <button class="view-all" (click)="selectTab('messages')">
+                {{ 'PROFILE.ACTIONS.VIEW_ALL' | translate }}
+              </button>
             </div>
 
-            @for (message of messages; track message.id) {
-              <!-- <button class="mini-message-row"
-                      (click)="openItem('message', message.id)">
-                @if (message.avatar) {
-                  <img [src]="message.avatar" [alt]="message.name" />
-                } @else {
-                  <span class="admin-avatar small-admin">A</span>
-                }
-                <span class="mini-message-copy">
-                  <strong>{{ message.name }}</strong>
-                  <small>{{ message.preview }}</small>
-                </span>
-                <span class="mini-message-meta">
-                  <!-- <small>{{ message.time }}</small>
-                  @if (message.unread > 0) {
-                    <span class="unread-badge">{{ message.unread }}</span>
-                  }
-                </span> -->
-              <!-- </button> --> 
+            @if (messages.length === 0) {
+              <p class="empty-state">
+                {{ 'PROFILE.MESSAGES.EMPTY' | translate }}
+              </p>
             }
+
           </section>
 
         </div>

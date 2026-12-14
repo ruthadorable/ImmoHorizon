@@ -6,13 +6,14 @@ import { Input } from '@angular/core';
 import { Bien } from '../../../models/bien.model';
 import { Router } from '@angular/router';
 import {CommonModule, CurrencyPipe}  from '@angular/common';
+import { TranslateModule } from '@ngx-translate/core';
 
 
 
 
 @Component({
   selector: 'app-property-card',
-  imports: [CommonModule,MatCardModule,MatButton, MatButtonModule,MatIcon],
+  imports: [CommonModule,MatCardModule,MatButton, MatButtonModule,MatIcon,TranslateModule],
   templateUrl: './property-card.component.html',
   styleUrl: './property-card.component.css'
 })

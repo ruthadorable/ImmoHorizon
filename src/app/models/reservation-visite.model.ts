@@ -1,31 +1,41 @@
+
+import { Bien } from './bien.model';
+
 export interface ReservationVisite {
+  idReservation?: number;
 
-  id?: number;
+  // Associated property
+  bien: Bien;
 
-  // Informations du bien
-  bienId: number;
+  candidatId?: number;
+  agentId?: number;
 
-  // Informations du demandeur
-  nom: string;
+  // Visit schedule
+  dateVisite: string;
+  heureDebut: string;
+  heureFin: string;
+
+  // Applicant information
   prenom: string;
+  nom: string;
   email: string;
   telephone: string;
 
-  // Informations de la visite
-  dateVisite: string;
-  heureVisite: string;
+  // Additional information
+  dateEntree?: string;
+  occupants?: number;
+  enfants?: number;
+  animaux?: string;
+  revenuSuffisant?: string;
+  garant?: string;
+  commentaires?: string;
 
-  // Informations complémentaires
-  nombreOccupants: number;
-  nombreEnfants:number;
-  animauxDomestiques: boolean;
-  message?: string;
-
-  // Statut de la réservation
+  // Reservation status
   statut?: string;
 
-  // Dates
-  dateCreation?: string;
+  // Timestamps
+  createdAt?: string;
+  updatedAt?: string;
 
-  documents?: File[]; // Ajout du champ pour les documents d'identité
+  documents?: any[];
 }

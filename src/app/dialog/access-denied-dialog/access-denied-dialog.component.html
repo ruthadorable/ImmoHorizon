@@ -1,1 +1,46 @@
-<p>access-denied-dialog works!</p>
+<div class="access-denied-dialog">
+
+  <!-- Close button -->
+  <button
+    class="close-btn"
+    mat-dialog-close
+    [attr.aria-label]="'ACCESS_DENIED.CLOSE' | translate">
+    <mat-icon>close</mat-icon>
+  </button>
+
+  <!-- Icon -->
+  <div class="icon-container">
+    <mat-icon>block</mat-icon>
+  </div>
+
+  <!-- Title -->
+  <h2>{{ 'ACCESS_DENIED.TITLE' | translate }}</h2>
+
+  <!-- Description -->
+  <p class="description">
+    {{ 'ACCESS_DENIED.DESCRIPTION' | translate }}
+  </p>
+
+  <!-- Additional information -->
+  <div class="info-message">
+    <mat-icon>info_outline</mat-icon>
+    <span>{{ 'ACCESS_DENIED.INFO' | translate }}</span>
+  </div>
+
+  <!-- Actions -->
+  <div class="actions">
+    <button
+      mat-flat-button
+      class="primary-btn"
+      mat-dialog-close>
+      {{ 'ACCESS_DENIED.UNDERSTOOD' | translate }}
+    </button>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <mat-icon>verified_user</mat-icon>
+    <span>{{ 'ACCESS_DENIED.SECURITY_MESSAGE' | translate }}</span>
+  </div>
+
+</div>

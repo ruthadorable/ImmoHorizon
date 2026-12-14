@@ -1,5 +1,28 @@
-export interface ReservationVisiteResponse {
-  idReservation: number;
-  statut: string;
-  message: string;
+export interface VisitResponse {
+  // Informations du bien
+  id: number;
+  bienId: number;
+
+  // Informations du demandeur
+  nom: string;
+  prenom: string;
+  email: string;
+  telephone: string;
+
+  // Informations de la visite
+  dateVisite: string;
+  heureVisite: string;
+
+  // Occupants
+  nombreOccupants: number | null;
+
+  // Informations complémentaires
+  message: string | null;
+  statut: string | null;
+
+  // Documents associés
+  documents: Document[] | null;
+
+  // Date de création
+  dateCreation: string | null;
 }

@@ -100,12 +100,12 @@ export class VisitFormDialogComponent implements OnInit {
     'jpeg',
     'png'
   ];
-    agent = {
+
+  agent = {
     nom: 'Dupont',
     prenom: 'Emilie',
     email: 'emilie.dupont@immo-horizon.be'
   };
-  
 
   constructor(
     private readonly dialogRef: MatDialogRef<VisitFormDialogComponent>,
@@ -115,6 +115,9 @@ export class VisitFormDialogComponent implements OnInit {
   ) {
 
     this.demandeForm = this.fb.group({
+
+      // Authenticated user ID
+      candidatId: [null, Validators.required],
 
       titre: ['', Validators.required],
 
@@ -148,7 +151,7 @@ export class VisitFormDialogComponent implements OnInit {
 
     });
 
-    // Automatically synchronize the form with the logged-in user.
+    // Synchronize the form with the authenticated user.
     effect(() => {
 
       const currentUser = this.user();
@@ -158,6 +161,8 @@ export class VisitFormDialogComponent implements OnInit {
       }
 
       this.demandeForm.patchValue({
+
+        candidatId: currentUser.idUser,
 
         prenom: currentUser.prenom ?? '',
 
@@ -336,8 +341,16 @@ export class VisitFormDialogComponent implements OnInit {
       return;
     }
 
-    // Use the profile telephone when available.
-    // Otherwise, preserve the telephone entered in the form.
+    // Verify authenticated user ID.
+    if (currentUser.idUser == null) {
+
+      this.erreurReservation =
+        'Impossible de récupérer votre identifiant utilisateur.';
+
+      return;
+    }
+
+    // Use profile telephone when available.
     const telephone =
       currentUser.noGSM?.trim() ||
       this.demandeForm.get('telephone')?.value?.trim() ||
@@ -370,7 +383,9 @@ export class VisitFormDialogComponent implements OnInit {
 
       ...this.demandeForm.getRawValue(),
 
-      // Always use authenticated identity.
+      // Authenticated user identity.
+      candidatId: currentUser.idUser,
+
       prenom: currentUser.prenom ?? '',
       nom: currentUser.nom ?? '',
       email: currentUser.email ?? '',
