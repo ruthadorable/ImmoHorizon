@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import {
   FormBuilder,
   FormGroup,
+  FormsModule,
   ReactiveFormsModule,
   Validators
 } from '@angular/forms';
@@ -21,6 +22,7 @@ import { MatIconModule } from '@angular/material/icon';
 
 import { UserService } from '../../services/user/user.service';
 import { User } from '../../models/user.model';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 
 export interface ProfileDialogData {
   idUser: number;
@@ -32,7 +34,19 @@ export interface ProfileDialogData {
 }
 @Component({
   selector: 'app-edit-profile',
-  imports: [],
+  imports: [CommonModule,
+    FormsModule,
+    MatIconModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatButtonModule,
+    ReactiveFormsModule,
+    MatDialogModule,
+    MatInputModule,
+    MatFormFieldModule,
+    MatButtonModule,
+    MatIconModule,
+    MatCheckboxModule],
   templateUrl: './edit-profile.component.html',
   styleUrl: './edit-profile.component.css'
 })

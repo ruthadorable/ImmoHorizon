@@ -2,30 +2,34 @@
 <div class="profile-dialog">
 
   <!-- HEADER -->
-  <div class="dialog-header">
-    <div>
-      <span class="eyebrow">MY ACCOUNT</span>
-      <h2>Edit Profile</h2>
-      <p>Manage your personal information</p>
+  <header class="dialog-header">
+    <div class="header-content">
+      <span class="eyebrow">
+        <mat-icon>manage_accounts</mat-icon>
+        ACCOUNT SETTINGS
+      </span>
+
+      <h2>Edit your profile</h2>
+      <p>Manage your personal information and account preferences.</p>
     </div>
 
-    <button mat-icon-button (click)="closeDialog()">
+    <button mat-icon-button
+            class="close-button"
+            aria-label="Close dialog"
+            (click)="closeDialog()">
       <mat-icon>close</mat-icon>
     </button>
-  </div>
+  </header>
 
   <mat-dialog-content>
 
     <!-- PROFILE PHOTO -->
-    <div class="photo-section">
-
+    <section class="photo-section">
       <div class="avatar-container">
 
-        <img
-          *ngIf="previewImage; else defaultAvatar"
-          [src]="previewImage"
-          alt="Profile photo"
-        />
+        <img *ngIf="previewImage; else defaultAvatar"
+             [src]="previewImage"
+             alt="Profile photo" />
 
         <ng-template #defaultAvatar>
           <div class="default-avatar">
@@ -33,126 +37,131 @@
           </div>
         </ng-template>
 
-        <label class="camera-button">
+        <label class="camera-button" title="Change profile picture">
           <mat-icon>photo_camera</mat-icon>
-          <input
-            type="file"
-            accept="image/*"
-            hidden
-            (change)="onFileSelected($event)"
-          />
+          <input type="file"
+                 accept="image/*"
+                 hidden
+                 (change)="onFileSelected($event)" />
         </label>
-
       </div>
 
-      <div>
-        <h3>Profile Picture</h3>
-        <p>JPG, PNG or WEBP. Maximum 5 MB.</p>
+      <div class="photo-info">
+        <span class="photo-label">YOUR PROFILE PHOTO</span>
+        <h3>Make it personal.</h3>
+        <p>Upload a photo to personalize your account.</p>
+        <span class="file-hint">
+          JPG, PNG or WEBP · Maximum 5 MB
+        </span>
+      </div>
+    </section>
+
+    <!-- PERSONAL INFORMATION -->
+    <section class="form-card">
+
+      <div class="section-heading">
+        <div class="heading-icon">
+          <mat-icon>person_outline</mat-icon>
+        </div>
+
+        <div>
+          <h3>Personal information</h3>
+          <p>Keep your contact details up to date.</p>
+        </div>
       </div>
 
-    </div>
+      <form [formGroup]="profileForm"
+            (ngSubmit)="saveProfile()">
 
-    <div class="section-divider"></div>
+        <div class="form-grid">
 
-    <!-- PROFILE FORM -->
-    <form [formGroup]="profileForm" (ngSubmit)="saveProfile()">
+          <mat-form-field appearance="outline">
+            <mat-label>First name</mat-label>
+            <input matInput formControlName="prenom" />
+            <mat-error>First name is required</mat-error>
+          </mat-form-field>
 
-      <div class="section-title">
-        <mat-icon>person_outline</mat-icon>
-        <h3>Personal Information</h3>
-      </div>
+          <mat-form-field appearance="outline">
+            <mat-label>Last name</mat-label>
+            <input matInput formControlName="nom" />
+            <mat-error>Last name is required</mat-error>
+          </mat-form-field>
 
-      <div class="form-grid">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Email address</mat-label>
+            <input matInput formControlName="email" />
+            <mat-icon matSuffix>lock_outline</mat-icon>
+            <mat-hint>Your email address cannot be changed here.</mat-hint>
+          </mat-form-field>
 
-        <mat-form-field appearance="outline">
-          <mat-label>First Name</mat-label>
-          <input matInput formControlName="prenom" />
-          <mat-error>First name is required</mat-error>
-        </mat-form-field>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Phone number</mat-label>
+            <input matInput formControlName="noGsm" />
+            <mat-icon matSuffix>phone</mat-icon>
+          </mat-form-field>
 
-        <mat-form-field appearance="outline">
-          <mat-label>Last Name</mat-label>
-          <input matInput formControlName="nom" />
-          <mat-error>Last name is required</mat-error>
-        </mat-form-field>
+        </div>
 
-        <mat-form-field appearance="outline" class="full-width">
-          <mat-label>Email Address</mat-label>
-          <input matInput formControlName="email" />
-          <mat-icon matSuffix>lock_outline</mat-icon>
-          <mat-hint>Email address cannot be changed here.</mat-hint>
-        </mat-form-field>
+        <div class="form-actions">
 
-        <mat-form-field appearance="outline" class="full-width">
-          <mat-label>Phone Number</mat-label>
-          <input matInput formControlName="noGsm" />
-          <mat-icon matSuffix>phone</mat-icon>
-        </mat-form-field>
+          <button mat-button
+                  type="button"
+                  class="cancel-button"
+                  (click)="closeDialog()">
+            Cancel
+          </button>
 
-      </div>
+          <button mat-flat-button
+                  type="submit"
+                  class="save-button"
+                  [disabled]="profileForm.invalid || isLoading">
 
-      <!-- SAVE BUTTONS -->
-      <div class="form-actions">
-
-        <button
-          mat-button
-          type="button"
-          class="cancel-button"
-          (click)="closeDialog()">
-          Cancel
-        </button>
-
-        <button
-          mat-flat-button
-          type="submit"
-          class="save-button"
-          [disabled]="profileForm.invalid || isLoading">
-
-          <mat-icon>save</mat-icon>
-
-          {{ isLoading ? 'Saving...' : 'Save Changes' }}
-
-        </button>
-
-      </div>
-
-    </form>
-
-    <!-- DANGER ZONE -->
-    <div class="danger-zone">
-
-      <div class="section-title danger-title">
-        <mat-icon>warning_amber</mat-icon>
-        <h3>Danger Zone</h3>
-      </div>
-
-      <div *ngIf="!showDeactivateConfirmation">
-
-        <div class="danger-content">
-          <div>
-            <h4>Deactivate Account</h4>
-            <p>
-              Deactivating your account will prevent you from
-              signing in and accessing your properties,
-              visits and applications.
-            </p>
-            <p>
-              Your account data will be retained according
-              to the applicable data retention policy.
-            </p>
-          </div>
-
-          <button
-            mat-stroked-button
-            type="button"
-            class="deactivate-button"
-            (click)="openDeactivateConfirmation()">
-
-            <mat-icon>person_off</mat-icon>
-            Deactivate
+            <mat-icon>{{ isLoading ? 'hourglass_empty' : 'check' }}</mat-icon>
+            {{ isLoading ? 'Saving...' : 'Save changes' }}
 
           </button>
+
         </div>
+
+      </form>
+    </section>
+
+    <!-- DANGER ZONE -->
+    <section class="danger-zone">
+
+      <div class="danger-heading">
+        <div class="danger-icon">
+          <mat-icon>warning_amber</mat-icon>
+        </div>
+
+        <div>
+          <h3>Danger zone</h3>
+          <p>Irreversible account-related actions.</p>
+        </div>
+      </div>
+
+      <div *ngIf="!showDeactivateConfirmation"
+           class="danger-content">
+
+        <div class="danger-description">
+          <h4>Deactivate your account</h4>
+          <p>
+            You will no longer be able to sign in or access
+            your properties, visits and applications.
+          </p>
+          <span>
+            Your data will be retained according to the
+            applicable data retention policy.
+          </span>
+        </div>
+
+        <button mat-stroked-button
+                type="button"
+                class="deactivate-button"
+                (click)="openDeactivateConfirmation()">
+          <mat-icon>person_off</mat-icon>
+          Deactivate account
+        </button>
 
       </div>
 
@@ -163,9 +172,8 @@
         <h4>Are you absolutely sure?</h4>
 
         <p>
-          This action will deactivate your account.
-          You will be signed out and will no longer be able
-          to access your ImmoHorizon account.
+          Your ImmoHorizon account will be deactivated
+          and you will be signed out.
         </p>
 
         <label class="confirmation-label">
@@ -174,40 +182,32 @@
 
         <mat-form-field appearance="outline" class="full-width">
           <mat-label>Confirmation</mat-label>
-          <input
-            matInput
-            [(ngModel)]="confirmationText"
-            [ngModelOptions]="{standalone: true}"
-            placeholder="DESACTIVER"
-          />
+          <input matInput
+                 [(ngModel)]="confirmationText"
+                 [ngModelOptions]="{standalone: true}"
+                 placeholder="DESACTIVER" />
         </mat-form-field>
 
         <div class="confirmation-actions">
 
-          <button
-            mat-button
-            type="button"
-            (click)="cancelDeactivation()">
+          <button mat-button
+                  type="button"
+                  (click)="cancelDeactivation()">
             Cancel
           </button>
 
-          <button
-            mat-flat-button
-            type="button"
-            class="confirm-deactivate"
-            [disabled]="confirmationText !== 'DESACTIVER' || isLoading"
-            (click)="deactivateAccount()">
-
-            {{ isLoading ? 'Deactivating...' : 'Confirm Deactivation' }}
-
+          <button mat-flat-button
+                  type="button"
+                  class="confirm-deactivate"
+                  [disabled]="confirmationText !== 'DESACTIVER' || isLoading"
+                  (click)="deactivateAccount()">
+            {{ isLoading ? 'Deactivating...' : 'Confirm deactivation' }}
           </button>
 
         </div>
-
       </div>
 
-    </div>
+    </section>
 
   </mat-dialog-content>
-
 </div>
