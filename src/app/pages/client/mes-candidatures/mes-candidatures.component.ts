@@ -117,4 +117,12 @@ export class MesCandidaturesComponent implements OnInit {
       ? image
       : image?.url || 'assets/images/property-placeholder.jpg';
   }
+
+    getImageUrl(url?: string): string {
+     if (!url) {
+    return './images/properties/penthouse1.jpg';
+  }
+  return url;
+  }
+
 }

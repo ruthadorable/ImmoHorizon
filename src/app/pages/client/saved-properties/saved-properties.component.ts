@@ -221,7 +221,7 @@ export class SavedPropertiesComponent implements OnInit {
       return;
     }
 
-    this.router.navigate(['/biens', bien.idBien]);
+    this.router.navigate(['/property', bien.idBien]);
   }
 
   /**

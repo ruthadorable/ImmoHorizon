@@ -31,7 +31,7 @@
                   (click)="openItem('candidacy', application.id)">
 
                   <img
-                    [src]="application.bien?.images?.[0]"
+                    [src]="getImageUrl(application.bien?.images?.[0]?.url)"
                     [alt]="application.bien?.title"
                   />
 

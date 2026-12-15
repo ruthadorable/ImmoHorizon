@@ -1,11 +1,13 @@
 
-<section class="content-panel">
+<section class="content-panel saved-properties-panel">
 
-  <!-- Section heading -->
+  <!-- HEADER -->
   <div class="section-heading">
 
     <div class="heading-copy">
-      <mat-icon>favorite</mat-icon>
+      <div class="heading-icon">
+        <mat-icon>favorite</mat-icon>
+      </div>
 
       <div>
         <h2>{{ 'PROFILE.SAVED.TITLE' | translate }}</h2>
@@ -14,13 +16,14 @@
     </div>
 
     <span class="count-pill">
+      <mat-icon>bookmark</mat-icon>
       {{ savedProperties.length }}
       {{ 'PROFILE.SAVED.COUNT' | translate }}
     </span>
 
   </div>
 
-  <!-- Search -->
+  <!-- TOOLBAR -->
   <div class="saved-toolbar">
 
     <div class="saved-search">
@@ -43,31 +46,36 @@
       }
     </div>
 
-    <span class="results-count">
-      {{ filteredProperties.length }}
-      {{ 'PROFILE.SAVED.RESULTS' | translate }}
-    </span>
+    <div class="results-count">
+      <span class="results-number">
+        {{ filteredProperties.length }}
+      </span>
+      <span>{{ 'PROFILE.SAVED.RESULTS' | translate }}</span>
+    </div>
 
   </div>
 
-  <!-- Loading -->
+  <!-- LOADING -->
   @if (isLoading) {
 
     <div class="empty-state">
-      <mat-icon>hourglass_empty</mat-icon>
-      <p>{{ 'PROFILE.SAVED.LOADING' | translate }}</p>
+      <div class="empty-icon">
+        <mat-icon>hourglass_empty</mat-icon>
+      </div>
+      <h3>{{ 'PROFILE.SAVED.LOADING' | translate }}</h3>
     </div>
 
   }
 
-  <!-- Error -->
+  <!-- ERROR -->
   @else if (hasError) {
 
     <div class="empty-state">
-      <mat-icon>error_outline</mat-icon>
+      <div class="empty-icon error-icon">
+        <mat-icon>error_outline</mat-icon>
+      </div>
 
       <h3>{{ 'PROFILE.SAVED.ERROR_TITLE' | translate }}</h3>
-
       <p>{{ 'PROFILE.SAVED.ERROR_DESCRIPTION' | translate }}</p>
 
       <button class="retry-button" (click)="retry()">
@@ -78,27 +86,29 @@
 
   }
 
-  <!-- No favorites -->
+  <!-- EMPTY FAVORITES -->
   @else if (savedProperties.length === 0) {
 
     <div class="empty-state">
-      <mat-icon>favorite_border</mat-icon>
+      <div class="empty-icon">
+        <mat-icon>favorite_border</mat-icon>
+      </div>
 
       <h3>{{ 'PROFILE.SAVED.EMPTY_TITLE' | translate }}</h3>
-
       <p>{{ 'PROFILE.SAVED.EMPTY_DESCRIPTION' | translate }}</p>
     </div>
 
   }
 
-  <!-- No search results -->
+  <!-- NO SEARCH RESULTS -->
   @else if (filteredProperties.length === 0) {
 
     <div class="empty-state">
-      <mat-icon>search_off</mat-icon>
+      <div class="empty-icon">
+        <mat-icon>search_off</mat-icon>
+      </div>
 
       <h3>{{ 'PROFILE.SAVED.NO_RESULTS_TITLE' | translate }}</h3>
-
       <p>{{ 'PROFILE.SAVED.NO_RESULTS_DESCRIPTION' | translate }}</p>
 
       <button class="retry-button" (click)="searchText = ''">
@@ -108,7 +118,7 @@
 
   }
 
-  <!-- Property cards -->
+  <!-- PROPERTY GRID -->
   @else {
 
     <div class="property-grid">
@@ -117,11 +127,12 @@
 
         <article class="property-card">
 
-          <!-- Property image -->
+          <!-- IMAGE -->
           <div
             class="property-image-wrap"
             (click)="openProperty(bien)"
             (keydown.enter)="openProperty(bien)"
+            (keydown.space)="$event.preventDefault(); openProperty(bien)"
             role="button"
             tabindex="0"
             [attr.aria-label]="getBienTitle(bien)">
@@ -130,12 +141,17 @@
               class="property-image"
               [src]="getBienImage(bien)"
               [alt]="getBienTitle(bien)"
+              loading="lazy"
             />
 
+            <div class="image-overlay"></div>
+
+            <!-- PROPERTY TYPE -->
             <span class="purpose-pill">
               {{ getBienType(bien) }}
             </span>
 
+            <!-- FAVORITE -->
             <button
               type="button"
               class="heart-button is-saved"
@@ -148,30 +164,42 @@
 
           </div>
 
-          <!-- Property information -->
+          <!-- PROPERTY DETAILS -->
           <div class="property-info">
 
-            @if (getBienPrice(bien) !== null) {
-              <p class="property-price">
-                {{ getBienPrice(bien) | currency:'EUR':'symbol':'1.0-0':'fr-BE' }}
+            <div class="property-main-info">
+
+              @if (getBienPrice(bien) !== null) {
+                <p class="property-price">
+                  {{ getBienPrice(bien) | currency:'EUR':'symbol':'1.0-0':'fr-BE' }}
+                </p>
+              }
+
+              <h3 class="property-title">
+                {{ getBienTitle(bien) }}
+              </h3>
+
+              <p class="property-address">
+                <mat-icon>location_on</mat-icon>
+                <span>{{ getBienAddress(bien) }}</span>
               </p>
-            }
 
-            <h3>{{ getBienTitle(bien) }}</h3>
+            </div>
 
-            <p class="property-address">
-              <mat-icon>place</mat-icon>
-              {{ getBienAddress(bien) }}
-            </p>
-
+            <!-- ACTION -->
             <div class="property-actions">
 
               <button
                 type="button"
                 class="details-button"
                 (click)="openProperty(bien)">
-                {{ 'PROFILE.SAVED.VIEW_DETAILS' | translate }}
+
+                <span>
+                  {{ 'PROFILE.SAVED.VIEW_DETAILS' | translate }}
+                </span>
+
                 <mat-icon>arrow_forward</mat-icon>
+
               </button>
 
             </div>

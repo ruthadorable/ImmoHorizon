@@ -119,8 +119,7 @@ export class DevisComponent {
 
     console.log('Demande de devis:', request);
 
-    // TODO:
-    // this.devisService.createRequest(request).subscribe(...)
+    this.messageService.createRequest(request).subscribe(...)
 
   }
 

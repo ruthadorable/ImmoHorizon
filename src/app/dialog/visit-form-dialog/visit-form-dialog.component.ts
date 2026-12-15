@@ -37,6 +37,7 @@ import { BienService } from '../../services/biens/bien.service';
 import { Bien } from '../../models/bien.model';
 import { ReservationService } from '../../services/reservation/reservation.service';
 import { LoginService } from '../../services/auth/login/login.service';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 export interface DemandeVisiteDialogData {
   idBien: number;
@@ -66,7 +67,7 @@ export interface DemandeVisiteDialogData {
   styleUrl: './visit-form-dialog.component.css'
 })
 export class VisitFormDialogComponent implements OnInit {
-
+  private snackBar = inject(MatSnackBar);
   private readonly fb = inject(FormBuilder);
   private readonly loginService = inject(LoginService);
 
@@ -415,7 +416,15 @@ export class VisitFormDialogComponent implements OnInit {
             'Réservation créée avec succès',
             response
           );
+           if (response) {
 
+            this.snackBar.open(
+              'Your application has been submitted successfully!',
+              'Close',
+              { duration: 4000 }
+            );
+
+          }
           this.isSubmitting = false;
 
           this.dialogRef.close({

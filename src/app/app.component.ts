@@ -78,7 +78,7 @@ export class AppComponent {
   }
 
   navTo(path: string) {
-    this.router.navigate([`/${path}`]);
+    this.router.navigate([`${path}`]);
   }
 
   public getRole(){

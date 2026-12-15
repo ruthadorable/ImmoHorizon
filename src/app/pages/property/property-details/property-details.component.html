@@ -1,531 +1,427 @@
-<div class="min-h-screen bg-[#f8f8f8]">
 
-  <!-- ====================================================== -->
-  <!-- BACK BUTTON -->
-  <!-- ====================================================== -->
+<div class="property-page">
 
-  <div class="mx-auto w-full max-w-7xl px-4 pt-4 sm:px-6 lg:px-8">
-
-    <button
-      mat-button
-      type="button"
-      (click)="navBack()"
-      class="flex items-center gap-1"
-    >
-      <mat-icon>
-        <img
-          src="./images/arrow_back_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.png"
-          alt="Back"
-        />
-      </mat-icon>
-
-      <span>Back</span>
+  <!-- BACK NAVIGATION -->
+  <div class="page-container back-navigation">
+    <button mat-button type="button" (click)="navBack()">
+      <mat-icon>arrow_back</mat-icon>
+      <span>{{ 'VISIT_DETAILS.BACK' | translate }}</span>
     </button>
-
   </div>
 
-
-  <!-- ====================================================== -->
   <!-- BREADCRUMB -->
-  <!-- ====================================================== -->
-
-  <div
-    class="mx-auto w-full max-w-7xl px-4 py-3
-           sm:px-6 sm:py-4
-           lg:px-8"
-  >
+  <div class="page-container breadcrumb-container">
     <app-breadcrumb></app-breadcrumb>
   </div>
 
+  <!-- PROPERTY GALLERY -->
+  <section class="page-container gallery-section">
 
-<!-- ====================================================== -->
-<!-- GALLERY -->
-<!-- ====================================================== -->
+    <div class="property-gallery">
 
-<section
-  class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8"
->
+      <!-- MAIN IMAGE -->
+      <div class="main-image">
 
-  <!-- Main image -->
-  <div
-    class="group relative h-[280px] overflow-hidden rounded-xl bg-gray-100
-           sm:h-[400px] md:h-[500px] lg:h-[600px]"
-  >
-
-      @if (selectedImage?.id != null) {
-      <img
-          [src]="getImageUrl(selectedImage)"
-          (error)="onImageError($event)"
-        />
-              } @else {
-        <img
-          src="./images/properties/penthouse1.jpg"
-          alt="Default property image"
-        />
-      }
-
-    <!-- Previous button -->
-    <button
-      type="button"
-      (click)="previousImage()"
-      aria-label="Previous image"
-      class="absolute left-2 top-1/2 flex h-10 w-10
-             -translate-y-1/2 items-center justify-center
-             rounded-full bg-white/80 shadow-lg
-             transition duration-300 hover:bg-white
-             sm:left-4 sm:h-12 sm:w-12"
-    >
-      <mat-icon>chevron_left</mat-icon>
-    </button>
-
-    <!-- Next button -->
-    <button
-      type="button"
-      (click)="nextImage()"
-      aria-label="Next image"
-      class="absolute right-2 top-1/2 flex h-10 w-10
-             -translate-y-1/2 items-center justify-center
-             rounded-full bg-white/80 shadow-lg
-             transition duration-300 hover:bg-white
-             sm:right-4 sm:h-12 sm:w-12"
-    >
-      <mat-icon>chevron_right</mat-icon>
-    </button>
-
-  </div>
-
-  <!-- Thumbnails -->
-  @if (property?.images?.length) {
-
-    <div
-      class="mt-3 flex gap-2 overflow-x-auto pb-2
-             sm:mt-4 sm:gap-3"
-    >
-
-      @for (image of (property?.images); track image.id) {
-
-        <img
-              [src]="getImageUrl(image)"
-              (click)="selectImage(image)"
-              (error)="onImageError($event)"
-          loading="lazy"
-          class="h-16 w-20 flex-shrink-0 cursor-pointer
-                 rounded-lg border-2 object-cover transition
-                 sm:h-20 sm:w-28"
-          [class.border-blue-600]="selectedImage?.id === image.id"
-          [class.border-transparent]="selectedImage?.id !== image.id"
-        />
-
-      }
-
-    </div>
-
-  }
-
-</section>
-
-
-
-  <!-- ====================================================== -->
-  <!-- PROPERTY CONTENT -->
-  <!-- ====================================================== -->
-
-  <section
-    class="mx-auto w-full max-w-7xl px-4 py-8
-           sm:px-6 sm:py-10
-           lg:px-8 lg:py-12"
-  >
-
-    <div
-      class="grid grid-cols-1 gap-8 text-center
-             lg:grid-cols-12 lg:gap-10"
-    >
-
-      <!-- ================================================== -->
-      <!-- LEFT CONTENT -->
-      <!-- ================================================== -->
-
-      <div class="lg:col-span-8">
-
-        <!-- Status -->
-        @if (isRecent()) {
-
-          <span
-            class="inline-block bg-[#f8b400]
-                   px-4 py-1 text-xs font-semibold
-                   uppercase text-white
-                   sm:text-sm"
-          >
-            New
-          </span>
-
+        @if (selectedImage?.id != null) {
+          <img
+            [src]="getImageUrl(selectedImage)"
+            [alt]="property?.typeDeBien || 'Property image'"
+            (error)="onImageError($event)"
+          />
+        } @else {
+          <img
+            src="./images/properties/penthouse1.jpg"
+            alt="Default property image"
+            (error)="onImageError($event)"
+          />
         }
 
-
-        <!-- Title -->
-        <h1
-          class="mt-4 text-3xl font-light
-                 sm:text-4xl"
-        >
-          {{ property?.typeDeBien }}
-        </h1>
-
-
-        <!-- Address -->
-        <p
-          class="mt-2 text-base text-gray-600
-                 sm:text-lg"
-        >
-          {{ adresse }}
-        </p>
-
-
-        <!-- Price -->
-        <div class="mt-5 sm:mt-6">
-
-          <h2
-            class="text-3xl font-bold text-[#1c1c1c]
-                   sm:text-4xl
-                   md:text-5xl"
-          >
-            {{ property?.prix | number:'1.0-0':'fr' }} €
-          </h2>
-
-        </div>
-
-
-        <!-- ================================================== -->
-        <!-- ACTIONS -->
-        <!-- ================================================== -->
-
-        <div
-          class="mt-5 flex justify-center gap-3
-                 border-b pb-5
-                 sm:mt-6 sm:gap-6 sm:pb-6"
-        >
-
-          <button
-            mat-button
-            type="button"
-            class="icon-button"
-            aria-label="Save property"
-            [disabled]="isSavingFavorite"
-            (click)="toggleSavedProperty()"
-          >
-            <mat-icon>
-              {{ isSaved ? 'favorite' : 'favorite_border' }}
-            </mat-icon>
-          </button>
-
-          <button
-            mat-button
-            type="button"
-            class="icon-button"
-            aria-label="Print"
-          >
-            <mat-icon>print</mat-icon>
-          </button>
-
-
-          <button
-            mat-button
-            type="button"
-            class="icon-button"
-            aria-label="Share"
-          >
-            <mat-icon>share</mat-icon>
-          </button>
-
-        </div>
-
-
-        <!-- ================================================== -->
-        <!-- STATS -->
-        <!-- ================================================== -->
-
-        <div
-          class="grid grid-cols-2 gap-y-8
-                 border-b py-8
-                 sm:grid-cols-4 sm:gap-6"
-        >
-
-          <!-- Bedrooms -->
-          <div>
-
-            <p class="text-sm text-gray-500">
-              {{ 'BIEN.Chambres' | translate }}
-            </p>
-
-            <p class="text-2xl font-bold sm:text-3xl">
-              {{ property?.chambres }}
-            </p>
-
-          </div>
-
-
-          <!-- Bathrooms -->
-          <div>
-
-            <p class="text-sm text-gray-500">
-              {{ 'BIEN.Salle_de_bains' | translate }}
-            </p>
-
-            <p class="text-2xl font-bold sm:text-3xl">
-              {{ property?.salleDeBain }}
-            </p>
-
-          </div>
-
-
-          <!-- Living area -->
-          <div>
-
-            <p class="text-sm text-gray-500">
-              {{ 'BIEN.SurfaceHabitable' | translate }}
-            </p>
-
-            <p class="text-2xl font-bold sm:text-3xl">
-              {{ property?.superficie }} m²
-            </p>
-
-          </div>
-
-
-          <!-- Garden / terrace -->
-          <div>
-
-            <p class="text-sm text-gray-500">
-              {{ 'BIEN.SurfaceJardin' | translate }}
-            </p>
-
-            <p class="text-2xl font-bold sm:text-3xl">
-              {{ property?.surfaceJardinTerrasse }} m²
-            </p>
-
-          </div>
-
-        </div>
-
-
-        <!-- ================================================== -->
-        <!-- DESCRIPTION -->
-        <!-- ================================================== -->
-
-        <section class="border-b py-8 sm:py-10">
-
-          <h3
-            class="mb-5 text-2xl font-light
-                   sm:mb-6 sm:text-3xl"
-          >
-            {{ 'BIEN.Description' | translate }}
-          </h3>
-
-          <p
-            class="text-left leading-7 text-gray-700
-                   sm:leading-8"
-          >
-            {{ property?.description }}
-          </p>
-
-        </section>
-
-
-        <!-- ================================================== -->
-        <!-- PROPERTY INFORMATION -->
-        <!-- ================================================== -->
-
-        <section class="border-b py-8 sm:py-10">
-
-          <h3
-            class="mb-5 text-2xl font-light
-                   sm:mb-6 sm:text-3xl"
-          >
-            {{'BIEN.Information' | translate }}
-          </h3>
-
-
-          <div
-            class="grid grid-cols-1 gap-4
-                   text-left
-                   sm:grid-cols-2
-                   sm:gap-x-10
-                   sm:gap-y-4"
-          >
-
-            <!-- Reference -->
-            <div
-              class="flex justify-between gap-4
-                     border-b border-gray-100 pb-2
-                     sm:border-0 sm:pb-0"
-            >
-              <span>Reference</span>
-
-              <span class="font-medium">
-                {{ property?.proprietaireId ? 'Yes' : 'No' }}
-              </span>
-            </div>
-
-
-            <!-- Availability -->
-            <div
-              class="flex justify-between gap-4
-                     border-b border-gray-100 pb-2
-                     sm:border-0 sm:pb-0"
-            >
-              <span>
-                {{ 'BIEN.Disponibilité' | translate }}
-              </span>
-
-              <span class="font-medium">
-                {{ property?.disponibilite | date:'dd/MM/yyyy' }}
-              </span>
-            </div>
-
-
-            <!-- Garden -->
-            <div
-              class="flex justify-between gap-4
-                     border-b border-gray-100 pb-2
-                     sm:border-0 sm:pb-0"
-            >
-              <span>
-                {{ 'BIEN.Jardin' | translate }}
-              </span>
-
-              <span class="font-medium">
-                {{ property?.jardin ? 'Yes' : 'No' }}
-              </span>
-            </div>
-
-
-            <!-- Parking -->
-            <div
-              class="flex justify-between gap-4
-                     border-b border-gray-100 pb-2
-                     sm:border-0 sm:pb-0"
-            >
-              <span>
-                {{ 'BIEN.Parking' | translate }}
-              </span>
-
-              <span class="font-medium">
-                {{ property?.parking ? 'Yes' : 'No' }}
-              </span>
-            </div>
-
-          </div>
-
-        </section>
-
-
-        <!-- ================================================== -->
-        <!-- ENERGY -->
-        <!-- ================================================== -->
-
-        <section class="py-8 sm:py-10">
-
-          <h3
-            class="mb-5 text-2xl font-light
-                   sm:mb-6 sm:text-3xl"
-          >
-            {{ 'BIEN.EnergieSpécifique' | translate }}
-          </h3>
-
-
-          <div class="grid grid-cols-1 gap-8">
-
-            <div>
-
-              <p class="text-gray-500">
-                PEB
-              </p>
-
-              <p class="text-3xl font-bold sm:text-4xl">
-                {{ property?.peb }}
-              </p>
-
-            </div>
-
-          </div>
-
-        </section>
+        <!-- IMAGE GRADIENT -->
+        <div class="gallery-overlay"></div>
+
+        <!-- PROPERTY STATUS -->
+        @if (isRecent()) {
+          <span class="gallery-badge">
+            <mat-icon>verified</mat-icon>
+            New listing
+          </span>
+        }
+
+        <!-- IMAGE COUNTER -->
+        @if (property?.images?.length) {
+          <span class="image-counter">
+            <mat-icon>photo_library</mat-icon>
+            {{ property?.images?.length }} photos
+          </span>
+        }
+
+        <!-- PREVIOUS -->
+        <button
+          type="button"
+          class="gallery-arrow previous"
+          (click)="previousImage()"
+          aria-label="Previous image">
+          <mat-icon>chevron_left</mat-icon>
+        </button>
+
+        <!-- NEXT -->
+        <button
+          type="button"
+          class="gallery-arrow next"
+          (click)="nextImage()"
+          aria-label="Next image">
+          <mat-icon>chevron_right</mat-icon>
+        </button>
 
       </div>
 
+      <!-- THUMBNAILS -->
+      @if (property?.images?.length) {
 
-      <!-- ================================================== -->
-      <!-- SIDEBAR -->
-      <!-- ================================================== -->
+        <div class="thumbnail-gallery">
 
-      <div class="lg:col-span-4">
-
-        <div
-          class="bg-white p-6 shadow-md
-                 sm:p-8
-                 lg:sticky lg:top-6"
-        >
-
-          <h3
-            class="mb-5 text-2xl font-light
-                   sm:mb-6"
-          >
-            {{ 'CONTACT.ContacterAgence' | translate }}
-          </h3>
-
-
-          <img
-            src="./images/properties/src_BZPAAP12042_301662_V0_892D.jpg"
-            alt="ImmoHorizon"
-            class="mx-auto mb-6 h-16 object-contain"
-          />
-
-
-          <h4 class="text-center text-lg font-semibold">
-            ImmoHorizon
-          </h4>
-
-
-          <p class="text-center text-gray-600">
-            Rue Léon Lepage 57,
-            <br />
-            1000 Bruxelles
-          </p>
-
-
-          <!-- Buttons -->
-          <div
-            class="mt-6 flex flex-col gap-3
-                   sm:flex-row sm:justify-center
-                   lg:flex-col"
-          >
+          @for (image of property?.images; track image.id) {
 
             <button
-              mat-stroked-button
               type="button"
-              class="saved-search-btn w-full"
-              (click)="navToDemandeVisite()"
-            >
-              {{ 'CONTACT.DemandeVisite' | translate }}
+              class="thumbnail-item"
+              [class.active]="selectedImage?.id === image.id"
+              (click)="selectImage(image)"
+              [attr.aria-label]="'Select property image'">
+
+              <img
+                [src]="getImageUrl(image)"
+                [alt]="property?.typeDeBien || 'Property thumbnail'"
+                (error)="onImageError($event)"
+                loading="lazy"
+              />
+
             </button>
 
-
-            <button
-              mat-stroked-button
-              type="button"
-              class="saved-search-btn w-full"
-              (click)="navToContact()"
-            >
-              {{ 'CONTACT.ContacterAgence' | translate }}
-            </button>
-
-          </div>
+          }
 
         </div>
 
-      </div>
+      }
 
     </div>
 
   </section>
 
-</div> 
+
+  <!-- MAIN PROPERTY CONTENT -->
+  <main class="page-container property-layout">
+
+    <!-- LEFT COLUMN -->
+    <div class="property-main-content">
+
+      <!-- PROPERTY OVERVIEW -->
+      <section class="overview-card">
+
+        <div class="overview-top">
+
+          <div class="property-heading">
+
+            <div class="property-label">
+              <span class="label-dot"></span>
+              {{ property?.typeDeBien }}
+            </div>
+
+            <h1>{{ property?.typeDeBien }}</h1>
+
+            <p class="property-location">
+              <mat-icon>location_on</mat-icon>
+              {{ adresse }}
+            </p>
+
+          </div>
+
+          <div class="price-container">
+            <span class="price-label">
+              {{ 'BIEN.Prix' | translate }}
+            </span>
+
+            <h2>
+              {{ property?.prix | number:'1.0-0':'fr' }} €
+            </h2>
+          </div>
+
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="property-toolbar">
+
+          <div class="property-reference">
+            <mat-icon>home</mat-icon>
+            <span>ImmoHorizon</span>
+          </div>
+
+          <div class="property-actions">
+
+            <button
+              mat-button
+              type="button"
+              class="action-button"
+              [disabled]="isSavingFavorite"
+              (click)="toggleSavedProperty()">
+
+              <mat-icon>
+                {{ isSaved ? 'favorite' : 'favorite_border' }}
+              </mat-icon>
+
+              <span>
+                {{ isSaved ? 'Saved' : 'Save property' }}
+              </span>
+
+            </button>
+
+
+            <button
+              mat-button
+              type="button"
+              class="action-button"
+              aria-label="Share">
+
+              <mat-icon>share</mat-icon>
+              <span>Share</span>
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- PROPERTY FEATURES -->
+      <section class="features-card">
+
+        <div class="section-heading">
+          <span class="section-kicker">PROPERTY OVERVIEW</span>
+          <h2>Key features</h2>
+          <p>Discover the main characteristics of this property.</p>
+        </div>
+
+        <div class="features-grid">
+
+          <!-- BEDROOMS -->
+          <div class="feature-item">
+            <div class="feature-icon">
+              <mat-icon>bed</mat-icon>
+            </div>
+
+            <div>
+              <span>{{ 'BIEN.Chambres' | translate }}</span>
+              <strong>{{ property?.chambres ?? '—' }}</strong>
+            </div>
+          </div>
+
+          <!-- BATHROOMS -->
+          <div class="feature-item">
+            <div class="feature-icon">
+              <mat-icon>bathtub</mat-icon>
+            </div>
+
+            <div>
+              <span>{{ 'BIEN.Salle_de_bains' | translate }}</span>
+              <strong>{{ property?.salleDeBain ?? '—' }}</strong>
+            </div>
+          </div>
+
+          <!-- AREA -->
+          <div class="feature-item">
+            <div class="feature-icon">
+              <mat-icon>square_foot</mat-icon>
+            </div>
+
+            <div>
+              <span>{{ 'BIEN.SurfaceHabitable' | translate }}</span>
+              <strong>{{ property?.superficie ?? '—' }} m²</strong>
+            </div>
+          </div>
+
+          <!-- GARDEN -->
+          <div class="feature-item">
+            <div class="feature-icon">
+              <mat-icon>yard</mat-icon>
+            </div>
+
+            <div>
+              <span>{{ 'BIEN.SurfaceJardin' | translate }}</span>
+              <strong>{{ property?.surfaceJardinTerrasse ?? '—' }} m²</strong>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- DESCRIPTION -->
+      <section class="information-card">
+
+        <div class="section-heading">
+          <span class="section-kicker">ABOUT THIS PROPERTY</span>
+          <h2>{{ 'BIEN.Description' | translate }}</h2>
+        </div>
+
+        <p class="description-text">
+          {{ property?.description }}
+        </p>
+
+      </section>
+
+
+      <!-- PROPERTY INFORMATION -->
+      <section class="information-card">
+
+        <div class="section-heading">
+          <span class="section-kicker">PROPERTY DETAILS</span>
+          <h2>{{ 'BIEN.Information' | translate }}</h2>
+        </div>
+
+        <div class="details-grid">
+
+          <div class="detail-row">
+            <span>Reference</span>
+            <strong>{{ property?.proprietaireId ?? '—' }}</strong>
+          </div>
+
+          <div class="detail-row">
+            <span>{{ 'BIEN.Disponibilité' | translate }}</span>
+            <strong>
+              {{ property?.disponibilite ? (property?.disponibilite | date:'dd/MM/yyyy') : '—' }}
+            </strong>
+          </div>
+
+          <div class="detail-row">
+            <span>{{ 'BIEN.Jardin' | translate }}</span>
+            <strong>{{ property?.jardin ? 'Yes' : 'No' }}</strong>
+          </div>
+
+          <div class="detail-row">
+            <span>{{ 'BIEN.Parking' | translate }}</span>
+            <strong>{{ property?.parking ? 'Yes' : 'No' }}</strong>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ENERGY INFORMATION -->
+      <section class="information-card energy-card">
+
+        <div class="section-heading">
+          <span class="section-kicker">ENERGY PERFORMANCE</span>
+          <h2>{{ 'BIEN.EnergieSpécifique' | translate }}</h2>
+        </div>
+
+        <div class="energy-content">
+
+          <div class="energy-icon">
+            <mat-icon>bolt</mat-icon>
+          </div>
+
+          <div>
+            <span>PEB</span>
+            <strong>{{ property?.peb ?? '—' }}</strong>
+          </div>
+
+        </div>
+
+      </section>
+
+    </div>
+
+
+    <!-- RIGHT SIDEBAR -->
+    <aside class="property-sidebar">
+
+      <div class="contact-card">
+
+        <!-- AGENCY HEADER -->
+        <div class="contact-header">
+          <span class="section-kicker">YOUR REAL ESTATE PARTNER</span>
+
+          <img
+            src="./images/properties/src_BZPAAP12042_301662_V0_892D.jpg"
+            alt="ImmoHorizon"
+            class="agency-logo"
+          />
+
+          <h3>ImmoHorizon</h3>
+
+          <span class="agency-subtitle">
+            Your property, our priority.
+          </span>
+        </div>
+
+        <div class="contact-divider"></div>
+
+        <!-- ADDRESS -->
+        <div class="agency-address">
+          <div class="contact-icon">
+            <mat-icon>location_on</mat-icon>
+          </div>
+
+          <div>
+            <strong>Our agency</strong>
+            <p>
+              Rue Léon Lepage 57,
+              <br />
+              1000 Bruxelles
+            </p>
+          </div>
+        </div>
+
+        <!-- CONTACT ACTIONS -->
+        <div class="contact-actions">
+
+          <button
+            mat-flat-button
+            type="button"
+            class="visit-button"
+            (click)="navToDemandeVisite()">
+
+            <mat-icon>calendar_month</mat-icon>
+            {{ 'CONTACT.DemandeVisite' | translate }}
+
+          </button>
+
+          <button
+            mat-stroked-button
+            type="button"
+            class="contact-button"
+            (click)="navToContact()">
+
+            <mat-icon>mail_outline</mat-icon>
+            {{ 'CONTACT.ContacterAgence' | translate }}
+
+          </button>
+
+        </div>
+
+        <div class="contact-footer">
+          <mat-icon>verified_user</mat-icon>
+          <span>Professional real estate assistance</span>
+        </div>
+
+      </div>
+
+      <!-- REASSURANCE CARD -->
+      <div class="assistance-card">
+        <mat-icon>support_agent</mat-icon>
+
+        <div>
+          <strong>Need more information?</strong>
+          <p>Our team is available to help you with your property search.</p>
+        </div>
+      </div>
+
+    </aside>
+
+  </main>
+
+</div>

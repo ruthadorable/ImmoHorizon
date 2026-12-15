@@ -41,10 +41,10 @@
                   <button [matMenuTriggerFor]="user" class="ml-4 text-white text-center invert brightness-0" mat-button>{{'GREETING.Welcome' | translate}} {{username()}}</button>
                   <mat-menu #user="matMenu">
                       <button mat-menu-item (click)="navToProfile()">{{ 'MENU.Profile' | translate }}</button>
-                      <button mat-menu-item (click)="navToSauvegarde()">{{ 'MENU.SAVED_PROPERTIES' | translate }}</button>
-                      <button mat-menu-item (click)="navToSauvegarde()">{{ 'MENU.Visit_Schedule' | translate }}</button>
-                      <button mat-menu-item (click)="navToSauvegarde()">{{ 'MENU.Candidatures' | translate }}</button>
-                      <button mat-menu-item (click)="navToSauvegarde()">{{ 'MENU.Messages' | translate }}</button>
+                      <button mat-menu-item (click)="navTo('/profile/saved')">{{ 'MENU.SAVED_PROPERTIES' | translate }}</button>
+                      <button mat-menu-item (click)="navTo('/profile/visits')">{{ 'MENU.Visit_Schedule' | translate }}</button>
+                      <button mat-menu-item (click)="navTo('/profile/candidacies')">{{ 'MENU.Candidatures' | translate }}</button>
+                      <button mat-menu-item (click)="navTo('/profile/messages')">{{ 'MENU.Messages' | translate }}</button>
 
                     </mat-menu>
                 }
