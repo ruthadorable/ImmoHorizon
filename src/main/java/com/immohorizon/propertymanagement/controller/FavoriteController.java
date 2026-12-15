@@ -26,7 +26,7 @@ public class FavoriteController {
         AuthenticatedUser user =
                 (AuthenticatedUser) authentication.getPrincipal();
 
-        return user.id();
+        return user.getIdUser();
     }
 
     // GET: Retrieve all favorite property IDs

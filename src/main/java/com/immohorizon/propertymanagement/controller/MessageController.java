@@ -29,7 +29,7 @@ public class MessageController {
                 (AuthenticatedUser) authentication.getPrincipal();
 
         return ResponseEntity.ok(
-                messageService.getMesConversations(user.id())
+                messageService.getMesConversations(user.getIdUser())
         );
     }
 }

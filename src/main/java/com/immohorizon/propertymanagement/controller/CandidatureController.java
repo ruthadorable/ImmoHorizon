@@ -1,6 +1,9 @@
 package com.immohorizon.propertymanagement.controller;
 
+import com.immohorizon.propertymanagement.dto.CandidatureResponseDTO;
+import com.immohorizon.propertymanagement.model.User;
 import com.immohorizon.propertymanagement.services.impl.CandidatureService;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -17,6 +20,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+@Slf4j
 @RestController
 @RequestMapping("/api/candidatures")
 @CrossOrigin(origins="${FRONTEND_URL}")
@@ -34,24 +38,29 @@ public class CandidatureController {
     }
 
     @GetMapping("/me")
-    public ResponseEntity<List<Candidature>> getMyCandidatures(
-            Authentication authentication
-    ) {
+    public ResponseEntity<List<CandidatureResponseDTO>> getMesCandidatures(
+            Authentication authentication) {
 
-        AuthenticatedUser user =
-                (AuthenticatedUser) authentication.getPrincipal();
-
-        Long userId = user.id();
+        Long userId = getCurrentUserId(authentication);
 
         logger.info("GET candidatures for user {}", userId);
 
         return ResponseEntity.ok(
-                candidatureService.getMyCandidatures(userId)
+                candidatureService.getMesCandidatures(userId)
         );
+
+
+    }
+    private Long getCurrentUserId(Authentication authentication) {
+
+        AuthenticatedUser authenticatedUser =
+                (AuthenticatedUser) authentication.getPrincipal();
+
+        return authenticatedUser.getIdUser();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Candidature> getCandidatureById(
+    public ResponseEntity<CandidatureResponseDTO> getCandidatureById(
             @PathVariable Long id,
             Authentication authentication
     ) {
@@ -59,12 +68,12 @@ public class CandidatureController {
         AuthenticatedUser user =
                 (AuthenticatedUser) authentication.getPrincipal();
 
-        Long userId = user.id();
+        Long userId = user.getIdUser();
 
         logger.info("GET candidature {} for user {}", id, userId);
 
         return ResponseEntity.ok(
-                candidatureService.getCandidatureById(id, userId)
+                candidatureService.getCandidatureById(id, (long) userId)
         );
     }
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
@@ -85,7 +94,7 @@ public class CandidatureController {
         AuthenticatedUser user =
                 (AuthenticatedUser) authentication.getPrincipal();
 
-        Long userId = user.id();
+        Long userId = user.getIdUser();
 
         return ResponseEntity.ok(
                 candidatureService.createCandidature(

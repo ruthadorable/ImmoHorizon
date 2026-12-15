@@ -1,5 +1,6 @@
 package com.immohorizon.propertymanagement.services.impl;
 
+import com.immohorizon.propertymanagement.dto.CandidatureResponseDTO;
 import com.immohorizon.propertymanagement.model.Candidature;
 import com.immohorizon.propertymanagement.repository.BienRepository;
 import com.immohorizon.propertymanagement.repository.CandidatureRepository;
@@ -40,24 +41,41 @@ public class CandidatureService {
     }
 
     @Transactional(readOnly = true)
-    public List<Candidature> getMyCandidatures(Long userId) {
+    public List<CandidatureResponseDTO> getMesCandidatures(Long userId) {
 
         return candidatureRepository
-                .findByUser_IdUserOrderByCreatedAtDesc(userId);
-    }
+                .findByUserIdOrderByCreatedAtDesc(userId)
+                .stream()
+                .map(c -> new CandidatureResponseDTO(
 
-    @Transactional(readOnly = true)
-    public Candidature getCandidatureById(
-            Long idDossier,
-            Long userId
-    ) {
+                        c.getIdDossier(),
 
-        return candidatureRepository
-                .findByIdDossierAndUser_IdUser(idDossier, userId)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND,
-                        "Candidature not found"
-                ));
+                        c.getBien() != null
+                                ? c.getBien().getIdBien()
+                                : null,
+
+                        c.getBien() != null
+                                ? c.getBien().getTitle()
+                                : null,
+
+                        c.getTelephone(),
+
+                        c.getSituationProfessionnelle(),
+
+                        c.getRevenusMensuels(),
+
+                        c.getNombreOccupants(),
+
+                        c.getDateEntreeSouhaitee(),
+
+                        c.getMessage(),
+
+                        c.getStatut(),
+
+                        c.getCreatedAt()
+
+                ))
+                .toList();
     }
 
     @Transactional
@@ -130,6 +148,32 @@ public class CandidatureService {
         }
 
         return savedCandidature;
+    }
+
+    @Transactional(readOnly = true)
+    public CandidatureResponseDTO getCandidatureById(Long id, Long userId) {
+
+        Candidature candidature = candidatureRepository
+                .findByIdDossierAndUserId(id, userId)
+                .orElseThrow(() -> new RuntimeException(
+                        "Candidature not found or access denied"
+                ));
+
+        return new CandidatureResponseDTO(
+                candidature.getIdDossier(),
+                candidature.getBien() != null
+                        ? candidature.getBien().getIdBien() : null,
+                candidature.getBien() != null
+                        ? candidature.getBien().getTitle() : null,
+                candidature.getTelephone(),
+                candidature.getSituationProfessionnelle(),
+                candidature.getRevenusMensuels(),
+                candidature.getNombreOccupants(),
+                candidature.getDateEntreeSouhaitee(),
+                candidature.getMessage(),
+                candidature.getStatut(),
+                candidature.getCreatedAt()
+        );
     }
 
 }

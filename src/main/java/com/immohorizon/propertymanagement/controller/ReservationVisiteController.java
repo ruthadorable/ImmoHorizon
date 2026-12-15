@@ -71,7 +71,7 @@ public class ReservationVisiteController {
         AuthenticatedUser user =
                 (AuthenticatedUser) authentication.getPrincipal();
 
-        Long candidatId = user.id();
+        Long candidatId = user.getIdUser();
 
         List<ReservationVisiteResponse> visites =
                 reservationService.getMesVisites(candidatId);

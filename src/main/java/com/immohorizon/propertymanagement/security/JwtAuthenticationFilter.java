@@ -109,7 +109,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 // Build authenticated principal with user ID.
                 AuthenticatedUser principal = new AuthenticatedUser(
                         (long) user.getIdUser(),
-                        user.getEmail()
+                        user.getEmail(),user.getRole().toString()
                 );
 
                 UsernamePasswordAuthenticationToken authentication =
