@@ -20,6 +20,6 @@ public class TestController {
     @PostMapping("/generate")
     public String generate() {
         //bienService.generateDummyBien(100);
-        return "100 biens generated";
+        return "100 biens generated!!";
     }
 }
