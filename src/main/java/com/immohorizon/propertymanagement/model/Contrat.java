@@ -3,7 +3,7 @@ package com.immohorizon.propertymanagement.model;
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.sql.Date;
+import java.time.LocalDate;
 
 @Entity
 @Data
@@ -19,13 +19,13 @@ public class Contrat {
         private Long idContrat;
 
         @Column
-        private Date dateDebut;
+        private LocalDate dateDebut;
 
         @Column
         private int duree;
 
         @Column
-        private Date dateFin;
+        private LocalDate dateFin;
 
         // Relationship with User
         @ManyToOne(fetch = FetchType.LAZY)
