@@ -14,14 +14,27 @@ import java.sql.Date;
 @Builder
 @Table(name="contrats")
 public class Contrat {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long idContrat;
-    @Column
-    private Date dateDebut;
-    @Column
-    private int duree;
-    @Column
-    private Date dateFin;
+        @Id
+        @GeneratedValue(strategy = GenerationType.IDENTITY)
+        private Long idContrat;
+
+        @Column
+        private Date dateDebut;
+
+        @Column
+        private int duree;
+
+        @Column
+        private Date dateFin;
+
+        // Relationship with User
+        @ManyToOne(fetch = FetchType.LAZY)
+        @JoinColumn(name = "user_id", nullable = false)
+        private User user;
+
+        // Relationship with Bien
+        @ManyToOne(fetch = FetchType.LAZY)
+        @JoinColumn(name = "bien_id", nullable = false)
+        private Bien bien;
 
 }
