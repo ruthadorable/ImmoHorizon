@@ -100,6 +100,7 @@ jobs:
           host: ${{ secrets.EC2_1_HOST }}
           username: ${{ secrets.EC2_USERNAME }}
           key: ${{ secrets.EC2_SSH_KEY }}
+          passphrase: ${{ secrets.EC2_SSH_PASSPHRASE }}
           port: 22
           timeout: 30s
           command_timeout: 10m
@@ -144,6 +145,7 @@ jobs:
           host: ${{ secrets.EC2_2_HOST }}
           username: ${{ secrets.EC2_USERNAME }}
           key: ${{ secrets.EC2_SSH_KEY }}
+          passphrase: ${{ secrets.EC2_SSH_PASSPHRASE }}
           port: 22
           timeout: 30s
           command_timeout: 10m
